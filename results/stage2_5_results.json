@@ -1,0 +1,425 @@
+{
+  "n_updates": 550,
+  "pure_rl_comp": {
+    "elapsed_sec": 141.8,
+    "u0_check": {
+      "train3_avg_exact": 20.5,
+      "holdout_exact": 31.6,
+      "holdout_need_acc": 50.6,
+      "holdout_loc_acc": 48.1,
+      "holdout_dist": [
+        26,
+        13,
+        15,
+        25
+      ],
+      "mi_4x4": 0.0231,
+      "per_cell": {
+        "Thirst×Shelf(ピッピッ)": {
+          "exact_acc": 21.2,
+          "need_slot_acc": 50.0,
+          "loc_slot_acc": 37.5,
+          "dist": [
+            17,
+            23,
+            13,
+            27
+          ],
+          "n_emitted": 80
+        },
+        "Thirst×Floor(ピッウー)": {
+          "exact_acc": 23.8,
+          "need_slot_acc": 42.5,
+          "loc_slot_acc": 61.2,
+          "dist": [
+            15,
+            19,
+            16,
+            30
+          ],
+          "n_emitted": 80
+        },
+        "Hunger×Shelf(ウーピッ)": {
+          "exact_acc": 16.5,
+          "need_slot_acc": 44.3,
+          "loc_slot_acc": 39.2,
+          "dist": [
+            18,
+            26,
+            13,
+            22
+          ],
+          "n_emitted": 79
+        },
+        "HOLDOUT:Hunger×Floor(ウーウー)": {
+          "exact_acc": 31.6,
+          "need_slot_acc": 50.6,
+          "loc_slot_acc": 48.1,
+          "dist": [
+            26,
+            13,
+            15,
+            25
+          ],
+          "n_emitted": 79
+        }
+      },
+      "mat_4x4": [
+        [
+          17,
+          23,
+          13,
+          27
+        ],
+        [
+          15,
+          19,
+          16,
+          30
+        ],
+        [
+          18,
+          26,
+          13,
+          22
+        ],
+        [
+          26,
+          13,
+          15,
+          25
+        ]
+      ]
+    },
+    "history": [
+      {
+        "u": 200,
+        "sec": 56.2,
+        "train3": 47.3,
+        "holdout": 61.0,
+        "holdout_need": 81.0,
+        "holdout_loc": 79.0,
+        "holdout_dist": [
+          1,
+          18,
+          20,
+          61
+        ]
+      },
+      {
+        "u": 400,
+        "sec": 104.2,
+        "train3": 70.3,
+        "holdout": 48.0,
+        "holdout_need": 86.0,
+        "holdout_loc": 62.0,
+        "holdout_dist": [
+          0,
+          14,
+          38,
+          48
+        ]
+      }
+    ],
+    "final": {
+      "train3_avg_exact": 88.2,
+      "holdout_exact": 49.0,
+      "holdout_need_acc": 94.0,
+      "holdout_loc_acc": 55.0,
+      "holdout_dist": [
+        0,
+        12,
+        90,
+        98
+      ],
+      "mi_4x4": 1.1532,
+      "per_cell": {
+        "Thirst×Shelf(ピッピッ)": {
+          "exact_acc": 93.5,
+          "need_slot_acc": 97.5,
+          "loc_slot_acc": 96.0,
+          "dist": [
+            187,
+            8,
+            5,
+            0
+          ],
+          "n_emitted": 200
+        },
+        "Thirst×Floor(ピッウー)": {
+          "exact_acc": 90.5,
+          "need_slot_acc": 94.0,
+          "loc_slot_acc": 91.0,
+          "dist": [
+            7,
+            181,
+            11,
+            1
+          ],
+          "n_emitted": 200
+        },
+        "Hunger×Shelf(ウーピッ)": {
+          "exact_acc": 80.5,
+          "need_slot_acc": 86.5,
+          "loc_slot_acc": 80.5,
+          "dist": [
+            0,
+            27,
+            161,
+            12
+          ],
+          "n_emitted": 200
+        },
+        "HOLDOUT:Hunger×Floor(ウーウー)": {
+          "exact_acc": 49.0,
+          "need_slot_acc": 94.0,
+          "loc_slot_acc": 55.0,
+          "dist": [
+            0,
+            12,
+            90,
+            98
+          ],
+          "n_emitted": 200
+        }
+      },
+      "mat_4x4": [
+        [
+          187,
+          8,
+          5,
+          0
+        ],
+        [
+          7,
+          181,
+          11,
+          1
+        ],
+        [
+          0,
+          27,
+          161,
+          12
+        ],
+        [
+          0,
+          12,
+          90,
+          98
+        ]
+      ]
+    }
+  },
+  "wm_4step_comp": {
+    "elapsed_sec": 140.4,
+    "u0_check": {
+      "train3_avg_exact": 25.8,
+      "holdout_exact": 26.6,
+      "holdout_need_acc": 45.6,
+      "holdout_loc_acc": 54.4,
+      "holdout_dist": [
+        21,
+        22,
+        15,
+        21
+      ],
+      "mi_4x4": 0.0338,
+      "per_cell": {
+        "Thirst×Shelf(ピッピッ)": {
+          "exact_acc": 21.2,
+          "need_slot_acc": 52.5,
+          "loc_slot_acc": 35.0,
+          "dist": [
+            17,
+            25,
+            11,
+            27
+          ],
+          "n_emitted": 80
+        },
+        "Thirst×Floor(ピッウー)": {
+          "exact_acc": 22.5,
+          "need_slot_acc": 38.8,
+          "loc_slot_acc": 57.5,
+          "dist": [
+            13,
+            18,
+            21,
+            28
+          ],
+          "n_emitted": 80
+        },
+        "Hunger×Shelf(ウーピッ)": {
+          "exact_acc": 33.8,
+          "need_slot_acc": 58.8,
+          "loc_slot_acc": 56.2,
+          "dist": [
+            18,
+            15,
+            27,
+            20
+          ],
+          "n_emitted": 80
+        },
+        "HOLDOUT:Hunger×Floor(ウーウー)": {
+          "exact_acc": 26.6,
+          "need_slot_acc": 45.6,
+          "loc_slot_acc": 54.4,
+          "dist": [
+            21,
+            22,
+            15,
+            21
+          ],
+          "n_emitted": 79
+        }
+      },
+      "mat_4x4": [
+        [
+          17,
+          25,
+          11,
+          27
+        ],
+        [
+          13,
+          18,
+          21,
+          28
+        ],
+        [
+          18,
+          15,
+          27,
+          20
+        ],
+        [
+          21,
+          22,
+          15,
+          21
+        ]
+      ]
+    },
+    "history": [
+      {
+        "u": 200,
+        "sec": 51.7,
+        "train3": 46.3,
+        "holdout": 67.0,
+        "holdout_need": 83.0,
+        "holdout_loc": 83.0,
+        "holdout_dist": [
+          1,
+          16,
+          16,
+          67
+        ]
+      },
+      {
+        "u": 400,
+        "sec": 102.6,
+        "train3": 73.0,
+        "holdout": 58.0,
+        "holdout_need": 94.0,
+        "holdout_loc": 64.0,
+        "holdout_dist": [
+          0,
+          6,
+          36,
+          58
+        ]
+      }
+    ],
+    "final": {
+      "train3_avg_exact": 90.5,
+      "holdout_exact": 57.0,
+      "holdout_need_acc": 94.0,
+      "holdout_loc_acc": 63.0,
+      "holdout_dist": [
+        0,
+        12,
+        74,
+        114
+      ],
+      "mi_4x4": 1.2381,
+      "per_cell": {
+        "Thirst×Shelf(ピッピッ)": {
+          "exact_acc": 91.5,
+          "need_slot_acc": 96.5,
+          "loc_slot_acc": 95.0,
+          "dist": [
+            183,
+            10,
+            7,
+            0
+          ],
+          "n_emitted": 200
+        },
+        "Thirst×Floor(ピッウー)": {
+          "exact_acc": 88.0,
+          "need_slot_acc": 88.5,
+          "loc_slot_acc": 88.5,
+          "dist": [
+            1,
+            176,
+            22,
+            1
+          ],
+          "n_emitted": 200
+        },
+        "Hunger×Shelf(ウーピッ)": {
+          "exact_acc": 92.0,
+          "need_slot_acc": 93.0,
+          "loc_slot_acc": 92.0,
+          "dist": [
+            0,
+            14,
+            184,
+            2
+          ],
+          "n_emitted": 200
+        },
+        "HOLDOUT:Hunger×Floor(ウーウー)": {
+          "exact_acc": 57.0,
+          "need_slot_acc": 94.0,
+          "loc_slot_acc": 63.0,
+          "dist": [
+            0,
+            12,
+            74,
+            114
+          ],
+          "n_emitted": 200
+        }
+      },
+      "mat_4x4": [
+        [
+          183,
+          10,
+          7,
+          0
+        ],
+        [
+          1,
+          176,
+          22,
+          1
+        ],
+        [
+          0,
+          14,
+          184,
+          2
+        ],
+        [
+          0,
+          12,
+          74,
+          114
+        ]
+      ]
+    }
+  }
+}

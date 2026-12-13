@@ -1,0 +1,19 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Model checkpoints & large binaries
+*.pt
+*.pth
+*.gguf
+*.bin
+*.npz
+*.pkl
+*.b64
+
+# Runtime / error logs
+*.err
+*_err.log

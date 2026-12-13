@@ -1,0 +1,233 @@
+{
+  "stage": "Stage 4d (Full 3-Way Symmetric Natural Japanese 3D Grounding)",
+  "total_elapsed_s": 688.2,
+  "char_vocab_size": 65,
+  "Pure_RL_Stage4d": {
+    "name": "Pure_RL_Stage4d",
+    "wm_weight": 0.0,
+    "elapsed_s": 250.7,
+    "u0_unseen": {
+      "overall": 1.1,
+      "per_zone": {
+        "0": 0.0,
+        "1": 3.3,
+        "2": 0.0
+      },
+      "t0_concept_probe_acc": 82.1
+    },
+    "seen_jp_nav": {
+      "overall": 66.7,
+      "per_zone": {
+        "0": 0.0,
+        "1": 100.0,
+        "2": 100.0
+      },
+      "t0_concept_probe_acc": 100.0
+    },
+    "unseen_paraphrase_nav": {
+      "overall": 65.6,
+      "per_zone": {
+        "0": 0.0,
+        "1": 96.7,
+        "2": 100.0
+      },
+      "t0_concept_probe_acc": 100.0
+    },
+    "muted_parent_nav": {
+      "overall": 28.3,
+      "per_zone": {
+        "0": 0.0,
+        "1": 68.3,
+        "2": 16.7
+      },
+      "t0_concept_probe_acc": 36.4
+    },
+    "stage36_retention": {
+      "train7": 47.0,
+      "holdout2": 18.1
+    }
+  },
+  "WM_4step_Stage4d": {
+    "name": "WM_4step_Stage4d",
+    "wm_weight": 1.5,
+    "elapsed_s": 404.7,
+    "u0_unseen": {
+      "overall": 1.1,
+      "per_zone": {
+        "0": 0.0,
+        "1": 0.0,
+        "2": 3.3
+      },
+      "t0_concept_probe_acc": 92.9
+    },
+    "seen_jp_nav": {
+      "overall": 66.1,
+      "per_zone": {
+        "0": 0.0,
+        "1": 100.0,
+        "2": 98.3
+      },
+      "t0_concept_probe_acc": 100.0
+    },
+    "unseen_paraphrase_nav": {
+      "overall": 64.4,
+      "per_zone": {
+        "0": 0.0,
+        "1": 93.3,
+        "2": 100.0
+      },
+      "t0_concept_probe_acc": 100.0
+    },
+    "muted_parent_nav": {
+      "overall": 32.8,
+      "per_zone": {
+        "0": 0.0,
+        "1": 93.3,
+        "2": 5.0
+      },
+      "t0_concept_probe_acc": 36.4
+    },
+    "stage36_retention": {
+      "train7": 54.6,
+      "holdout2": 25.6
+    }
+  },
+  "Phase3_Live_Dialogue": {
+    "live_parent_to_baby_acc": 66.7,
+    "live_baby_to_parent_acc": 83.3,
+    "transcripts": [
+      {
+        "direction": "Parent->Baby",
+        "target_zone": 0,
+        "live_parent_ja": "高い棚のうえに、おやつがあるよ。",
+        "baby_steps": 2,
+        "final_pos": [
+          0,
+          3,
+          0
+        ],
+        "success": false
+      },
+      {
+        "direction": "Parent->Baby",
+        "target_zone": 1,
+        "live_parent_ja": "西の隅に、おいしいおやつがあるよ。",
+        "baby_steps": 3,
+        "final_pos": [
+          0,
+          3,
+          0
+        ],
+        "success": true
+      },
+      {
+        "direction": "Parent->Baby",
+        "target_zone": 2,
+        "live_parent_ja": "右のところに甘いおやつがあるよ。",
+        "baby_steps": 3,
+        "final_pos": [
+          4,
+          3,
+          0
+        ],
+        "success": true
+      },
+      {
+        "direction": "Parent->Baby",
+        "target_zone": 0,
+        "live_parent_ja": "たなの上に可愛いおやつがあるよ。",
+        "baby_steps": 2,
+        "final_pos": [
+          0,
+          3,
+          0
+        ],
+        "success": false
+      },
+      {
+        "direction": "Parent->Baby",
+        "target_zone": 1,
+        "live_parent_ja": "左の棚に、おいしいおやつがあるよ。",
+        "baby_steps": 3,
+        "final_pos": [
+          0,
+          3,
+          0
+        ],
+        "success": true
+      },
+      {
+        "direction": "Parent->Baby",
+        "target_zone": 2,
+        "live_parent_ja": "おやつは右のあたりだよ。",
+        "baby_steps": 3,
+        "final_pos": [
+          4,
+          3,
+          0
+        ],
+        "success": true
+      },
+      {
+        "direction": "Baby->Parent",
+        "cell": 0,
+        "tag": "TRAIN",
+        "baby_spoken": "ピカ",
+        "llm_pred_need": 0,
+        "llm_pred_zone": 0,
+        "llm_reply_ja": "ごはん上のたなにおくね",
+        "success": true
+      },
+      {
+        "direction": "Baby->Parent",
+        "cell": 4,
+        "tag": "TRAIN",
+        "baby_spoken": "ウウ",
+        "llm_pred_need": 1,
+        "llm_pred_zone": 1,
+        "llm_reply_ja": "おみず南西においたよ",
+        "success": true
+      },
+      {
+        "direction": "Baby->Parent",
+        "cell": 8,
+        "tag": "TRAIN",
+        "baby_spoken": "マソ",
+        "llm_pred_need": 2,
+        "llm_pred_zone": 2,
+        "llm_reply_ja": "あったかいもの南東におくね",
+        "success": true
+      },
+      {
+        "direction": "Baby->Parent",
+        "cell": 5,
+        "tag": "HOLDOUT",
+        "baby_spoken": "ソウ",
+        "llm_pred_need": 1,
+        "llm_pred_zone": 2,
+        "llm_reply_ja": "おみず南東においたよ",
+        "success": true
+      },
+      {
+        "direction": "Baby->Parent",
+        "cell": 7,
+        "tag": "HOLDOUT",
+        "baby_spoken": "マト",
+        "llm_pred_need": 2,
+        "llm_pred_zone": 1,
+        "llm_reply_ja": "あったかいもの南西におくね",
+        "success": true
+      },
+      {
+        "direction": "Baby->Parent",
+        "cell": 7,
+        "tag": "HOLDOUT",
+        "baby_spoken": "ウト",
+        "llm_pred_need": 1,
+        "llm_pred_zone": 0,
+        "llm_reply_ja": "おみず北高台におくね",
+        "success": false
+      }
+    ]
+  }
+}
