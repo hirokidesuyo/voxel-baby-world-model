@@ -1,5 +1,12 @@
 # Stage 5 → Stage 5g 実験レポート：プロト語から辞書なし純英語ゼロショット構成性へ
 
+> [!WARNING]
+> **【2026-12-14 厳密監査・訂正注記】**
+> 後のコード監査および3シードアブレーション（詳細は [`rigorous_audit_report.md`](./rigorous_audit_report.md) を参照）により、本レポートの主張について以下の重要な訂正事項が確認されました：
+> 1. **離散6ボタンの英語ラベル貼替**: `EN_TOK_NAMES = ["_", "food", "water", "cold", "up", "left", "right"]` は Stage 3.6 の離散行動 `7..12` の表示ラベルを英語に置き換えたものであり、音韻・綴り・語彙といった自然言語としての英語獲得ではありません。
+> 2. **教師あり模倣損失 `loss_echo` の混入**: Stage 5g では `u=1..250` に親の正解トークンに対する直接教師あり交差エントロピー損失 `loss_echo`（`echo_weight_init=0.25`）が課されており、「言語報酬ゼロ」は報酬関数の話であって「言語教師なし」ではありませんでした。
+> 3. **3シード検証で `loss_echo` に統計的有意差なし**: `WM_4step` による `no_echo` vs `with_echo`（シード `11, 22, 33`）の比較では、`Holdout2` 厳密一致は `13.90±0.72%` vs `18.53±8.80%`（`p_welch=0.4583`）で有意差がなく、語順不問は `26.03%` vs `23.60%` へ低下、同音反復率（`stutter_rate`）は `33.03% → 46.67%`（最大 `60.0%`）へ悪化しました。元の `22.0%` は高分散な当たりシードの結果でした。
+
 **Zero-Pretraining, Zero-Language-Reward Pure English Acquisition & Zero-Shot Compositionality (`Stage 5` → `Stage 5g`)**
 
 ---

@@ -1,0 +1,28 @@
+
+================ PHASE 3: LEAK-FREE STAGE 4e RE-TRAINING & EVALUATION ================
+  Train-Only CharVocab size=56 (9 unseen-only chars map to <UNK>=1)
+
+--- Training Audit_Pure_RL_4eClean (wm_weight=0.0, n_updates=700) ---
+  Warm-started 26 tensors from stage3_6_pure_rl_stage36.pt (MaskedCharCNN is 100% FRESH/UNTRAINED!)
+  [Audit_Pure_RL_4eClean u=0 ZERO-LEAKAGE] UnseenJP_Nav=30.0% (chance=33.3%) | zones={'0': 90.0, '1': 0.0, '2': 0.0} | t0_Probe=70.8% (detail={'h_t0_acc': 70.8, 'lang_feat_acc': 66.7, 'shuffle_acc': 32.6, 'n_train_unique': 30, 'n_unseen_unique': 24})
+  [Audit_Pure_RL_4eClean u=200/700 100.6s] SeenJP=82.5% | UNSEEN_Paraphrase=74.2% (zones={'0': 92.5, '1': 90.0, '2': 40.0}, t0_Probe=95.8%)
+  [Audit_Pure_RL_4eClean u=400/700 201.9s] SeenJP=100.0% | UNSEEN_Paraphrase=96.7% (zones={'0': 100.0, '1': 90.0, '2': 100.0}, t0_Probe=100.0%)
+  [Audit_Pure_RL_4eClean u=550/700 281.7s] SeenJP=100.0% | UNSEEN_Paraphrase=98.3% (zones={'0': 100.0, '1': 95.0, '2': 100.0}, t0_Probe=100.0%)
+  [Audit_Pure_RL_4eClean u=700/700 360.7s] SeenJP=100.0% | UNSEEN_Paraphrase=95.8% (zones={'0': 100.0, '1': 87.5, '2': 100.0}, t0_Probe=95.8%)
+
+[Audit_Pure_RL_4eClean FINAL] SeenJP=100.0% (zones={'0': 100.0, '1': 100.0, '2': 100.0}) | UNSEEN_Paraphrase=95.6% (zones={'0': 100.0, '1': 86.7, '2': 100.0}, t0_Probe=95.8%) | MutedParent=32.2% | Stage3.6_Ret(Train7=54.1%, Holdout2=11.2%)
+
+--- Training Audit_WM_4step_4eClean (wm_weight=1.5, n_updates=700) ---
+  Warm-started 26 tensors from stage3_6_wm_4step_stage36.pt (MaskedCharCNN is 100% FRESH/UNTRAINED!)
+  [Audit_WM_4step_4eClean u=0 ZERO-LEAKAGE] UnseenJP_Nav=33.3% (chance=33.3%) | zones={'0': 100.0, '1': 0.0, '2': 0.0} | t0_Probe=62.5% (detail={'h_t0_acc': 62.5, 'lang_feat_acc': 66.7, 'shuffle_acc': 33.3, 'n_train_unique': 30, 'n_unseen_unique': 24})
+  [Audit_WM_4step_4eClean u=200/700 151.8s] SeenJP=65.0% | UNSEEN_Paraphrase=62.5% (zones={'0': 87.5, '1': 97.5, '2': 2.5}, t0_Probe=87.5%)
+  [Audit_WM_4step_4eClean u=400/700 302.6s] SeenJP=66.7% | UNSEEN_Paraphrase=64.2% (zones={'0': 100.0, '1': 92.5, '2': 0.0}, t0_Probe=87.5%)
+  [Audit_WM_4step_4eClean u=550/700 421.2s] SeenJP=66.7% | UNSEEN_Paraphrase=62.5% (zones={'0': 100.0, '1': 87.5, '2': 0.0}, t0_Probe=91.7%)
+  [Audit_WM_4step_4eClean u=700/700 539.9s] SeenJP=97.5% | UNSEEN_Paraphrase=89.2% (zones={'0': 95.0, '1': 95.0, '2': 77.5}, t0_Probe=91.7%)
+
+[Audit_WM_4step_4eClean FINAL] SeenJP=99.4% (zones={'0': 100.0, '1': 100.0, '2': 98.3}) | UNSEEN_Paraphrase=87.8% (zones={'0': 98.3, '1': 88.3, '2': 76.7}, t0_Probe=91.7%) | MutedParent=34.4% | Stage3.6_Ret(Train7=67.1%, Holdout2=21.2%)
+  [LLM] Gemma-4-E4B-it server ready in 4.5s
+  [LLM] Gemma-4-E4B-it server stopped (VRAM freed).
+  [LLM] Gemma-4-E4B-it server ready in 4.5s
+  [LLM] Gemma-4-E4B-it server stopped (VRAM freed).
+Saved D:\voxel_baby_exp\audit_stage4e_clean.json

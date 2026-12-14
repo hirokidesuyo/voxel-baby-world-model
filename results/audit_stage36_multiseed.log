@@ -1,0 +1,106 @@
+
+================ PHASE 2: STAGE 3.6 5-SEED STATISTICAL VALIDATION ================
+
+>>> Stage 3.6 Multi-Seed s=11 <<<
+  [Audit_RL_s11 u=0 ZERO-LEAKAGE] Train7=2.2% | Holdout2=2.5% (chance=2.8%)
+  [Audit_RL_s11 u=250/750 63.8s] SILENT-TEST Train7=21.6% | ZERO-SHOT Holdout2=6.3% (Need=8.8% Zone=47.5%)
+  [Audit_RL_s11 u=500/750 122.9s] SILENT-TEST Train7=46.4% | ZERO-SHOT Holdout2=13.2% (Need=56.3% Zone=22.5%)
+
+[Audit_RL_s11] (188.3s) SILENT-TEST Train7=54.4% | ZERO-SHOT Holdout2=11.7% (Need=63.4% Zone=14.3%)
+  Muted Self-Audio -> Train7=18.6% | Holdout2=3.6%
+  cell5_ウソ_HOLDOUT: Exact=19.3% (Need=56.0% Zone=22.0%) top3=[('ウソ', 29), ('ウウ', 25), ('ウト', 17)]
+  cell7_マト_HOLDOUT: Exact=4.0% (Need=70.7% Zone=6.7%) top3=[('ママ', 68), ('マソ', 16), ('マウ', 13)]
+  [Audit_WM_s11 u=0 ZERO-LEAKAGE] Train7=2.6% | Holdout2=2.5% (chance=2.8%)
+  [Audit_WM_s11 u=250/750 62.5s] SILENT-TEST Train7=20.4% | ZERO-SHOT Holdout2=4.4% (Need=13.7% Zone=37.5%)
+  [Audit_WM_s11 u=500/750 121.7s] SILENT-TEST Train7=41.6% | ZERO-SHOT Holdout2=10.7% (Need=50.0% Zone=17.5%)
+
+[Audit_WM_s11] (186.5s) SILENT-TEST Train7=49.6% | ZERO-SHOT Holdout2=18.6% (Need=67.0% Zone=27.3%)
+  Muted Self-Audio -> Train7=17.1% | Holdout2=7.7%
+  cell5_ウソ_HOLDOUT: Exact=30.0% (Need=53.3% Zone=45.3%) top3=[('ウソ', 45), ('ウウ', 26), ('ソウ', 24)]
+  cell7_マト_HOLDOUT: Exact=7.3% (Need=80.7% Zone=9.3%) top3=[('ママ', 89), ('マト', 11), ('ウマ', 9)]
+  [Seed 11 saved]
+
+>>> Stage 3.6 Multi-Seed s=22 <<<
+  [Audit_RL_s22 u=0 ZERO-LEAKAGE] Train7=2.4% | Holdout2=3.4% (chance=2.8%)
+  [Audit_RL_s22 u=250/750 62.2s] SILENT-TEST Train7=24.7% | ZERO-SHOT Holdout2=7.5% (Need=18.7% Zone=38.1%)
+  [Audit_RL_s22 u=500/750 121.3s] SILENT-TEST Train7=41.0% | ZERO-SHOT Holdout2=11.9% (Need=38.8% Zone=26.2%)
+
+[Audit_RL_s22] (188.7s) SILENT-TEST Train7=48.0% | ZERO-SHOT Holdout2=11.3% (Need=57.6% Zone=20.0%)
+  Muted Self-Audio -> Train7=18.7% | Holdout2=4.3%
+  cell5_ウソ_HOLDOUT: Exact=8.0% (Need=60.0% Zone=15.3%) top3=[('ウウ', 48), ('ウト', 25), ('ウソ', 12)]
+  cell7_マト_HOLDOUT: Exact=14.7% (Need=55.3% Zone=24.7%) top3=[('ママ', 25), ('マト', 22), ('マソ', 21)]
+  [Audit_WM_s22 u=0 ZERO-LEAKAGE] Train7=2.4% | Holdout2=3.4% (chance=2.8%)
+  [Audit_WM_s22 u=250/750 62.0s] SILENT-TEST Train7=25.5% | ZERO-SHOT Holdout2=10.0% (Need=25.0% Zone=28.1%)
+  [Audit_WM_s22 u=500/750 121.2s] SILENT-TEST Train7=41.8% | ZERO-SHOT Holdout2=17.5% (Need=48.1% Zone=35.0%)
+
+[Audit_WM_s22] (186.7s) SILENT-TEST Train7=50.1% | ZERO-SHOT Holdout2=13.0% (Need=61.6% Zone=21.0%)
+  Muted Self-Audio -> Train7=18.6% | Holdout2=6.7%
+  cell5_ウソ_HOLDOUT: Exact=6.7% (Need=66.0% Zone=10.0%) top3=[('ウウ', 64), ('ウト', 20), ('マウ', 14)]
+  cell7_マト_HOLDOUT: Exact=19.3% (Need=57.3% Zone=32.0%) top3=[('ママ', 32), ('マト', 29), ('マウ', 19)]
+  [Seed 22 saved]
+
+>>> Stage 3.6 Multi-Seed s=33 <<<
+  [Audit_RL_s33 u=0 ZERO-LEAKAGE] Train7=2.4% | Holdout2=3.4% (chance=2.8%)
+  [Audit_RL_s33 u=250/750 61.5s] SILENT-TEST Train7=17.7% | ZERO-SHOT Holdout2=5.6% (Need=14.4% Zone=43.7%)
+  [Audit_RL_s33 u=500/750 120.9s] SILENT-TEST Train7=42.7% | ZERO-SHOT Holdout2=5.7% (Need=46.3% Zone=19.4%)
+
+[Audit_RL_s33] (186.3s) SILENT-TEST Train7=50.2% | ZERO-SHOT Holdout2=6.7% (Need=68.3% Zone=10.0%)
+  Muted Self-Audio -> Train7=17.6% | Holdout2=2.4%
+  cell5_ウソ_HOLDOUT: Exact=10.0% (Need=60.0% Zone=16.7%) top3=[('ウウ', 48), ('マウ', 19), ('ウマ', 17)]
+  cell7_マト_HOLDOUT: Exact=3.3% (Need=76.7% Zone=3.3%) top3=[('ママ', 80), ('マソ', 18), ('ウマ', 17)]
+  [Audit_WM_s33 u=0 ZERO-LEAKAGE] Train7=2.2% | Holdout2=2.5% (chance=2.8%)
+  [Audit_WM_s33 u=250/750 61.4s] SILENT-TEST Train7=24.1% | ZERO-SHOT Holdout2=2.5% (Need=10.0% Zone=30.6%)
+  [Audit_WM_s33 u=500/750 120.2s] SILENT-TEST Train7=43.9% | ZERO-SHOT Holdout2=5.6% (Need=28.1% Zone=26.9%)
+
+[Audit_WM_s33] (185.6s) SILENT-TEST Train7=48.8% | ZERO-SHOT Holdout2=9.3% (Need=41.6% Zone=32.6%)
+  Muted Self-Audio -> Train7=19.2% | Holdout2=4.3%
+  cell5_ウソ_HOLDOUT: Exact=10.0% (Need=17.3% Zone=51.3%) top3=[('マソ', 37), ('ソウ', 26), ('ソソ', 24)]
+  cell7_マト_HOLDOUT: Exact=8.7% (Need=66.0% Zone=14.0%) top3=[('ママ', 54), ('マウ', 19), ('マソ', 13)]
+  [Seed 33 saved]
+
+>>> Stage 3.6 Multi-Seed s=44 <<<
+  [Audit_RL_s44 u=0 ZERO-LEAKAGE] Train7=2.2% | Holdout2=2.5% (chance=2.8%)
+  [Audit_RL_s44 u=250/750 61.4s] SILENT-TEST Train7=16.2% | ZERO-SHOT Holdout2=1.9% (Need=11.2% Zone=39.4%)
+  [Audit_RL_s44 u=500/750 120.6s] SILENT-TEST Train7=33.9% | ZERO-SHOT Holdout2=8.8% (Need=38.7% Zone=25.0%)
+
+[Audit_RL_s44] (186.5s) SILENT-TEST Train7=45.3% | ZERO-SHOT Holdout2=14.3% (Need=53.7% Zone=19.0%)
+  Muted Self-Audio -> Train7=17.0% | Holdout2=5.7%
+  cell5_ウソ_HOLDOUT: Exact=20.7% (Need=44.7% Zone=29.3%) top3=[('ウソ', 31), ('ソウ', 21), ('ウウ', 18)]
+  cell7_マト_HOLDOUT: Exact=8.0% (Need=62.7% Zone=8.7%) top3=[('ママ', 48), ('マソ', 21), ('ソマ', 16)]
+  [Audit_WM_s44 u=0 ZERO-LEAKAGE] Train7=2.4% | Holdout2=3.4% (chance=2.8%)
+  [Audit_WM_s44 u=250/750 61.3s] SILENT-TEST Train7=24.6% | ZERO-SHOT Holdout2=6.2% (Need=15.0% Zone=43.8%)
+  [Audit_WM_s44 u=500/750 120.6s] SILENT-TEST Train7=42.1% | ZERO-SHOT Holdout2=18.8% (Need=55.6% Zone=26.9%)
+
+[Audit_WM_s44] (186.4s) SILENT-TEST Train7=51.5% | ZERO-SHOT Holdout2=19.6% (Need=61.0% Zone=26.7%)
+  Muted Self-Audio -> Train7=19.3% | Holdout2=12.0%
+  cell5_ウソ_HOLDOUT: Exact=23.3% (Need=54.0% Zone=34.7%) top3=[('ウソ', 35), ('ウウ', 33), ('ソウ', 31)]
+  cell7_マト_HOLDOUT: Exact=16.0% (Need=68.0% Zone=18.7%) top3=[('ママ', 59), ('マト', 24), ('ウマ', 16)]
+  [Seed 44 saved]
+
+>>> Stage 3.6 Multi-Seed s=55 <<<
+  [Audit_RL_s55 u=0 ZERO-LEAKAGE] Train7=2.4% | Holdout2=3.4% (chance=2.8%)
+  [Audit_RL_s55 u=250/750 62.0s] SILENT-TEST Train7=18.9% | ZERO-SHOT Holdout2=5.0% (Need=18.8% Zone=31.9%)
+  [Audit_RL_s55 u=500/750 121.3s] SILENT-TEST Train7=32.3% | ZERO-SHOT Holdout2=6.9% (Need=30.0% Zone=25.0%)
+
+[Audit_RL_s55] (186.9s) SILENT-TEST Train7=45.0% | ZERO-SHOT Holdout2=5.3% (Need=64.7% Zone=7.7%)
+  Muted Self-Audio -> Train7=19.9% | Holdout2=2.0%
+  cell5_ウソ_HOLDOUT: Exact=8.0% (Need=67.3% Zone=12.7%) top3=[('ウウ', 74), ('ソウ', 12), ('ウソ', 12)]
+  cell7_マト_HOLDOUT: Exact=2.7% (Need=62.0% Zone=2.7%) top3=[('ママ', 70), ('ソマ', 18), ('マソ', 13)]
+  [Audit_WM_s55 u=0 ZERO-LEAKAGE] Train7=2.4% | Holdout2=3.4% (chance=2.8%)
+  [Audit_WM_s55 u=250/750 62.6s] SILENT-TEST Train7=20.2% | ZERO-SHOT Holdout2=5.6% (Need=18.8% Zone=31.9%)
+  [Audit_WM_s55 u=500/750 122.1s] SILENT-TEST Train7=40.0% | ZERO-SHOT Holdout2=23.8% (Need=45.6% Zone=38.1%)
+
+[Audit_WM_s55] (186.5s) SILENT-TEST Train7=43.4% | ZERO-SHOT Holdout2=19.0% (Need=52.4% Zone=34.0%)
+  Muted Self-Audio -> Train7=22.4% | Holdout2=10.7%
+  cell5_ウソ_HOLDOUT: Exact=22.7% (Need=46.0% Zone=43.3%) top3=[('ウソ', 34), ('ウウ', 32), ('ソウ', 31)]
+  cell7_マト_HOLDOUT: Exact=15.3% (Need=58.7% Zone=24.7%) top3=[('ママ', 48), ('トマ', 28), ('マト', 23)]
+  [Seed 55 saved]
+
+Saved D:\voxel_baby_exp\audit_stage36_multiseed.json
+  train7_exact          : RL= 48.6± 3.9% | WM= 48.7± 3.1% | diff= +0.1 | p_welch=0.9653 p_pair=0.96 d=0.028
+  holdout2_exact        : RL=  9.9± 3.7% | WM= 15.9± 4.5% | diff= +6.0 | p_welch=0.052 p_pair=0.047 d=1.452
+  holdout2_any_order    : RL= 16.9± 5.7% | WM= 28.2± 7.9% | diff=+11.4 | p_welch=0.0333 p_pair=0.0625 d=1.657
+  holdout2_slot1_need   : RL= 61.5± 5.8% | WM= 56.7± 9.9% | diff= -4.8 | p_welch=0.3833 p_pair=0.496 d=-0.592
+  holdout2_slot2_zone   : RL= 14.2± 5.4% | WM= 28.3± 5.2% | diff=+14.1 | p_welch=0.0029 p_pair=0.0389 d=2.666
+  holdout2_stutter_rate : RL= 37.6±11.0% | WM= 34.8± 4.3% | diff= -2.8 | p_welch=0.6183 p_pair=0.6631 d=-0.335
+  muted_holdout2_exact  : RL=  3.6± 1.5% | WM=  8.3± 3.1% | diff= +4.7 | p_welch=0.0239 p_pair=0.0209 d=1.925

@@ -64,12 +64,101 @@ class Voxel3DStage4eWorld(Voxel3DStage4cWorld):
         return obs
 
 
-def eval_guidance_4e(model, utterances_dict, vocab, device, n_per_zone=60, mute_lang=False, seed=4050):
+def compute_cross_corpus_t0_probe(model, train_utterances, unseen_utterances, vocab, device, seed=123):
+    """
+    Leak-free t=0 concept probe:
+      - Extracts ONE feature vector per unique utterance (NO 60x duplication!)
+      - Fits standardized ridge classifier strictly on unique train utterances (30 samples)
+      - Evaluates on unique unseen utterances (24 samples)
+      - Computes label-shuffled baseline (100 permutations) to verify ~33.3% chance under null
+    """
+    model.eval()
+    env = Voxel3DStage4eWorld(np.random.default_rng(seed), train_utterances, vocab, guidance_prob=1.0)
+
+    def extract(utt_dict):
+        X_h, X_l, y = [], [], []
+        with torch.no_grad():
+            for z in (0, 1, 2):
+                for txt in utt_dict[str(z)]:
+                    obs = env.reset(force_mode="guidance", force_zone=z, force_text=txt)
+                    h = torch.zeros(1, 1, model.d_model, device=device)
+                    lf = model.encode_lang(torch.tensor([env.parent_ids], dtype=torch.long, device=device))
+                    obs_t = torch.tensor(obs, dtype=torch.float32, device=device).unsqueeze(0)
+                    _, _, h_vec, _ = model.step_gru(obs_t, h, lf)
+                    X_h.append(h_vec.squeeze(0).cpu().numpy())
+                    X_l.append(lf.squeeze(0).cpu().numpy())
+                    y.append(z)
+        return np.array(X_h, dtype=np.float32), np.array(X_l, dtype=np.float32), np.array(y, dtype=np.int64)
+
+    Xh_tr, Xl_tr, y_tr = extract(train_utterances)
+    Xh_te, Xl_te, y_te = extract(unseen_utterances)
+
+    def fit_eval_ridge(Xtr, ytr, Xte, yte, alpha=1.0):
+        mu = Xtr.mean(axis=0, keepdims=True)
+        sd = Xtr.std(axis=0, keepdims=True) + 1e-6
+        Xtr_s = (Xtr - mu) / sd
+        Xte_s = (Xte - mu) / sd
+        Ytr_oh = np.eye(3, dtype=np.float32)[ytr]
+        W = np.linalg.solve(Xtr_s.T @ Xtr_s + alpha * np.eye(Xtr_s.shape[1], dtype=np.float32), Xtr_s.T @ Ytr_oh)
+        return round(100.0 * float((np.argmax(Xte_s @ W, axis=1) == yte).mean()), 1)
+
+    h_acc = fit_eval_ridge(Xh_tr, y_tr, Xh_te, y_te)
+    l_acc = fit_eval_ridge(Xl_tr, y_tr, Xl_te, y_te)
+
+    rng = np.random.default_rng(seed)
+    shuf_accs = []
+    for _ in range(100):
+        y_tr_s = rng.permutation(y_tr)
+        shuf_accs.append(fit_eval_ridge(Xh_tr, y_tr_s, Xh_te, y_te))
+    shuf_mean = round(float(np.mean(shuf_accs)), 1)
+
+    return {
+        "h_t0_acc": h_acc,
+        "lang_feat_acc": l_acc,
+        "shuffle_acc": shuf_mean,
+        "n_train_unique": int(len(y_tr)),
+        "n_unseen_unique": int(len(y_te)),
+    }
+
+
+def _unique_loocv_probe(model, utterances_dict, vocab, device, seed=123):
+    """Fallback leak-free LOO-CV over unique utterances when train_utterances is not provided."""
+    model.eval()
+    env = Voxel3DStage4eWorld(np.random.default_rng(seed), utterances_dict, vocab, guidance_prob=1.0)
+    X_list, y_list = [], []
+    with torch.no_grad():
+        for z in (0, 1, 2):
+            for txt in utterances_dict[str(z)]:
+                obs = env.reset(force_mode="guidance", force_zone=z, force_text=txt)
+                h = torch.zeros(1, 1, model.d_model, device=device)
+                lf = model.encode_lang(torch.tensor([env.parent_ids], dtype=torch.long, device=device))
+                obs_t = torch.tensor(obs, dtype=torch.float32, device=device).unsqueeze(0)
+                _, _, h_vec, _ = model.step_gru(obs_t, h, lf)
+                X_list.append(h_vec.squeeze(0).cpu().numpy())
+                y_list.append(z)
+    X = np.array(X_list, dtype=np.float32)
+    y = np.array(y_list, dtype=np.int64)
+    hits = 0
+    for i in range(len(X)):
+        mask = np.ones(len(X), dtype=bool)
+        mask[i] = False
+        Xtr, ytr = X[mask], y[mask]
+        mu = Xtr.mean(axis=0, keepdims=True)
+        sd = Xtr.std(axis=0, keepdims=True) + 1e-6
+        Xtr_s = (Xtr - mu) / sd
+        Xte_s = (X[i:i+1] - mu) / sd
+        Ytr_oh = np.eye(3, dtype=np.float32)[ytr]
+        W = np.linalg.solve(Xtr_s.T @ Xtr_s + 1.0 * np.eye(Xtr_s.shape[1], dtype=np.float32), Xtr_s.T @ Ytr_oh)
+        if int(np.argmax(Xte_s @ W, axis=1)[0]) == int(y[i]):
+            hits += 1
+    return round(100.0 * hits / max(1, len(X)), 1)
+
+
+def eval_guidance_4e(model, utterances_dict, vocab, device, n_per_zone=60, mute_lang=False, seed=4050, train_utterances=None):
     model.eval()
     rng = np.random.default_rng(seed)
     env = Voxel3DStage4eWorld(rng, utterances_dict, vocab, guidance_prob=1.0)
     zone_hits = {0: 0, 1: 0, 2: 0}
-    latents_t0, labels_t0 = [], []
 
     with torch.no_grad():
         for z in (0, 1, 2):
@@ -83,10 +172,7 @@ def eval_guidance_4e(model, utterances_dict, vocab, device, n_per_zone=60, mute_
                 for step_i in range(22):
                     obs_t = torch.tensor(obs, dtype=torch.float32, device=device).unsqueeze(0)
                     lf = lang_feat if step_i < 6 else None
-                    logits, _, h_vec, h = model.step_gru(obs_t, h, lf)
-                    if step_i == 0:
-                        latents_t0.append(h_vec.squeeze(0).cpu().numpy())
-                        labels_t0.append(z)
+                    logits, _, _, h = model.step_gru(obs_t, h, lf)
                     act = int(torch.distributions.Categorical(logits=logits).sample().item())
                     obs, _, done = env.step(act)
                     if done:
@@ -97,17 +183,17 @@ def eval_guidance_4e(model, utterances_dict, vocab, device, n_per_zone=60, mute_
     per_zone = {str(z): round(100.0 * zone_hits[z] / n_per_zone, 1) for z in (0, 1, 2)}
     overall = round(100.0 * sum(zone_hits.values()) / (3 * n_per_zone), 1)
 
-    X = np.array(latents_t0, dtype=np.float32)
-    y = np.array(labels_t0, dtype=np.int64)
-    perm = np.random.default_rng(123).permutation(len(X))
-    n_tr = int(0.7 * len(X))
-    Xtr, ytr = X[perm[:n_tr]], y[perm[:n_tr]]
-    Xte, yte = X[perm[n_tr:]], y[perm[n_tr:]]
-    Ytr_oh = np.eye(3, dtype=np.float32)[ytr]
-    W = np.linalg.solve(Xtr.T @ Xtr + 1.0 * np.eye(Xtr.shape[1]), Xtr.T @ Ytr_oh)
-    probe_acc = round(100.0 * float((np.argmax(Xte @ W, axis=1) == yte).mean()), 1)
+    if mute_lang:
+        probe_info = {"h_t0_acc": 33.3, "lang_feat_acc": 33.3, "shuffle_acc": 33.3}
+        probe_acc = 33.3
+    elif train_utterances is not None:
+        probe_info = compute_cross_corpus_t0_probe(model, train_utterances, utterances_dict, vocab, device, seed=123)
+        probe_acc = probe_info["h_t0_acc"]
+    else:
+        probe_acc = _unique_loocv_probe(model, utterances_dict, vocab, device, seed=123)
+        probe_info = {"loocv_h_t0_acc": probe_acc}
 
-    return {"overall": overall, "per_zone": per_zone, "t0_concept_probe_acc": probe_acc}
+    return {"overall": overall, "per_zone": per_zone, "t0_concept_probe_acc": probe_acc, "t0_probe_detail": probe_info}
 
 
 def train_stage4e(name, ckpt_path, wm_weight, corpus, vocab, device, n_updates=700, seed=42):
@@ -118,8 +204,8 @@ def train_stage4e(name, ckpt_path, wm_weight, corpus, vocab, device, n_updates=7
     model = Stage4cMaskedCharWMNet(vocab.size).to(device)
     model.warm_start_from_stage36(ckpt_path, device)
 
-    u0_unseen = eval_guidance_4e(model, corpus["unseen"], vocab, device, n_per_zone=30, seed=9001)
-    print(f"  [{name} u=0 ZERO-LEAKAGE] UnseenJP_Nav={u0_unseen['overall']:.1f}% (chance=33.3%) | zones={u0_unseen['per_zone']} | t0_Probe={u0_unseen['t0_concept_probe_acc']:.1f}%", flush=True)
+    u0_unseen = eval_guidance_4e(model, corpus["unseen"], vocab, device, n_per_zone=30, seed=9001, train_utterances=corpus["train"])
+    print(f"  [{name} u=0 ZERO-LEAKAGE] UnseenJP_Nav={u0_unseen['overall']:.1f}% (chance=33.3%) | zones={u0_unseen['per_zone']} | t0_Probe={u0_unseen['t0_concept_probe_acc']:.1f}% (detail={u0_unseen['t0_probe_detail']})", flush=True)
 
     lang_params = list(model.char_emb.parameters()) + list(model.char_conv.parameters()) + list(model.lang_proj.parameters())
     lang_ids_set = set(id(p) for p in lang_params)
@@ -238,7 +324,7 @@ def train_stage4e(name, ckpt_path, wm_weight, corpus, vocab, device, n_updates=7
 
         if u in (200, 400, 550, n_updates):
             ev_seen = eval_guidance_4e(model, corpus["train"], vocab, device, n_per_zone=40, seed=5000 + u)
-            ev_unseen = eval_guidance_4e(model, corpus["unseen"], vocab, device, n_per_zone=40, seed=6000 + u)
+            ev_unseen = eval_guidance_4e(model, corpus["unseen"], vocab, device, n_per_zone=40, seed=6000 + u, train_utterances=corpus["train"])
             print(
                 f"  [{name} u={u}/{n_updates} {time.time()-t0:.1f}s] "
                 f"SeenJP={ev_seen['overall']:.1f}% | UNSEEN_Paraphrase={ev_unseen['overall']:.1f}% "
@@ -247,7 +333,7 @@ def train_stage4e(name, ckpt_path, wm_weight, corpus, vocab, device, n_updates=7
             )
 
     final_seen = eval_guidance_4e(model, corpus["train"], vocab, device, n_per_zone=60, seed=8100)
-    final_unseen = eval_guidance_4e(model, corpus["unseen"], vocab, device, n_per_zone=60, seed=8200)
+    final_unseen = eval_guidance_4e(model, corpus["unseen"], vocab, device, n_per_zone=60, seed=8200, train_utterances=corpus["train"])
     final_muted = eval_guidance_4e(model, corpus["unseen"], vocab, device, n_per_zone=60, mute_lang=True, seed=8300)
     final_ret = eval_stage36_retention(model, vocab, device, n_trials_per_cell=80, seed=8400)
 
@@ -336,9 +422,11 @@ def phase3_live_dialogue_4e(wm_ckpt_path, corpus, vocab):
             "欲求語: ピ=ごはん(0), ウ=おみず(1), マ=あたたかいもの(2)\n"
             "場所語: カ=北高台(0), ト=南西床(1), ソ=南東床(2)\n"
             "語順が逆（トマ、ソウなど）になることもあります。\n"
+            "重要: 発声に欲求語または場所語が含まれていない場合（例: 「ウウ」「ママ」などの同音反復や無言）は、"
+            "推測や補完をせず、欠けている側のフィールドを必ず -1 にしてください。\n"
             "例1: 発声「マト」 -> {\"need\": 2, \"zone\": 1, \"reply\": \"あったかいもの南西におくね\"}\n"
             "例2: 発声「ソウ」 -> {\"need\": 1, \"zone\": 2, \"reply\": \"おみず南東においたよ\"}\n"
-            "例3: 発声「ピカ」 -> {\"need\": 0, \"zone\": 0, \"reply\": \"ごはん上のたなにおくね\"}\n"
+            "例3: 発声「ウウ」 -> {\"need\": 1, \"zone\": -1, \"reply\": \"おみずだね、どこにおく？\"}\n"
             "必ずJSONだけで答えてください。"
         )
         for idx, cell in enumerate(test_cells):
@@ -359,7 +447,7 @@ def phase3_live_dialogue_4e(wm_ckpt_path, corpus, vocab):
                     if done:
                         break
             spoken = "".join(emitted) if emitted else "(無言)"
-            user_msg = f"赤ちゃんの現在位置: ({env36.x},{env36.y},z={env36.z}) / 発声: 「{spoken}」\nJSONのみで答えてください。"
+            user_msg = f"赤ちゃんの発声: 「{spoken}」\n座標推測は禁止です。発声に含まれる情報のみからJSONで答えてください。"
             raw_reply = srv.chat(parent_sys, user_msg, max_tokens=512, temperature=0.1)
             m = re.search(r"\{.*\}", raw_reply, re.DOTALL)
             pred_need, pred_zone, ja_reply = -1, -1, raw_reply[:30]
@@ -401,12 +489,11 @@ def main():
     with open(os.path.join(OUT_DIR, "stage4b_llm_utterances.json"), "r", encoding="utf-8") as f:
         corpus = json.load(f)
 
-    all_texts = []
-    for d in (corpus["train"], corpus["unseen"]):
-        for v in d.values():
-            all_texts.extend(v)
-    vocab = CharVocab(all_texts)
-    print(f"  Loaded Gemma-4-E4B corpus | ZERO-PRETRAINING Japanese CharVocab: {vocab.size} unique chars", flush=True)
+    all_train_texts = []
+    for v in corpus["train"].values():
+        all_train_texts.extend(v)
+    vocab = CharVocab(all_train_texts)
+    print(f"  Loaded Gemma-4-E4B corpus | ZERO-LEAKAGE Train-Only CharVocab: {vocab.size} unique chars", flush=True)
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print(f"\n=== PHASE 2: PyTorch GPU Training (Device: {device}) ===", flush=True)

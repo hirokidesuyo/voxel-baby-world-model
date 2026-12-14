@@ -1,0 +1,14 @@
+
+================ PHASE 1: RIGOROUS RE-EVALUATION OF EXISTING CHECKPOINTS ================
+  [Reeval Stage3.6 pure_rl] Tr7=44.4% | Ho2=12.2% (any=22.8%, stut=30.8%)
+  [Reeval Stage3.6 wm_4step] Tr7=52.7% | Ho2=15.5% (any=33.8%, stut=33.8%)
+  [Reeval Stage4e pure_rl] UnseenJP=97.2% | OOV=34.4% | CrossProbe(h=100.0%, lang=100.0%, shuf=35.0%)
+  [Reeval Stage4e wm_4step] UnseenJP=96.7% | OOV=45.0% | CrossProbe(h=95.8%, lang=91.7%, shuf=35.0%)
+  Warm-started 26 tensors from stage3_6_wm_4step_stage36.pt (MaskedCharCNN is 100% FRESH/UNTRAINED!)
+  [Reeval Stage4e u=0 Random CNN] CrossProbe(h=75.0%, lang=70.8%, shuf=32.0%)
+  [Reeval Stage5g pure_rl] Tr7=59.7% | Ho2=7.2% (any=13.2%, slot1=58.8%, slot2=17.2%, stut=42.8%)
+  [Reeval Stage5g wm_4step] Tr7=53.2% | Ho2=24.0% (any=36.8%, slot1=55.8%, slot2=39.8%, stut=28.8%)
+  [LLM] Gemma-4-E4B-it server ready in 7.0s
+  [LLM] Gemma-4-E4B-it server stopped (VRAM freed).
+  [Reeval Stage4e Live Baby->Parent NO-COORD] 9/18 (50.0%) | Holdout=2/4 (50.0%)
+Saved D:\voxel_baby_exp\audit_reeval.json

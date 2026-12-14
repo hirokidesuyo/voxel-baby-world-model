@@ -1,0 +1,72 @@
+
+================ PHASE 4: STAGE 5g ECHO ABLATION (3 SEEDS) ================
+
+--- Training NoEcho_s11 (wm_coef=1.5, H=4, echo_w0=0.0, p_model0=0.0, n_envs=96, n_updates=750) ---
+  [NoEcho_s11 u=0 ZERO-LEAKAGE] Train7=2.1% | Holdout2=4.2% (chance=2.8%)
+  [NoEcho_s11 u=250/750 67.5s] SILENT-ENGLISH Tr7=18.2% | ZERO-SHOT Ho2=6.8% [anyOrder=11.2%] (Need=21.2% Zone=73.8%)
+  [NoEcho_s11 u=500/750 128.2s] SILENT-ENGLISH Tr7=40.4% | ZERO-SHOT Ho2=11.2% [anyOrder=22.5%] (Need=76.3% Zone=33.1%)
+  [NoEcho_s11 u=750/750 189.7s] SILENT-ENGLISH Tr7=49.8% | ZERO-SHOT Ho2=16.9% [anyOrder=30.0%] (Need=79.4% Zone=46.9%)
+
+[NoEcho_s11 FINAL] (204.3s) Train7=49.9% | ZERO-SHOT Holdout2=14.7% (anyOrder=26.4%, chance=2.8%) | slot1_need=57.4% slot2_zone=25.6% stutter=32.7%
+    Muted Self-Audio -> Train7=15.6% | Holdout2=3.6% (anyOrder=10.7%)
+    Holdout cell5 (water right): exact=20.0%, anyOrder=38.0% (slot1=40.7% slot2=39.3% stut=22.7%) top3=[('water right', 30), ('right water', 27), ('water water', 20)]
+    Holdout cell7 (cold left):   exact=9.3%, anyOrder=14.7% (slot1=74.0% slot2=12.0% stut=42.7%) top3=[('cold cold', 62), ('cold right', 15), ('cold left', 14)]
+
+--- Training WithEcho_s11 (wm_coef=1.5, H=4, echo_w0=0.25, p_model0=0.5, n_envs=96, n_updates=750) ---
+  [WithEcho_s11 u=0 ZERO-LEAKAGE] Train7=2.1% | Holdout2=4.2% (chance=2.8%)
+  [WithEcho_s11 u=250/750 66.9s] SILENT-ENGLISH Tr7=19.3% | ZERO-SHOT Ho2=3.1% [anyOrder=6.2%] (Need=30.0% Zone=49.4%)
+  [WithEcho_s11 u=500/750 128.7s] SILENT-ENGLISH Tr7=52.9% | ZERO-SHOT Ho2=10.7% [anyOrder=16.9%] (Need=80.0% Zone=31.9%)
+  [WithEcho_s11 u=750/750 194.4s] SILENT-ENGLISH Tr7=60.3% | ZERO-SHOT Ho2=16.9% [anyOrder=20.6%] (Need=90.0% Zone=26.9%)
+
+[WithEcho_s11 FINAL] (206.6s) Train7=58.5% | ZERO-SHOT Holdout2=14.7% (anyOrder=21.4%, chance=2.8%) | slot1_need=71.7% slot2_zone=22.0% stutter=46.0%
+    Muted Self-Audio -> Train7=25.2% | Holdout2=7.0% (anyOrder=11.7%)
+    Holdout cell5 (water right): exact=22.0%, anyOrder=32.7% (slot1=58.7% slot2=36.7% stut=35.3%) top3=[('water water', 39), ('water right', 33), ('right water', 16)]
+    Holdout cell7 (cold left):   exact=7.3%, anyOrder=10.0% (slot1=84.7% slot2=7.3% stut=56.7%) top3=[('cold cold', 85), ('cold right', 28), ('cold left', 11)]
+  [Stage 5g Seed 11 saved]
+
+--- Training NoEcho_s22 (wm_coef=1.5, H=4, echo_w0=0.0, p_model0=0.0, n_envs=96, n_updates=750) ---
+  [NoEcho_s22 u=0 ZERO-LEAKAGE] Train7=3.3% | Holdout2=1.7% (chance=2.8%)
+  [NoEcho_s22 u=250/750 65.8s] SILENT-ENGLISH Tr7=28.4% | ZERO-SHOT Ho2=4.4% [anyOrder=8.8%] (Need=18.8% Zone=70.7%)
+  [NoEcho_s22 u=500/750 127.5s] SILENT-ENGLISH Tr7=44.7% | ZERO-SHOT Ho2=13.8% [anyOrder=30.6%] (Need=53.8% Zone=68.8%)
+  [NoEcho_s22 u=750/750 188.9s] SILENT-ENGLISH Tr7=53.1% | ZERO-SHOT Ho2=10.0% [anyOrder=20.6%] (Need=71.2% Zone=41.2%)
+
+[NoEcho_s22 FINAL] (203.3s) Train7=53.0% | ZERO-SHOT Holdout2=13.3% (anyOrder=27.0%, chance=2.8%) | slot1_need=52.3% slot2_zone=27.4% stutter=32.0%
+    Muted Self-Audio -> Train7=16.1% | Holdout2=6.0% (anyOrder=13.7%)
+    Holdout cell5 (water right): exact=10.0%, anyOrder=18.7% (slot1=71.3% slot2=12.7% stut=46.0%) top3=[('water water', 69), ('water left', 15), ('water right', 15)]
+    Holdout cell7 (cold left):   exact=16.7%, anyOrder=35.3% (slot1=33.3% slot2=42.0% stut=18.0%) top3=[('water left', 29), ('left cold', 28), ('cold left', 25)]
+
+--- Training WithEcho_s22 (wm_coef=1.5, H=4, echo_w0=0.25, p_model0=0.5, n_envs=96, n_updates=750) ---
+  [WithEcho_s22 u=0 ZERO-LEAKAGE] Train7=3.3% | Holdout2=1.7% (chance=2.8%)
+  [WithEcho_s22 u=250/750 67.1s] SILENT-ENGLISH Tr7=22.2% | ZERO-SHOT Ho2=6.8% [anyOrder=9.3%] (Need=34.4% Zone=48.1%)
+  [WithEcho_s22 u=500/750 128.2s] SILENT-ENGLISH Tr7=46.1% | ZERO-SHOT Ho2=21.3% [anyOrder=25.6%] (Need=83.7% Zone=35.0%)
+  [WithEcho_s22 u=750/750 189.2s] SILENT-ENGLISH Tr7=61.6% | ZERO-SHOT Ho2=27.5% [anyOrder=34.4%] (Need=90.0% Zone=40.6%)
+
+[WithEcho_s22 FINAL] (202.7s) Train7=57.4% | ZERO-SHOT Holdout2=28.6% (anyOrder=33.7%, chance=2.8%) | slot1_need=73.3% slot2_zone=34.3% stutter=34.0%
+    Muted Self-Audio -> Train7=19.3% | Holdout2=10.3% (anyOrder=15.0%)
+    Holdout cell5 (water right): exact=25.3%, anyOrder=32.7% (slot1=65.3% slot2=31.3% stut=29.3%) top3=[('water right', 38), ('water water', 37), ('water cold', 14)]
+    Holdout cell7 (cold left):   exact=32.0%, anyOrder=34.7% (slot1=81.3% slot2=37.3% stut=38.7%) top3=[('cold cold', 58), ('cold left', 48), ('cold water', 9)]
+  [Stage 5g Seed 22 saved]
+
+--- Training NoEcho_s33 (wm_coef=1.5, H=4, echo_w0=0.0, p_model0=0.0, n_envs=96, n_updates=750) ---
+  [NoEcho_s33 u=0 ZERO-LEAKAGE] Train7=3.1% | Holdout2=3.4% (chance=2.8%)
+  [NoEcho_s33 u=250/750 65.8s] SILENT-ENGLISH Tr7=20.9% | ZERO-SHOT Ho2=4.4% [anyOrder=14.3%] (Need=20.0% Zone=75.0%)
+  [NoEcho_s33 u=500/750 127.0s] SILENT-ENGLISH Tr7=37.3% | ZERO-SHOT Ho2=5.7% [anyOrder=18.8%] (Need=61.2% Zone=45.0%)
+  [NoEcho_s33 u=750/750 188.2s] SILENT-ENGLISH Tr7=49.1% | ZERO-SHOT Ho2=10.7% [anyOrder=21.2%] (Need=70.6% Zone=41.2%)
+
+[NoEcho_s33 FINAL] (202.9s) Train7=49.6% | ZERO-SHOT Holdout2=13.7% (anyOrder=24.7%, chance=2.8%) | slot1_need=54.3% slot2_zone=24.0% stutter=34.4%
+    Muted Self-Audio -> Train7=18.4% | Holdout2=7.0% (anyOrder=14.7%)
+    Holdout cell5 (water right): exact=12.0%, anyOrder=18.7% (slot1=69.3% slot2=16.0% stut=48.0%) top3=[('water water', 68), ('water right', 18), ('cold water', 14)]
+    Holdout cell7 (cold left):   exact=15.3%, anyOrder=30.7% (slot1=39.3% slot2=32.0% stut=20.7%) top3=[('cold left', 23), ('left cold', 23), ('cold cold', 18)]
+
+--- Training WithEcho_s33 (wm_coef=1.5, H=4, echo_w0=0.25, p_model0=0.5, n_envs=96, n_updates=750) ---
+  [WithEcho_s33 u=0 ZERO-LEAKAGE] Train7=3.1% | Holdout2=3.4% (chance=2.8%)
+  [WithEcho_s33 u=250/750 66.8s] SILENT-ENGLISH Tr7=22.1% | ZERO-SHOT Ho2=9.4% [anyOrder=13.8%] (Need=24.4% Zone=81.9%)
+  [WithEcho_s33 u=500/750 127.6s] SILENT-ENGLISH Tr7=51.6% | ZERO-SHOT Ho2=16.2% [anyOrder=21.9%] (Need=83.2% Zone=34.4%)
+  [WithEcho_s33 u=750/750 187.9s] SILENT-ENGLISH Tr7=55.7% | ZERO-SHOT Ho2=15.7% [anyOrder=18.8%] (Need=93.8% Zone=23.1%)
+
+[WithEcho_s33 FINAL] (201.0s) Train7=54.7% | ZERO-SHOT Holdout2=12.3% (anyOrder=15.7%, chance=2.8%) | slot1_need=81.7% slot2_zone=16.6% stutter=60.0%
+    Muted Self-Audio -> Train7=11.3% | Holdout2=4.3% (anyOrder=8.0%)
+    Holdout cell5 (water right): exact=7.3%, anyOrder=9.3% (slot1=91.3% slot2=9.3% stut=76.0%) top3=[('water water', 113), ('water right', 11), ('water left', 9)]
+    Holdout cell7 (cold left):   exact=17.3%, anyOrder=22.0% (slot1=72.0% slot2=24.0% stut=44.0%) top3=[('cold cold', 64), ('cold left', 26), ('cold water', 11)]
+  [Stage 5g Seed 33 saved]
+Saved D:\voxel_baby_exp\audit_stage5g_echo_ablation.json

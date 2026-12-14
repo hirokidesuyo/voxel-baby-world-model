@@ -1,16 +1,16 @@
 """
-STAGE 3.6: Single-Word 3D Grounding -> Breaking the 6-Word Zero-Shot Ceiling (ZERO Language Rewards!)
-Tests our exact mechanistic hypothesis from Stage 3 / 3.5b:
+STAGE 3.6: Single-Symbol 3D Location Grounding via Context A (30% Universal Treat) in a Fixed-Rule Parent World
+Mechanistic design:
   - Why did Stage 3 / 3.5b stutter ウウ/ママ (4.0-8.3% zero-shot)?
-    Because location words (カ/ト/ソ) had ZERO physical meaning on their own in the 3D world!
-  - Stage 3.6 adds natural Single-Word 3D Location Grounding (30% of training episodes):
-      * Context A (30%, Location-Only): All 3 needs are equally medium-low (8.0, 8.0, 8.0 — zero need bias!).
-        Emitting a SINGLE 3D-zone word (カ/ト/ソ) drops a universal treat (+6 to all needs) at that 3D zone!
-        -> Directly anchors カ=North Shelf(z=1), ト=SW Floor, ソ=SE Floor in the 3D world with ZERO leakage!
-      * Context C (70%, Full 2-Word): ONLY the 7 training cells (0 exposures to ウ・ソ and マ・ト!).
-        Emitting [Need(ピ/ウ/マ)] + [Zone(カ/ト/ソ)] drops that color block at that 3D zone.
-  - STILL ZERO language rewards, STILL 0 exposures to Holdout A (ウ・ソ) and Holdout B (マ・ト),
-    evaluated on the EXACT SAME 100%-silent-parent eval_stage3 (chance = 1/36 = 2.8%)!
+    Because location symbols (カ/ト/ソ) had no standalone payoff in the fixed-rule environment.
+  - Stage 3.6 mixes 30% Context A (Single-Symbol 3D Location Grounding) with 70% Context C (Train-7 2-symbol):
+      * Context A (30%, Location-Only): All 3 needs are symmetric (7.0-9.5).
+        Emitting a SINGLE 3D-zone symbol (カ/ト/ソ) drops a universal treat (+6 to all needs) at that 3D zone,
+        individually anchoring カ=North Shelf(z=1), ト=SW Floor, ソ=SE Floor without exposing Holdout pairs.
+      * Context C (70%, Full 2-Symbol): ONLY the 7 training cells (0 exposures to ウ・ソ and マ・ト!).
+        Emitting [Need(ピ/ウ/マ)] + [Zone(カ/ト/ソ)] drops that color block at that 3D zone via the hardcoded rule table.
+  - No extrinsic language reward (homeostatic/survival reward only), 0 exposures to Holdout A (ウ・ソ) and Holdout B (マ・ト),
+    evaluated on the 100%-silent-parent eval_stage3 (random pair chance = 1/36 = 2.78%).
 """
 import sys
 import time

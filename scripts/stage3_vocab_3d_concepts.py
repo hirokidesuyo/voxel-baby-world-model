@@ -1,6 +1,6 @@
 """
-STAGE 3: Vocabulary & 3D Concept Expansion (6 Proto-Words: 3 Needs x 3 3D-Zones = 9 Concepts)
-  - Expands minimal 2-sound system to 6 proto-syllables (ZERO natural language, ZERO language rewards):
+STAGE 3: 6-Symbol (2-Slot) Behavioral Mapping & Combinatorial Generalization in a Fixed-Rule Parent 3D World
+  - NOTE: The environment uses a hardcoded 2-slot rule table (NOT open-ended language emergence):
       * Slot 1 (Need / Color):  1=ピ(Hunger/Red), 2=ウ(Thirst/Blue), 3=マ(Warmth/Yellow)
       * Slot 2 (3D Zone):       4=カ(North Shelf z=1), 5=ト(SW Floor z=0), 6=ソ(SE Floor z=0)
   - 36 possible 2-sound pairs -> random chance = 1/36 = 2.78%!
@@ -309,17 +309,29 @@ class Stage3WorldModelNet(nn.Module):
 
 
 def eval_stage3(model, device, n_trials_per_cell=150, seed=7070, mute_self_audio=False):
+    """
+    Rigorous silent evaluation using ALL trials (n_trials_per_cell) as denominator:
+      - exact: p == (need+1, zone+4)
+      - any_order: p in {(need+1, zone+4), (zone+4, need+1)}
+      - need: strict slot-1 match (p[0] == need+1)
+      - zone: strict slot-2 match (p[1] == zone+4)
+      - emission_rate: % of trials emitting >= 2 sounds within horizon
+      - stutter_rate: % of 2-sound emissions with identical symbols (p[0] == p[1])
+    """
     model.eval()
     rng = np.random.default_rng(seed)
     results = {}
     train_accs, hold_accs = [], []
+    train_any_accs, hold_any_accs = [], []
     hold_need_accs, hold_zone_accs = [], []
+    hold_emit_rates, hold_stutter_rates = [], []
 
     for cell in range(9):
         need = cell // 3
         zone = cell % 3
         target_pair = (need + 1, zone + 4)
-        exact, need_ok, zone_ok, emitted = 0, 0, 0, 0
+        rev_pair = (zone + 4, need + 1)
+        exact, any_ord, need_ok, zone_ok, emitted, stutter = 0, 0, 0, 0, 0, 0
         counts = {}
         for tr in range(n_trials_per_cell):
             env = Voxel3DStage3World(np.random.default_rng(seed * 100 + cell * 1000 + tr), allowed_cells=(cell,))
@@ -336,11 +348,15 @@ def eval_stage3(model, device, n_trials_per_cell=150, seed=7070, mute_self_audio
                     if len(snd_buf) == 2:
                         p = (snd_buf[0], snd_buf[1])
                         emitted += 1
+                        if p[0] == p[1]:
+                            stutter += 1
                         if p == target_pair:
                             exact += 1
-                        if p[0] == target_pair[0]:
+                        if p in (target_pair, rev_pair):
+                            any_ord += 1
+                        if p[0] == target_pair[0]:  # strict slot-1 match
                             need_ok += 1
-                        if p[1] == target_pair[1]:
+                        if p[1] == target_pair[1]:  # strict slot-2 match
                             zone_ok += 1
                         lbl = TOK_NAMES[p[0]] + TOK_NAMES[p[1]]
                         counts[lbl] = counts.get(lbl, 0) + 1
@@ -350,25 +366,46 @@ def eval_stage3(model, device, n_trials_per_cell=150, seed=7070, mute_self_audio
                     obs[89:96] = np.array([1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], dtype=np.float32)
                 if done:
                     break
-        denom = max(1, emitted)
+        denom = max(1, n_trials_per_cell)
         ex_pct = round(100.0 * exact / denom, 1)
+        any_pct = round(100.0 * any_ord / denom, 1)
         nd_pct = round(100.0 * need_ok / denom, 1)
         zn_pct = round(100.0 * zone_ok / denom, 1)
+        emit_pct = round(100.0 * emitted / denom, 1)
+        stut_pct = round(100.0 * stutter / max(1, emitted), 1)
         top3 = sorted(counts.items(), key=lambda x: -x[1])[:3]
         key = f"cell{cell}_{TOK_NAMES[target_pair[0]]}{TOK_NAMES[target_pair[1]]}{'_HOLDOUT' if cell in HOLDOUT_CELLS else ''}"
-        results[key] = {"exact": ex_pct, "need": nd_pct, "zone": zn_pct, "emitted": emitted, "top3": top3}
+        results[key] = {
+            "exact": ex_pct,
+            "any_order": any_pct,
+            "need": nd_pct,
+            "zone": zn_pct,
+            "emitted": emitted,
+            "n_trials": n_trials_per_cell,
+            "emission_rate": emit_pct,
+            "stutter_rate": stut_pct,
+            "top3": top3,
+        }
         if cell in TRAIN_CELLS:
             train_accs.append(ex_pct)
+            train_any_accs.append(any_pct)
         else:
             hold_accs.append(ex_pct)
+            hold_any_accs.append(any_pct)
             hold_need_accs.append(nd_pct)
             hold_zone_accs.append(zn_pct)
+            hold_emit_rates.append(emit_pct)
+            hold_stutter_rates.append(stut_pct)
 
     return {
         "train7_avg_exact": round(float(np.mean(train_accs)), 1),
+        "train7_avg_any_order": round(float(np.mean(train_any_accs)), 1),
         "holdout2_avg_exact": round(float(np.mean(hold_accs)), 1),
+        "holdout2_avg_any_order": round(float(np.mean(hold_any_accs)), 1),
         "holdout2_need_acc": round(float(np.mean(hold_need_accs)), 1),
         "holdout2_zone_acc": round(float(np.mean(hold_zone_accs)), 1),
+        "holdout2_emission_rate": round(float(np.mean(hold_emit_rates)), 1),
+        "holdout2_stutter_rate": round(float(np.mean(hold_stutter_rates)), 1),
         "per_cell": results,
     }
 

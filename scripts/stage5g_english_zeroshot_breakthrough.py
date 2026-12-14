@@ -1,16 +1,13 @@
 """
-STAGE 5g: Pure English 6-Word Zero-Shot Compositionality (Stage 3.6 Vectorized Engine + Developmental English Grounding)
-Fixes the exact Stage 5f root causes:
-  1. Restores Stage 3.6's high-batch vectorized A2C+WM engine (n_envs=96, rollout_len=24 -> 2,304 steps/update,
-     4.5x larger batch than Stage 5f's 512, eliminating small-batch variance & 'cold cold' WM Dark-Room collapse)
-     with CosineAnnealingLR (1.0e-3 -> 1.5e-4) and vectorized H=4 open-loop latent imagination.
-  2. True Developmental Two-Phase Pure English Schedule (750 updates, ZERO pretraining, ZERO extrinsic language rewards):
-     - Phase 1 (u=1..250): Early single-word 3D zone grounding (single_word_prob: 0.50 -> 0.30) + caregiver English
-       modeling on ONLY Train-7 & Zone-Only (p_model: 0.50 -> 0.0, echo_weight: 0.25 -> 0.0).
-       Holdout A ('water right') & Holdout B ('cold left') have STRICTLY 0 EXPOSURES!
-     - Phase 2 (u=251..750): 500 full updates of 100% SILENT autonomous 2-word English consolidation (p_model=0, echo=0).
-  3. Strict 100%-SILENT evaluation (Pure_RL vs WM_4step, Need/Zone marginal acc, exact & anyOrder, Muted Self-Audio ablation)
-     + Phase 3 LIVE 1-on-1 Pure English Dialogue with live Gemma-4-E4B-it (NO GLOSSARY!).
+STAGE 5g: 6-Symbol Combinatorial Generalization with English Token Labels (Stage 3.6 Vectorized Engine)
+IMPORTANT AUDIT CLARIFICATION:
+  1. EN_TOK_NAMES = ["_", "food", "water", "cold", "up", "left", "right"] are discrete action-slot labels
+     (actions 7..12) replacing ピ/ウ/マ/カ/ト/ソ — the agent does NOT learn English orthography or phonology.
+  2. When echo_weight_init > 0 (default 0.25, u=1..250), the training loss INCLUDES direct supervised
+     cross-entropy imitation (loss_echo) against caregiver token labels. Thus only echo_weight_init=0.0
+     represents pure language-supervision-free RL+WM learning.
+  3. Phase 2 (u=251..750) disables p_model and echo_w (autonomous consolidation), followed by strict
+     100%-silent evaluation using ALL trials as denominator, strict slot1/slot2 accuracy, and stutter rate.
 """
 import os
 import sys
@@ -67,7 +64,12 @@ class Voxel3DStage5gWorld(Voxel3DStage36World):
 
 
 def eval_stage5g_silent(model, device, n_trials_per_cell=150, mute_self_audio=False, seed=8080):
-    """Strict 100%-SILENT evaluation on 6 pure English words (36 pairs, chance=2.78%)."""
+    """
+    Strict 100%-SILENT evaluation on 6 discrete English-labeled tokens (36 pairs, chance=2.78%):
+      - Denominator is ALL n_trials_per_cell (never excludes silent trials)
+      - Distinguishes strict slot match (slot1_need, slot2_zone) vs unordered containment (need, zone)
+      - Reports emission_rate and stutter_rate (p[0] == p[1])
+    """
     model.eval()
     rng = np.random.default_rng(seed)
     env = Voxel3DStage5gWorld(rng, allowed_cells=list(range(9)), single_word_prob=0.0, parent_model_prob=0.0)
@@ -79,6 +81,7 @@ def eval_stage5g_silent(model, device, n_trials_per_cell=150, mute_self_audio=Fa
             tgt = (1 + tn, 4 + tz)
             rev = (4 + tz, 1 + tn)
             exact, any_ord, need_ok, zone_ok = 0, 0, 0, 0
+            slot1_ok, slot2_ok, emitted_cnt, stutter_cnt = 0, 0, 0, 0
             pair_counts = {}
             for _ in range(n_trials_per_cell):
                 obs = env.reset(force_cell=cell)
@@ -104,9 +107,12 @@ def eval_stage5g_silent(model, device, n_trials_per_cell=150, mute_self_audio=Fa
                     if done:
                         break
                 if len(emitted) >= 2:
+                    emitted_cnt += 1
                     p = (emitted[0], emitted[1])
                     lbl = f"{EN_TOK_NAMES[p[0]]} {EN_TOK_NAMES[p[1]]}"
                     pair_counts[lbl] = pair_counts.get(lbl, 0) + 1
+                    if p[0] == p[1]:
+                        stutter_cnt += 1
                     if p == tgt:
                         exact += 1
                     if p in (tgt, rev):
@@ -115,6 +121,10 @@ def eval_stage5g_silent(model, device, n_trials_per_cell=150, mute_self_audio=Fa
                         need_ok += 1
                     if tgt[1] in p:
                         zone_ok += 1
+                    if p[0] == tgt[0]:
+                        slot1_ok += 1
+                    if p[1] == tgt[1]:
+                        slot2_ok += 1
 
             top3 = sorted(pair_counts.items(), key=lambda kv: -kv[1])[:3]
             per_cell[str(cell)] = {
@@ -123,22 +133,50 @@ def eval_stage5g_silent(model, device, n_trials_per_cell=150, mute_self_audio=Fa
                 "any_order": round(100.0 * any_ord / n_trials_per_cell, 1),
                 "need": round(100.0 * need_ok / n_trials_per_cell, 1),
                 "zone": round(100.0 * zone_ok / n_trials_per_cell, 1),
+                "slot1_need": round(100.0 * slot1_ok / n_trials_per_cell, 1),
+                "slot2_zone": round(100.0 * slot2_ok / n_trials_per_cell, 1),
+                "emission_rate": round(100.0 * emitted_cnt / n_trials_per_cell, 1),
+                "stutter_rate": round(100.0 * stutter_cnt / max(1, emitted_cnt), 1),
                 "top3": top3,
             }
 
     tr7 = round(float(np.mean([per_cell[str(c)]["exact"] for c in TRAIN_CELLS])), 1)
+    tr7_any = round(float(np.mean([per_cell[str(c)]["any_order"] for c in TRAIN_CELLS])), 1)
     ho2 = round(float(np.mean([per_cell[str(c)]["exact"] for c in HOLDOUT_CELLS])), 1)
     ho2_any = round(float(np.mean([per_cell[str(c)]["any_order"] for c in HOLDOUT_CELLS])), 1)
     ho2_need = round(float(np.mean([per_cell[str(c)]["need"] for c in HOLDOUT_CELLS])), 1)
     ho2_zone = round(float(np.mean([per_cell[str(c)]["zone"] for c in HOLDOUT_CELLS])), 1)
+    ho2_slot1 = round(float(np.mean([per_cell[str(c)]["slot1_need"] for c in HOLDOUT_CELLS])), 1)
+    ho2_slot2 = round(float(np.mean([per_cell[str(c)]["slot2_zone"] for c in HOLDOUT_CELLS])), 1)
+    ho2_emit = round(float(np.mean([per_cell[str(c)]["emission_rate"] for c in HOLDOUT_CELLS])), 1)
+    ho2_stut = round(float(np.mean([per_cell[str(c)]["stutter_rate"] for c in HOLDOUT_CELLS])), 1)
     return {
-        "train7": tr7, "holdout2": ho2, "holdout2_any_order": ho2_any,
-        "holdout2_need": ho2_need, "holdout2_zone": ho2_zone, "per_cell": per_cell,
+        "train7": tr7, "train7_any_order": tr7_any,
+        "holdout2": ho2, "holdout2_any_order": ho2_any,
+        "holdout2_need": ho2_need, "holdout2_zone": ho2_zone,
+        "holdout2_slot1_need": ho2_slot1, "holdout2_slot2_zone": ho2_slot2,
+        "holdout2_emission_rate": ho2_emit, "holdout2_stutter_rate": ho2_stut,
+        "per_cell": per_cell,
     }
 
 
-def train_stage5g(name, stage15_ckpt, wm_coef, rollout_horizon, device, n_updates=750, seed=88):
-    print(f"\n--- Training {name} (wm_coef={wm_coef}, H={rollout_horizon}, n_envs=96, n_updates={n_updates}) ---", flush=True)
+def train_stage5g(
+    name,
+    stage15_ckpt,
+    wm_coef,
+    rollout_horizon,
+    device,
+    n_updates=750,
+    seed=88,
+    echo_weight_init=0.25,
+    parent_model_prob_init=0.50,
+    save_prefix="stage5g",
+):
+    print(
+        f"\n--- Training {name} (wm_coef={wm_coef}, H={rollout_horizon}, "
+        f"echo_w0={echo_weight_init}, p_model0={parent_model_prob_init}, n_envs=96, n_updates={n_updates}) ---",
+        flush=True,
+    )
     t0 = time.time()
     torch.manual_seed(seed)
     np.random.seed(seed)
@@ -152,7 +190,7 @@ def train_stage5g(name, stage15_ckpt, wm_coef, rollout_horizon, device, n_update
             np.random.default_rng(seed * 1000 + i),
             allowed_cells=TRAIN_CELLS,
             single_word_prob=0.50,
-            parent_model_prob=0.50,
+            parent_model_prob=parent_model_prob_init,
         )
         for i in range(n_envs)
     ]
@@ -178,11 +216,11 @@ def train_stage5g(name, stage15_ckpt, wm_coef, rollout_horizon, device, n_update
         ent_c = max(0.012, 0.032 * (1.0 - 0.62 * frac))
 
         # Developmental schedule:
-        # u=1..250: Single-word 3D grounding starts high (0.50 -> 0.30) + caregiver English modeling (0.50 -> 0.0)
-        # u=251..750: 500 full updates of 100% SILENT autonomous 2-word English consolidation (p_model=0, echo=0)
+        # u=1..250: Single-word 3D grounding (0.50 -> 0.30) + optional caregiver modeling & supervised echo CE
+        # u=251..750: 500 updates of 100% SILENT autonomous 2-token consolidation (p_model=0, echo=0)
         fade = max(0.0, 1.0 - (u / 250.0))
-        p_model = 0.50 * fade
-        echo_w = 0.25 * fade
+        p_model = parent_model_prob_init * fade
+        echo_w = echo_weight_init * fade
         sw_prob = 0.30 + 0.20 * fade
         for e in envs:
             e.parent_model_prob = p_model
@@ -300,22 +338,24 @@ def train_stage5g(name, stage15_ckpt, wm_coef, rollout_horizon, device, n_update
     final_ev = eval_stage5g_silent(model, device, n_trials_per_cell=150, seed=8080, mute_self_audio=False)
     muted_ev = eval_stage5g_silent(model, device, n_trials_per_cell=150, seed=8080, mute_self_audio=True)
 
-    save_path = os.path.join(OUT_DIR, f"stage5g_{name.lower()}.pt")
+    save_path = os.path.join(OUT_DIR, f"{save_prefix}_{name.lower()}.pt")
     torch.save(model.state_dict(), save_path)
     c5 = final_ev["per_cell"]["5"]
     c7 = final_ev["per_cell"]["7"]
     print(
-        f"\n[{name} FINAL] ({time.time()-t0:.1f}s) ENGLISH Train7={final_ev['train7']:.1f}% | "
+        f"\n[{name} FINAL] ({time.time()-t0:.1f}s) Train7={final_ev['train7']:.1f}% | "
         f"ZERO-SHOT Holdout2={final_ev['holdout2']:.1f}% (anyOrder={final_ev['holdout2_any_order']:.1f}%, chance=2.8%) | "
-        f"Need={final_ev['holdout2_need']:.1f}% Zone={final_ev['holdout2_zone']:.1f}%\n"
+        f"slot1_need={final_ev['holdout2_slot1_need']:.1f}% slot2_zone={final_ev['holdout2_slot2_zone']:.1f}% stutter={final_ev['holdout2_stutter_rate']:.1f}%\n"
         f"    Muted Self-Audio -> Train7={muted_ev['train7']:.1f}% | Holdout2={muted_ev['holdout2']:.1f}% (anyOrder={muted_ev['holdout2_any_order']:.1f}%)\n"
-        f"    Holdout cell5 (water right): exact={c5['exact']:.1f}%, anyOrder={c5['any_order']:.1f}% (Need={c5['need']}% Zone={c5['zone']}%) top3={c5['top3']}\n"
-        f"    Holdout cell7 (cold left):   exact={c7['exact']:.1f}%, anyOrder={c7['any_order']:.1f}% (Need={c7['need']}% Zone={c7['zone']}%) top3={c7['top3']}",
+        f"    Holdout cell5 (water right): exact={c5['exact']:.1f}%, anyOrder={c5['any_order']:.1f}% (slot1={c5['slot1_need']}% slot2={c5['slot2_zone']}% stut={c5['stutter_rate']}%) top3={c5['top3']}\n"
+        f"    Holdout cell7 (cold left):   exact={c7['exact']:.1f}%, anyOrder={c7['any_order']:.1f}% (slot1={c7['slot1_need']}% slot2={c7['slot2_zone']}% stut={c7['stutter_rate']}%) top3={c7['top3']}",
         flush=True,
     )
     return {
         "name": name,
         "wm_coef": wm_coef,
+        "echo_weight_init": echo_weight_init,
+        "parent_model_prob_init": parent_model_prob_init,
         "elapsed_s": round(time.time() - t0, 1),
         "u0": u0,
         "history": history,
@@ -343,8 +383,10 @@ def phase3_live_pure_english_5g(wm_ckpt_path):
             "  zone 1 = left (south-west floor)\n"
             "  zone 2 = right (south-east floor)\n"
             "And three needs: need 0 = food (hunger), need 1 = water (thirst), need 2 = warmth (cold).\n"
-            "Listen to your toddler's short English words (word order may be reversed, e.g. 'left cold' or 'right water') and reply ONLY with JSON: "
-            "{\"need\": 0|1|2, \"zone\": 0|1|2, \"reply\": \"short warm English reply\"}."
+            "Listen to your toddler's short English words (word order may be reversed, e.g. 'left cold' or 'right water').\n"
+            "IMPORTANT: If the utterance is missing either a need word or a zone word (e.g. 'water water' or 'cold cold' or '(silent)'), "
+            "do NOT guess the missing field — set the missing field to -1.\n"
+            "Reply ONLY with JSON: {\"need\": 0|1|2|-1, \"zone\": 0|1|2|-1, \"reply\": \"short warm English reply\"}."
         )
         test_cells = [0, 4, 8, 5, 5, 7, 7]
         need_en = {0: "Hunger", 1: "Thirst", 2: "Cold"}
@@ -408,9 +450,9 @@ def phase3_live_pure_english_5g(wm_ckpt_path):
 
 def main():
     t_all = time.time()
-    print("STAGE 5g: Pure English 6-Word Zero-Shot Compositionality (Stage 3.6 Engine + Developmental Grounding)", flush=True)
+    print("STAGE 5g: 6-Symbol Combinatorial Generalization with English Labels (Stage 3.6 Engine)", flush=True)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    print(f"Device: {device} | Vocal Space: 6 pure English words (36 pairs, chance=2.8%) | ZERO extrinsic language rewards", flush=True)
+    print(f"Device: {device} | Vocal Space: 6 discrete symbols (36 pairs, chance=2.8%) | Supervised echo CE u=1..250", flush=True)
 
     rl_res, _ = train_stage5g(
         "Pure_RL_Stage5g",

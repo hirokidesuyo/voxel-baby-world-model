@@ -1,88 +1,77 @@
-# Voxel Baby 3D World Model (`Stage 1 → Stage 5g`)
+# Voxel Baby 3D World Model (`Stage 1 → Stage 5g + Rigorous Audit`)
 
-**言語報酬ゼロ・事前学習ゼロの3D世界モデルにおける、プロト言語創発・自然日本語3軸同時接地・辞書なし純英語ゼロショット構成性**  
-*Zero-Pretraining, Zero-Language-Reward Emergent Proto-Language, Unified 3-Axis Natural Japanese Grounding, and Dictionary-Free Pure English Zero-Shot Compositionality via a 3D Recurrent World Model (`RecurrentWorldModel3DNet` + Live `Gemma-4-E4B-it`)*
+**3Dボクセル空間におけるマルチステップ世界モデル補助損失（`GRU, H=4`）と 6 離散シンボル組み合わせ汎化・3クラス日本語誘導の原理検証＆厳密監査リポジトリ**  
+*Empirical Evaluation and Audit of Multi-Step 3D World Model Auxiliary Loss for Combinatorial Symbol Generalization and 3-Zone Japanese Grounding*
+
+> [!IMPORTANT]
+> **2026-12-14 厳密監査について**：初期版実験のコード監査・データリーク除去・マルチシード再検証を実施し、過大評価や評価バグを修正しました。詳細は [`docs/rigorous_audit_report.md`](docs/rigorous_audit_report.md) を参照してください。
 
 ---
 
 ## 概要 / Overview
 
-本リポジトリは、**事前学習ゼロ（完全ランダム初期化）**かつ**言語報酬ゼロ（純粋な3D空間での生存・摂食回復のみ）**の小さな神経回路「赤ちゃん」を `5×5×3` の3Dボクセル空間で育て、以下の発達段階をノートPC 1台（Windows / NVIDIA RTX 3060 6GB VRAM）上で一貫実証した実験記録と再現コード一式です。
+本リポジトリは、`5×5×3` の離散3Dボクセル空間（重力・登段・視線遮蔽あり）で、再帰型ニューラルネットワーク＋マルチステップ世界モデル補助損失（`GRU + H=4` latent imagination）が **離散6シンボル（欲求3種 × 3D区画3種）の組み合わせ汎化** や **3クラス日本語テキスト誘導** にどのような影響を与えるかを、単一 GPU（Windows / RTX 3060 6GB VRAM）上で検証・監査したコードと実験結果一式です。
 
-1. **Stage 1 / 1.5**: 重力・登段（`z=1` 高台）・視線遮蔽のある3D空間で、**4ステップ開ループ想像（`GRU, H=4`）**を行う再帰型3D世界モデルを確立。
-2. **Stage 2 / 2.5**: 救済ドロップ=0の環境で最小2音（`ピッ`/`ウー`）が創発し、自己聴覚フィードバックループ（ミュートで `-23.0pt` 崩壊）と 2×2=4 ゼロショット構成性（`57.0%`）を実証。
-3. **Stage 3 〜 3.6**: 6語彙（欲求3語 `ピ/ウ/マ` × 3D区画3語 `カ/ト/ソ`、36通り・期待値 `2.8%`）へ拡張。場所単音に3D物理接地（万能おやつ `+6`）を与えることで、未経験2組（`ウソ`/`マト`）のゼロショット完全一致 **`20.6%`（期待値 7.4倍、RL比 2.2倍）** へ突破。
-4. **Stage 4 〜 4e**: 実機ローカルLLM親（`Gemma-4-E4B-it-Q4_K_M` via `llama-server.exe`）と未学習の **Masked Character 1D-CNN Bigram 聴覚野** を接続。**Stage 4e** にて、単一モデル・単一初期位置 `(2,2,0)` から**未見日本語言い換えに対する上・左・右の3軸同時接地 `96.7%`（上 `100%` / 左 `90%` / 右 `100%`）**を達成しつつ、**6語ゼロショット構成性 `25.0%`（期待値 8.9倍、Pure RL `14.4%` に対し `+10.6pt`）**を同時維持。
-5. **Stage 5 〜 5g**: 親LLM側のプロト語辞書を完全撤去し、活用のない孤立語的な**純英語6語（`food, water, cold × up, left, right`）**を発達的に獲得。最終段 **Stage 5g** にて、500 updates の完全無言自律固定後、未経験英語ペア（`water right` / `cold left`）のゼロショット完全一致 **`22.0%`（期待値 7.9倍、語順不問 `36.4%` = 13.1倍、Pure RL `8.3%` に対し `+13.7pt`）**を達成し、**辞書なし生 `Gemma-4-E4B-it` とのライブ英語対話 `4/7 (57.1%)`（既知3/3 + 未経験 `Cold@Left` の `"left cold"` 成功）**を実証した。
+### 監査後の主要結論（支持された知見 vs 棄却・訂正された主張）
 
----
+1. **支持された知見（5シード・言語教師なしで再現）**
+   - **Stage 3.6（5シード検証、`Pure_RL` vs `WM_4step`）**: 学習済み7組（`Train7`）の精度は両者同等（`48.6 ± 3.9%` vs `48.7 ± 3.1%`, `p_welch=0.965`）である一方、学習時露出0回の未見2組（`Holdout2`）において **2音目（場所シンボル）の一致率（`holdout2_slot2_zone`）で `WM_4step: 28.3 ± 5.2%` が `Pure_RL: 14.2 ± 5.4%` を全5シードで上回る有意差** が確認されました（`p_welch=0.0029`, Cohen's `d=2.666`）。
+   - 語順不問一致（`holdout2_any_order`）でも `28.2 ± 7.9%` vs `16.9 ± 5.7%`（`p_welch=0.0333`）、語順厳密一致（`holdout2_exact`）は `15.9 ± 4.5%` vs `9.9 ± 3.7%`（`p_welch=0.0520`, `p_paired=0.0470`, 期待値 `2.8%`）でした。
+   - **Stage 4e マルチタスク時の忘却耐性**: 日本語誘導の追加学習後、Stage 3.6 の未見2組保持率は `WM_4step: 21.2%`（語順不問 `46.2%`）に対し `Pure_RL: 10.4%`（語順不問 `17.5%`）でした。
 
-## 4つの厳格な研究原則 / Core Experimental Principles
-
-- **事前学習ゼロ**: 赤ちゃん側の視覚・運動・文字聴覚野はすべてランダム初期化から学習。
-- **言語報酬ゼロ**: 発声の一致や言語理解に対する直接報酬は一切なし。3D空間でのホメオスタシス回復（摂食）のみ。
-- **統一聴覚野**: 自己発声の聴覚フィードバックも親の発話も同じ聴覚系として処理。
-- **厳格ゼロリーク検証**: 未経験の2語組（`ウソ`/`マト` および `water right`/`cold left`）と未見日本語言い換えセットは学習時露出 0 回（`u=0` で期待値付近であることを毎回確認）。
+2. **棄却・訂正された主張**
+   - **「純粋英語獲得 / Stage 5g ブレークスルー」は非支持**: `EN_TOK_NAMES` は Stage 3.6 の離散6行動 `7..12` の表示ラベルを英語に貼り替えただけであり、音韻・綴り・語彙の習得ではありません。さらに `u=1..250` に直接教師あり交差エントロピー `loss_echo` が入っていたため「言語教師なし」ではなく、3シードのアブレーション（`no_echo` vs `with_echo`）でも `Holdout2` 厳密一致に統計的有意差はありませんでした（`13.90 ± 0.72%` vs `18.53 ± 8.80%`, `p_welch=0.4583`）。
+   - **「自然言語理解（Stage 4e）」は3クラス・キーワードバイグラム分類の範囲**: 語彙リーク（`train` のみ56文字）・`t0_Probe` 複製リーク・ライブ対話座標リークの3点を除去して再学習したところ、`UnseenJP` は **`Pure_RL (95.6%) > WM_4step (87.8%)`** であり、未知の言い回しや表記揺れ（`OOV_JP`）では両者とも **`44.4% 〜 50.0%`** へ急落しました。また未学習（`u=0`）ランダム初期化 CNN の時点でも Cross-Corpus `t0_Probe` は `62.5〜70.8%` 出ており、文字バイグラム共有のみで線形分離できていました。
+   - **「言語創発」ではない**: Stage 2〜3.6 は環境側がハードコード辞書テーブルで報酬源ブロックを出現させる固定ルール環境であり、双方学習による言語創発ではありません。
+   - **Stage 1.5 の不利指標**: `WM_4step` は生存率（`98.3%`）や4歩開ループ MSE（`0.0156→0.0181`）で良好な一方、**Object Permanence (`lag=8`) では `68.3%` と `Pure_RL` (`85.8%`) に -17.5pt 負け**、**段差登り予測 MSE (`climb_z0_to_z1`) も `0.2150` と `WM_1step` (`0.0288`) より悪化**していました。
 
 ---
 
-## 主要到達結果 / Key Milestones
+## 監査済み定量結果サマリー / Audited Results
 
-### Stage 5g：辞書なし純英語6語・ゼロショット構成性（`stage5g_summary.json`, 431.7s）
+### 1. Stage 3.6：6離散シンボル組み合わせ汎化（5シード・言語教師なし）
 
-Stage 1.5（言語ゼロ）から開始し、`u=1..250` で親の英語モデリング＋初期1語空間定着（Holdout2 露出0回）をフェードアウト、`u=251..750` の **500 updates を100%無言で自律固定**。
+シード `11, 22, 33, 44, 55`（各 `750 updates`, `n_trials_per_cell=150`, 全試行分母, 期待値 `2.78%`）。既存 Stage 1.5 チェックポイント（`seed=42`）から warm-start。
 
-| モデル（純英語6語 / 36組 / chance `2.8%`） | 学習済7組 (`Train7`) | 未経験2組 (`Holdout2` 完全一致) | 未経験2組 (語順不問) | Holdout `Need / Zone` | 自己聴覚ミュート (`Train7 / Ho2`) |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| `Pure_RL_Stage5g` (`wm=0.0`) | **58.9%** | 8.3% (3.0×) | 13.7% (4.9×) | `81.3% / 25.4%` | `18.8% / 4.0%` |
-| **`WM_4step_Stage5g` (`H=4, wm=1.5`)** | 53.7% | **22.0% (7.9×, +13.7pt)** | **36.4% (13.1×, +22.7pt)** | **`78.3% / 54.4%`** | **`19.3% (-34.4pt) / 15.7%`** |
+| 指標 | `Pure_RL` (平均±SD) | `WM_4step` (平均±SD) | 差 (`WM - RL`) | `p_welch` | `p_paired` | Cohen's `d` |
+|---|---:|---:|---:|---:|---:|---:|
+| `train7_exact` | 48.6 ± 3.9% | 48.7 ± 3.1% | +0.1pt | 0.9653 | 0.9600 | 0.028 |
+| `holdout2_exact` | 9.9 ± 3.7% | 15.9 ± 4.5% | +6.0pt | 0.0520 | 0.0470 | 1.452 |
+| `holdout2_any_order` | 16.9 ± 5.7% | 28.2 ± 7.9% | +11.4pt | 0.0333 | 0.0625 | 1.657 |
+| `holdout2_slot1_need` | 61.5 ± 5.8% | 56.7 ± 9.9% | -4.8pt | 0.3833 | 0.4960 | -0.592 |
+| **`holdout2_slot2_zone`** | 14.2 ± 5.4% | **28.3 ± 5.2%** | **+14.1pt** | **0.0029** | **0.0389** | **2.666** |
+| `holdout2_stutter_rate` | 37.6 ± 11.0% | 34.8 ± 4.3% | -2.8pt | 0.6183 | 0.6631 | -0.335 |
+| `muted_holdout2_exact` | 3.6 ± 1.5% | 8.3 ± 3.1% | +4.7pt | 0.0239 | 0.0209 | 1.925 |
 
-- 未経験 `cell5 (water right)`: **完全一致 `24.0%` / 語順不問 `40.7%`**（最頻出力1位 `water right` 36回、2位 `right water` 25回）
-- 未経験 `cell7 (cold left)`: **完全一致 `20.0%` / 語順不問 `32.0%`**（`cold left` 30回、`left cold` 18回）
-- **辞書なしライブ英語対話（`WM_4step_5g` → 生 `Gemma-4-E4B-it`）**: **`4/7 (57.1%)`**
-  - 既知 3/3（100%）: `"up food"`, `"water left"`, `"cold right"` すべて成功
-  - **未経験 Holdout `cell7 (Cold@Left)`**: Baby **`"left cold"`** → Parent LLM `"Oh, you're cold? Let's go to the left for warmth."` **[SUCCESS]**
+### 2. Stage 4e リーク除去版（Train-Only 56文字語彙・Cross-Corpus Probe・座標なしライブ対話）
 
-### Stage 4e：単一モデル3軸同時自然日本語接地（`stage4e_summary.json`, 788.3s）
+| モデル (`seed=42, 700u`) | `SeenJP` | `UnseenJP` | **`OOV_JP`** | `MutedParent` | Cross-Corpus `t0_Probe` (`u=0 → 最終`, shuf) | Stage 3.6 統一保持 (`Tr7 / Ho2 / any`) |
+|---|---:|---:|---:|---:|---|---|
+| `Pure_RL_4eClean` | **100.0%** | **95.6%** | 44.4% | 32.2% | `70.8% → 95.8%` (`shuf 32.7%`) | `57.7% / 10.4% / 17.5%` |
+| `WM_4step_4eClean` | 99.4% | 87.8% | **50.0%** | 34.4% | `62.5% → 91.7%` (`shuf 34.3%`) | **`63.8% / 21.2% / 46.2%`** |
 
-開放中央スタート `(2,2,0)`・左右対称登段 `(1,0,0)/(3,0,0)`。全3ゾーンが `t=0` で完全不可視かつ最短4歩で等距離。
+- **ライブ対話（`WM_4step_4eClean` ↔ `Gemma-4-E4B-it`）**:
+  - `Parent→Baby`（9ep）: `8/9 (88.9%)`（`<UNK>` 1〜3文字含む発話あり）
+  - `Baby→Parent`（座標なし・18ep）: **`12/18 (66.7%)`**、Holdout `3/4 (75.0%)`（※既存リーク版モデルを座標なしで再評価すると `9/18 = 50.0%`）
 
-| モデル (`700 updates`) | 学習済JP (`SeenJP`) | 未見JP言い換え (`UnseenJP`) | 軸別内訳 (`上z=1 / 左・南西 / 右・南東`) | 親無言 (`Muted`) | Stage 3.6 同時保持 (`Train7 / Holdout2`) |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| `Pure_RL_Stage4e` (`wm=0.0`) | 100.0% | 98.3% | `100.0 / 95.0 / 100.0%` | 33.9% (`-64.4pt`) | `57.3% / 14.4%` |
-| **`WM_4step_Stage4e` (`H=4, wm=1.5`)** | **100.0%** | **96.7%** | **`100.0 / 90.0 / 100.0%`** | **39.4% (`-57.3pt`)** | **`66.6% / 25.0%` (8.9×, +10.6pt vs RL)** |
+### 3. Stage 5g `loss_echo` アブレーション（`WM_4step`, 3シード: `11, 22, 33`）
 
-- **親LLM → 赤ちゃん（新規生成日本語で3D探索）**: 3軸すべてで最短4歩成功（計 `3/6`、失敗3例は65文字語彙外の未知表記 `方/たな/みぎ/ゆか`）
-- **赤ちゃん → 親LLM（自発2語発声）**: **`5/6 (83.3%)`**（未経験 `cell7` が `マト`/`トマ` 両語順で成功）
-
----
-
-## 全ステージ発達ロードマップ（Stage 1 → 5g）
-
-| Stage | 内容 | 主要結果（`WM_4step` vs `Pure_RL`） |
-| :---: | :--- | :--- |
-| **1 / 1.5** | 3D世界モデル（`GRU, H=4`） | 4ステップ開ループ想像MSE `0.0156→0.0181`（RL `0.178`）、生存率 `98.3%`（1-step `51.7%`） |
-| **2 / 2.5** | 最小2音創発・2×2構成性 | 生存率 `100%`、自己聴覚ミュート `-23.0pt`、未経験 `空腹×床` `57.0%` vs RL `49.0%` |
-| **3.6** | 単音3D接地による6語ゼロショット | 未経験2組 `20.6%`（期待値 7.4倍, RL `9.3%`）、`マト` 語順不問 `42.7%`、ミュートで `5.0%` |
-| **4c / 4d** | Masked Char 1D-CNN + LLM親 | 4c 北高台 `93.3%`、4d 左右 `93.3% / 100%`・Holdout2 `25.6%`（9.1倍）、`y=2` 壁遮断を特定 |
-| **4e** | **単一モデル3軸同時自然日本語接地** | **未見JP `96.7%`（上100/左90/右100%）**・**Holdout2 `25.0%` vs RL `14.4%`（`+10.6pt`）** |
-| **5 〜 5f** | 英語リキャスト・バブリング・アブレーション | 日英コードスイッチング、バブリングによるモード崩壊解消、共有 `E_phon` 圧縮・小バッチ吃音の特定 |
-| **5g** | **辞書なし純英語6語ゼロショット** | **未経験英語2組 `22.0%`（語順不問 `36.4%`, RL `8.3%` に対し `+13.7pt`）**・**辞書なしライブ対話 `4/7`（未経験 `"left cold"` 成功）** |
-
-詳細な全ステージ分析は以下を参照してください：
-- [`docs/complete_report_stage1_to_4e.md`](docs/complete_report_stage1_to_4e.md)（Stage 1 〜 4e 完結レポート）
-- [`docs/stage5_english_acquisition_report.md`](docs/stage5_english_acquisition_report.md)（Stage 5 〜 5g 純英語獲得アブレーション＆突破レポート）
+| 指標 | `no_echo` (`echo=0`) | `with_echo` (`echo=0.25`) | 差 (`with - no`) | `p_welch` |
+|---|---:|---:|---:|---:|
+| `train7` | 50.83 ± 1.88% | 56.87 ± 1.96% | +6.03pt | 0.0183 |
+| **`holdout2_exact`** | 13.90 ± 0.72% | 18.53 ± 8.80% | +4.63pt | **0.4583（有意差なし）** |
+| `holdout2_any_order` | 26.03 ± 1.19% | 23.60 ± 9.20% | -2.43pt | 0.6928 |
+| `holdout2_stutter_rate` | 33.03 ± 1.23% | 46.67 ± 13.01% | +13.63pt | 0.2103 |
 
 ---
 
-## 限界と注意点 / Limitations
+## 限界と今後の課題 / Limitations
 
-本研究は「記号接地問題の最小原理実証（Proof of Concept）」であり、以下の明確な限界があります。
-
-1. **極小トイ環境**: `5×5×3` の離散ボクセル空間・欲求3種・場所3種・最大6語彙という最小スケールであり、連続物理や大規模自然言語へのスケーリングは未検証です。
-2. **空間語彙の接地であり文法理解ではない**: 未見日本語の96.7%成功や純英語のゼロショット2語構成（語順不問 36.4%）は、欲求軸・空間軸の3D行動接地であり、複雑な構文や時制・否定の理解ではありません。
-3. **閉じた文字語彙（Stage 4e の65文字）**: 学習コーパス外の未知表記（例：`たな`、`みぎ`、`方`）に対してはライブ対話で性能が低下します。
-4. **語彙分離と親モデリング条件**: Stage 5g では親モデリングを `u=250` で完全に打ち切り500 updates を無言固定していますが、14語（196組）への同時拡張は Stage 5e 時点で未解決の課題として残っています。
+1. **固定ルール自販機問題**: 親がハードコード辞書テーブルでブロックを出現させる設定であり、双方学習エージェント間の言語創発ではありません。
+2. **Stage 1.5 単一シード warm-start 依存**: Stage 3.6（5シード）および Stage 5g（3シード）は既存の単一 Stage 1.5 チェックポイント（`seed=42`）からの warm-start であり、Stage 1.5 自体からの完全独立マルチシードは未実施です。
+3. **高い同音反復率と失敗率**: Stage 3.6 5シード平均でも、未見組み合わせ時の約 `34.8%` が同音反復（吃音）となり、厳密一致の失敗率は約 `84%` です。
+4. **世界モデルの役割**: `imagine_step` は表現学習の補助損失としてのみ機能しており、行動選択時の想像ロールアウト・プランニングには使っていません。
+5. **トイ環境・3クラス分類**: `5×5×3` グリッドおよび文字バイグラム分類に依存し、未知表現（`OOV_JP`）では `44.4〜50.0%` へ低下します。
 
 ---
 
@@ -90,9 +79,20 @@ Stage 1.5（言語ゼロ）から開始し、`u=1..250` で親の英語モデリ
 
 ```text
 .
-├── scripts/        # Stage 1 〜 Stage 5g の全学習・評価スクリプト（21本）
-├── results/        # 各ステージの定量結果JSON・コーパス・Stage 4e / 5g 実行ログ
-├── docs/           # Stage 1〜4e 完結レポート & Stage 5〜5g 純英語獲得レポート
+├── scripts/
+│   ├── stage1_3d_world_model.py ... stage5g_english_zeroshot_breakthrough.py
+│   ├── rigorous_audit.py         # 再評価・5シード検証・リーク除去Stage4e・echoアブレーション
+│   └── test_audit_fixes.py       # リーク除去・統一評価器・構文の自動ユニットテスト
+├── results/
+│   ├── audit_reeval.json / .log
+│   ├── audit_stage36_multiseed.json / .log
+│   ├── audit_stage4e_clean.json / .log
+│   ├── audit_stage5g_echo_ablation.json / .log
+│   └── stage1_3d_results_1000u.json ... stage5g_summary.json
+├── docs/
+│   ├── rigorous_audit_report.md             # 監査・再検証レポート（一次根拠）
+│   ├── complete_report_stage1_to_4e.md      # 当時の実験ログ（冒頭に訂正注記あり）
+│   └── stage5_english_acquisition_report.md # 当時のStage 5ログ（冒頭に訂正注記あり）
 ├── requirements.txt
 └── LICENSE
 ```
@@ -104,16 +104,17 @@ Stage 1.5（言語ゼロ）から開始し、`u=1..250` で親の英語モデリ
 ```bash
 pip install -r requirements.txt
 
-# 例：Stage 1.5 -> Stage 3.6 -> Stage 4e（日本語3軸接地）
-python scripts/stage1_5_multistep_3d_wm.py
-python scripts/stage3_6_single_word_grounding.py
-python scripts/stage4e_unified_3axis.py
+# 修正・リーク非存在のユニットテスト
+python scripts/test_audit_fixes.py
 
-# 例：Stage 1.5 -> Stage 5g（辞書なし純英語6語ゼロショット＆ライブ対話）
-python scripts/stage5g_english_zeroshot_breakthrough.py
+# 厳密監査パイプライン（--phase で段階実行可能）
+python scripts/rigorous_audit.py --phase reeval
+python scripts/rigorous_audit.py --phase stage36_multiseed
+python scripts/rigorous_audit.py --phase stage4e_clean
+python scripts/rigorous_audit.py --phase stage5g_echo_ablation
 ```
 
-※ Stage 4〜5g の Phase 3（実機ライブ対話）を実行する場合は、ローカルで `llama-server.exe`（`Gemma-4-E4B-it-Q4_K_M.gguf`）を利用できる環境が必要です。スクリプト内の `OUT_DIR` および `llama-server` パスは環境に合わせて調整してください。
+※ `reeval` / `stage4e_clean` のライブ対話フェーズを実行する場合は、ローカルで `llama-server.exe`（`Gemma-4-E4B-it-Q4_K_M.gguf`）を利用できる環境が必要です。スクリプト内の `OUT_DIR` および `llama-server` パスは環境に合わせて調整してください。
 
 ## License
 
