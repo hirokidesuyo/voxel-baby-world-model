@@ -1,0 +1,38 @@
+STAGE 5g: Pure English 6-Word Zero-Shot Compositionality (Stage 3.6 Engine + Developmental Grounding)
+Device: cuda | Vocal Space: 6 pure English words (36 pairs, chance=2.8%) | ZERO extrinsic language rewards
+
+--- Training Pure_RL_Stage5g (wm_coef=0.0, H=0, n_envs=96, n_updates=750) ---
+  [Pure_RL_Stage5g u=0 ZERO-LEAKAGE] Train7=2.6% | Holdout2=3.4% (chance=2.8%)
+  [Pure_RL_Stage5g u=250/750 68.7s] SILENT-ENGLISH Tr7=23.4% | ZERO-SHOT Ho2=3.1% [anyOrder=6.2%] (Need=25.6% Zone=52.5%)
+  [Pure_RL_Stage5g u=500/750 129.5s] SILENT-ENGLISH Tr7=46.4% | ZERO-SHOT Ho2=5.7% [anyOrder=14.3%] (Need=60.0% Zone=36.3%)
+  [Pure_RL_Stage5g u=750/750 190.4s] SILENT-ENGLISH Tr7=61.3% | ZERO-SHOT Ho2=8.8% [anyOrder=15.0%] (Need=81.9% Zone=25.0%)
+
+[Pure_RL_Stage5g FINAL] (204.0s) ENGLISH Train7=58.9% | ZERO-SHOT Holdout2=8.3% (anyOrder=13.7%, chance=2.8%) | Need=81.3% Zone=25.4%
+    Muted Self-Audio -> Train7=18.8% | Holdout2=4.0% (anyOrder=8.3%)
+    Holdout cell5 (water right): exact=5.3%, anyOrder=10.0% (Need=85.3% Zone=16.7%) top3=[('water water', 59), ('water left', 22), ('cold water', 19)]
+    Holdout cell7 (cold left):   exact=11.3%, anyOrder=17.3% (Need=77.3% Zone=34.0%) top3=[('cold cold', 46), ('water left', 19), ('cold left', 17)]
+
+--- Training WM_4step_Stage5g (wm_coef=1.5, H=4, n_envs=96, n_updates=750) ---
+  [WM_4step_Stage5g u=0 ZERO-LEAKAGE] Train7=2.2% | Holdout2=8.3% (chance=2.8%)
+  [WM_4step_Stage5g u=250/750 69.8s] SILENT-ENGLISH Tr7=22.5% | ZERO-SHOT Ho2=7.5% [anyOrder=11.2%] (Need=35.0% Zone=47.5%)
+  [WM_4step_Stage5g u=500/750 131.3s] SILENT-ENGLISH Tr7=44.5% | ZERO-SHOT Ho2=11.8% [anyOrder=18.8%] (Need=60.6% Zone=45.0%)
+  [WM_4step_Stage5g u=750/750 192.3s] SILENT-ENGLISH Tr7=56.4% | ZERO-SHOT Ho2=20.0% [anyOrder=34.4%] (Need=78.7% Zone=53.1%)
+
+[WM_4step_Stage5g FINAL] (206.8s) ENGLISH Train7=53.7% | ZERO-SHOT Holdout2=22.0% (anyOrder=36.4%, chance=2.8%) | Need=78.3% Zone=54.4%
+    Muted Self-Audio -> Train7=19.3% | Holdout2=15.7% (anyOrder=23.0%)
+    Holdout cell5 (water right): exact=24.0%, anyOrder=40.7% (Need=72.7% Zone=64.0%) top3=[('water right', 36), ('right water', 25), ('water water', 21)]
+    Holdout cell7 (cold left):   exact=20.0%, anyOrder=32.0% (Need=84.0% Zone=44.7%) top3=[('cold cold', 53), ('cold left', 30), ('left cold', 18)]
+
+=== PHASE 3: LIVE 1-on-1 PURE ENGLISH Dialogue (WM_4step_5g Baby -> LIVE Gemma-4-E4B-it, NO GLOSSARY!) ===
+  [LLM] Gemma-4-E4B-it server ready in 14.1s
+  Ep 1 [TRAIN cell0 Hunger@Up]: Baby "up food" -> Parent LLM (need=0,zone=0) "Yummy food up there!" [SUCCESS]
+  Ep 2 [TRAIN cell4 Thirst@Left]: Baby "water left" -> Parent LLM (need=1,zone=1) "Here is some water, sweetie." [SUCCESS]
+  Ep 3 [TRAIN cell8 Cold@Right]: Baby "cold right" -> Parent LLM (need=2,zone=2) "Oh, you're cold? Let's go to the right for warmth." [SUCCESS]
+  Ep 4 [ZERO-SHOT HOLDOUT cell5 Thirst@Right]: Baby "left cold" -> Parent LLM (need=2,zone=1) "Oh, you're cold? Let's go to the left for warmth." [MISS]
+  Ep 5 [ZERO-SHOT HOLDOUT cell5 Thirst@Right]: Baby "water water" -> Parent LLM (need=1,zone=1) "Here is some water, sweetie." [MISS]
+  Ep 6 [ZERO-SHOT HOLDOUT cell7 Cold@Left]: Baby "left cold" -> Parent LLM (need=2,zone=1) "Oh, you're cold? Let's go to the left for warmth." [SUCCESS]
+  Ep 7 [ZERO-SHOT HOLDOUT cell7 Cold@Left]: Baby "cold cold" -> Parent LLM (need=2,zone=0) "Let's get warm up there!" [MISS]
+  [LIVE PURE ENGLISH DIALOGUE ACC]: 4/7 (57.1%)
+  [LLM] Gemma-4-E4B-it server stopped (VRAM freed).
+
+=== STAGE 5g COMPLETE in 431.7s! Saved to D:\voxel_baby_exp\stage5g_summary.json ===

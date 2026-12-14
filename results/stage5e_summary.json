@@ -1,0 +1,1228 @@
+{
+  "stage": "5e_english_zeroshot",
+  "vocal_space_size": 14,
+  "random_pair_chance_pct": 0.51,
+  "elapsed_total_s": 1007.6,
+  "pure_rl": {
+    "name": "Pure_RL_Stage5e",
+    "wm_weight": 0.0,
+    "elapsed_s": 366.4,
+    "u0": {
+      "train7_en": 0.0,
+      "holdout2_en": 1.2,
+      "holdout2_en_any_order": 1.2,
+      "train7_proto": 0.7,
+      "per_cell": {
+        "0": {
+          "en_target": "food up",
+          "en_exact": 0.0,
+          "en_any_order": 0.0,
+          "proto_exact": 2.5,
+          "top3": [
+            [
+              "マ up",
+              2
+            ],
+            [
+              "ウ up",
+              2
+            ],
+            [
+              "マ ソ",
+              1
+            ]
+          ]
+        },
+        "1": {
+          "en_target": "food left",
+          "en_exact": 0.0,
+          "en_any_order": 2.5,
+          "proto_exact": 0.0,
+          "top3": [
+            [
+              "ソ ト",
+              2
+            ],
+            [
+              "up ソ",
+              2
+            ],
+            [
+              "right left",
+              2
+            ]
+          ]
+        },
+        "2": {
+          "en_target": "food right",
+          "en_exact": 0.0,
+          "en_any_order": 0.0,
+          "proto_exact": 2.5,
+          "top3": [
+            [
+              "water sun",
+              2
+            ],
+            [
+              "ト ウ",
+              2
+            ],
+            [
+              "ピ ト",
+              1
+            ]
+          ]
+        },
+        "3": {
+          "en_target": "water up",
+          "en_exact": 0.0,
+          "en_any_order": 2.5,
+          "proto_exact": 0.0,
+          "top3": [
+            [
+              "ト right",
+              3
+            ],
+            [
+              "ト ソ",
+              2
+            ],
+            [
+              "cat cat",
+              2
+            ]
+          ]
+        },
+        "4": {
+          "en_target": "water left",
+          "en_exact": 0.0,
+          "en_any_order": 2.5,
+          "proto_exact": 0.0,
+          "top3": [
+            [
+              "ソ sun",
+              3
+            ],
+            [
+              "left ウ",
+              2
+            ],
+            [
+              "マ left",
+              1
+            ]
+          ]
+        },
+        "5": {
+          "en_target": "water right",
+          "en_exact": 2.5,
+          "en_any_order": 2.5,
+          "proto_exact": 2.5,
+          "top3": [
+            [
+              "water ピ",
+              1
+            ],
+            [
+              "left left",
+              1
+            ],
+            [
+              "cold マ",
+              1
+            ]
+          ]
+        },
+        "6": {
+          "en_target": "cold up",
+          "en_exact": 0.0,
+          "en_any_order": 2.5,
+          "proto_exact": 0.0,
+          "top3": [
+            [
+              "ピ cold",
+              2
+            ],
+            [
+              "left left",
+              2
+            ],
+            [
+              "cold water",
+              1
+            ]
+          ]
+        },
+        "7": {
+          "en_target": "cold left",
+          "en_exact": 0.0,
+          "en_any_order": 0.0,
+          "proto_exact": 0.0,
+          "top3": [
+            [
+              "cold ウ",
+              2
+            ],
+            [
+              "ト cold",
+              2
+            ],
+            [
+              "ピ cold",
+              1
+            ]
+          ]
+        },
+        "8": {
+          "en_target": "cold right",
+          "en_exact": 0.0,
+          "en_any_order": 2.5,
+          "proto_exact": 0.0,
+          "top3": [
+            [
+              "ピ ト",
+              4
+            ],
+            [
+              "up right",
+              3
+            ],
+            [
+              "sun ピ",
+              2
+            ]
+          ]
+        }
+      }
+    },
+    "final": {
+      "train7_en": 25.1,
+      "holdout2_en": 1.7,
+      "holdout2_en_any_order": 2.1,
+      "train7_proto": 0.0,
+      "per_cell": {
+        "0": {
+          "en_target": "food up",
+          "en_exact": 17.5,
+          "en_any_order": 18.3,
+          "proto_exact": 0.0,
+          "top3": [
+            [
+              "up up",
+              43
+            ],
+            [
+              "food up",
+              21
+            ],
+            [
+              "cold up",
+              10
+            ]
+          ]
+        },
+        "1": {
+          "en_target": "food left",
+          "en_exact": 36.7,
+          "en_any_order": 51.7,
+          "proto_exact": 0.0,
+          "top3": [
+            [
+              "food left",
+              44
+            ],
+            [
+              "left left",
+              34
+            ],
+            [
+              "left food",
+              18
+            ]
+          ]
+        },
+        "2": {
+          "en_target": "food right",
+          "en_exact": 18.3,
+          "en_any_order": 30.0,
+          "proto_exact": 0.0,
+          "top3": [
+            [
+              "right right",
+              69
+            ],
+            [
+              "food right",
+              22
+            ],
+            [
+              "right food",
+              14
+            ]
+          ]
+        },
+        "3": {
+          "en_target": "water up",
+          "en_exact": 21.7,
+          "en_any_order": 35.8,
+          "proto_exact": 0.0,
+          "top3": [
+            [
+              "water up",
+              26
+            ],
+            [
+              "up up",
+              23
+            ],
+            [
+              "up water",
+              17
+            ]
+          ]
+        },
+        "4": {
+          "en_target": "water left",
+          "en_exact": 44.2,
+          "en_any_order": 54.2,
+          "proto_exact": 0.0,
+          "top3": [
+            [
+              "water left",
+              53
+            ],
+            [
+              "left left",
+              21
+            ],
+            [
+              "left water",
+              12
+            ]
+          ]
+        },
+        "5": {
+          "en_target": "water right",
+          "en_exact": 1.7,
+          "en_any_order": 1.7,
+          "proto_exact": 0.0,
+          "top3": [
+            [
+              "right right",
+              52
+            ],
+            [
+              "cold right",
+              28
+            ],
+            [
+              "right cold",
+              15
+            ]
+          ]
+        },
+        "6": {
+          "en_target": "cold up",
+          "en_exact": 20.8,
+          "en_any_order": 33.3,
+          "proto_exact": 0.0,
+          "top3": [
+            [
+              "cold cold",
+              48
+            ],
+            [
+              "cold up",
+              25
+            ],
+            [
+              "up cold",
+              15
+            ]
+          ]
+        },
+        "7": {
+          "en_target": "cold left",
+          "en_exact": 1.7,
+          "en_any_order": 2.5,
+          "proto_exact": 0.0,
+          "top3": [
+            [
+              "food left",
+              12
+            ],
+            [
+              "left left",
+              11
+            ],
+            [
+              "right food",
+              11
+            ]
+          ]
+        },
+        "8": {
+          "en_target": "cold right",
+          "en_exact": 16.7,
+          "en_any_order": 30.8,
+          "proto_exact": 0.0,
+          "top3": [
+            [
+              "right right",
+              75
+            ],
+            [
+              "cold right",
+              20
+            ],
+            [
+              "right cold",
+              17
+            ]
+          ]
+        }
+      }
+    },
+    "muted_self_audio": {
+      "train7_en": 19.3,
+      "holdout2_en": 1.7,
+      "holdout2_en_any_order": 2.1,
+      "train7_proto": 0.0,
+      "per_cell": {
+        "0": {
+          "en_target": "food up",
+          "en_exact": 10.8,
+          "en_any_order": 15.0,
+          "proto_exact": 0.0,
+          "top3": [
+            [
+              "up up",
+              44
+            ],
+            [
+              "cold up",
+              16
+            ],
+            [
+              "food up",
+              13
+            ]
+          ]
+        },
+        "1": {
+          "en_target": "food left",
+          "en_exact": 25.0,
+          "en_any_order": 37.5,
+          "proto_exact": 0.0,
+          "top3": [
+            [
+              "food left",
+              30
+            ],
+            [
+              "left left",
+              28
+            ],
+            [
+              "food food",
+              21
+            ]
+          ]
+        },
+        "2": {
+          "en_target": "food right",
+          "en_exact": 14.2,
+          "en_any_order": 23.3,
+          "proto_exact": 0.0,
+          "top3": [
+            [
+              "right right",
+              72
+            ],
+            [
+              "food right",
+              17
+            ],
+            [
+              "right food",
+              11
+            ]
+          ]
+        },
+        "3": {
+          "en_target": "water up",
+          "en_exact": 15.8,
+          "en_any_order": 27.5,
+          "proto_exact": 0.0,
+          "top3": [
+            [
+              "cold up",
+              22
+            ],
+            [
+              "water up",
+              19
+            ],
+            [
+              "up up",
+              18
+            ]
+          ]
+        },
+        "4": {
+          "en_target": "water left",
+          "en_exact": 34.2,
+          "en_any_order": 43.3,
+          "proto_exact": 0.0,
+          "top3": [
+            [
+              "water left",
+              41
+            ],
+            [
+              "left left",
+              25
+            ],
+            [
+              "water water",
+              20
+            ]
+          ]
+        },
+        "5": {
+          "en_target": "water right",
+          "en_exact": 1.7,
+          "en_any_order": 1.7,
+          "proto_exact": 0.0,
+          "top3": [
+            [
+              "right right",
+              62
+            ],
+            [
+              "cold right",
+              20
+            ],
+            [
+              "food right",
+              9
+            ]
+          ]
+        },
+        "6": {
+          "en_target": "cold up",
+          "en_exact": 20.8,
+          "en_any_order": 30.8,
+          "proto_exact": 0.0,
+          "top3": [
+            [
+              "cold cold",
+              50
+            ],
+            [
+              "cold up",
+              25
+            ],
+            [
+              "up cold",
+              12
+            ]
+          ]
+        },
+        "7": {
+          "en_target": "cold left",
+          "en_exact": 1.7,
+          "en_any_order": 2.5,
+          "proto_exact": 0.0,
+          "top3": [
+            [
+              "right right",
+              15
+            ],
+            [
+              "food right",
+              12
+            ],
+            [
+              "food food",
+              11
+            ]
+          ]
+        },
+        "8": {
+          "en_target": "cold right",
+          "en_exact": 14.2,
+          "en_any_order": 22.5,
+          "proto_exact": 0.0,
+          "top3": [
+            [
+              "right right",
+              80
+            ],
+            [
+              "cold right",
+              17
+            ],
+            [
+              "right cold",
+              10
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "wm_4step": {
+    "name": "WM_4step_Stage5e",
+    "wm_weight": 1.5,
+    "elapsed_s": 611.0,
+    "u0": {
+      "train7_en": 0.0,
+      "holdout2_en": 0.0,
+      "holdout2_en_any_order": 0.0,
+      "train7_proto": 0.0,
+      "per_cell": {
+        "0": {
+          "en_target": "food up",
+          "en_exact": 0.0,
+          "en_any_order": 0.0,
+          "proto_exact": 0.0,
+          "top3": [
+            [
+              "left cat",
+              2
+            ],
+            [
+              "ト マ",
+              1
+            ],
+            [
+              "sun カ",
+              1
+            ]
+          ]
+        },
+        "1": {
+          "en_target": "food left",
+          "en_exact": 0.0,
+          "en_any_order": 0.0,
+          "proto_exact": 0.0,
+          "top3": [
+            [
+              "sun water",
+              2
+            ],
+            [
+              "ピ ウ",
+              2
+            ],
+            [
+              "up food",
+              2
+            ]
+          ]
+        },
+        "2": {
+          "en_target": "food right",
+          "en_exact": 0.0,
+          "en_any_order": 0.0,
+          "proto_exact": 0.0,
+          "top3": [
+            [
+              "cat right",
+              3
+            ],
+            [
+              "ト ト",
+              3
+            ],
+            [
+              "water sun",
+              2
+            ]
+          ]
+        },
+        "3": {
+          "en_target": "water up",
+          "en_exact": 0.0,
+          "en_any_order": 2.5,
+          "proto_exact": 0.0,
+          "top3": [
+            [
+              "cold ト",
+              3
+            ],
+            [
+              "ピ ウ",
+              2
+            ],
+            [
+              "マ ト",
+              1
+            ]
+          ]
+        },
+        "4": {
+          "en_target": "water left",
+          "en_exact": 0.0,
+          "en_any_order": 0.0,
+          "proto_exact": 0.0,
+          "top3": [
+            [
+              "マ food",
+              2
+            ],
+            [
+              "ピ food",
+              2
+            ],
+            [
+              "cold カ",
+              2
+            ]
+          ]
+        },
+        "5": {
+          "en_target": "water right",
+          "en_exact": 0.0,
+          "en_any_order": 0.0,
+          "proto_exact": 0.0,
+          "top3": [
+            [
+              "マ カ",
+              2
+            ],
+            [
+              "right right",
+              2
+            ],
+            [
+              "sun ピ",
+              2
+            ]
+          ]
+        },
+        "6": {
+          "en_target": "cold up",
+          "en_exact": 0.0,
+          "en_any_order": 0.0,
+          "proto_exact": 0.0,
+          "top3": [
+            [
+              "up マ",
+              2
+            ],
+            [
+              "right cold",
+              2
+            ],
+            [
+              "right ト",
+              2
+            ]
+          ]
+        },
+        "7": {
+          "en_target": "cold left",
+          "en_exact": 0.0,
+          "en_any_order": 0.0,
+          "proto_exact": 0.0,
+          "top3": [
+            [
+              "sun ト",
+              2
+            ],
+            [
+              "left food",
+              2
+            ],
+            [
+              "sun マ",
+              2
+            ]
+          ]
+        },
+        "8": {
+          "en_target": "cold right",
+          "en_exact": 0.0,
+          "en_any_order": 0.0,
+          "proto_exact": 0.0,
+          "top3": [
+            [
+              "water カ",
+              2
+            ],
+            [
+              "left left",
+              2
+            ],
+            [
+              "ウ food",
+              2
+            ]
+          ]
+        }
+      }
+    },
+    "final": {
+      "train7_en": 6.0,
+      "holdout2_en": 0.4,
+      "holdout2_en_any_order": 0.4,
+      "train7_proto": 0.0,
+      "per_cell": {
+        "0": {
+          "en_target": "food up",
+          "en_exact": 0.0,
+          "en_any_order": 0.0,
+          "proto_exact": 0.0,
+          "top3": [
+            [
+              "right right",
+              29
+            ],
+            [
+              "right food",
+              26
+            ],
+            [
+              "food right",
+              26
+            ]
+          ]
+        },
+        "1": {
+          "en_target": "food left",
+          "en_exact": 1.7,
+          "en_any_order": 1.7,
+          "proto_exact": 0.0,
+          "top3": [
+            [
+              "right food",
+              38
+            ],
+            [
+              "food food",
+              24
+            ],
+            [
+              "right right",
+              20
+            ]
+          ]
+        },
+        "2": {
+          "en_target": "food right",
+          "en_exact": 13.3,
+          "en_any_order": 38.3,
+          "proto_exact": 0.0,
+          "top3": [
+            [
+              "right right",
+              57
+            ],
+            [
+              "right food",
+              30
+            ],
+            [
+              "food right",
+              16
+            ]
+          ]
+        },
+        "3": {
+          "en_target": "water up",
+          "en_exact": 0.0,
+          "en_any_order": 0.0,
+          "proto_exact": 0.0,
+          "top3": [
+            [
+              "cold right",
+              28
+            ],
+            [
+              "cold food",
+              14
+            ],
+            [
+              "right right",
+              13
+            ]
+          ]
+        },
+        "4": {
+          "en_target": "water left",
+          "en_exact": 1.7,
+          "en_any_order": 2.5,
+          "proto_exact": 0.0,
+          "top3": [
+            [
+              "right food",
+              22
+            ],
+            [
+              "right right",
+              14
+            ],
+            [
+              "food right",
+              12
+            ]
+          ]
+        },
+        "5": {
+          "en_target": "water right",
+          "en_exact": 0.0,
+          "en_any_order": 0.0,
+          "proto_exact": 0.0,
+          "top3": [
+            [
+              "right right",
+              56
+            ],
+            [
+              "right food",
+              23
+            ],
+            [
+              "cold right",
+              18
+            ]
+          ]
+        },
+        "6": {
+          "en_target": "cold up",
+          "en_exact": 0.0,
+          "en_any_order": 0.0,
+          "proto_exact": 0.0,
+          "top3": [
+            [
+              "cold right",
+              43
+            ],
+            [
+              "cold cold",
+              32
+            ],
+            [
+              "right right",
+              16
+            ]
+          ]
+        },
+        "7": {
+          "en_target": "cold left",
+          "en_exact": 0.8,
+          "en_any_order": 0.8,
+          "proto_exact": 0.0,
+          "top3": [
+            [
+              "right food",
+              23
+            ],
+            [
+              "right right",
+              23
+            ],
+            [
+              "cold right",
+              17
+            ]
+          ]
+        },
+        "8": {
+          "en_target": "cold right",
+          "en_exact": 25.0,
+          "en_any_order": 30.8,
+          "proto_exact": 0.0,
+          "top3": [
+            [
+              "right right",
+              54
+            ],
+            [
+              "cold right",
+              30
+            ],
+            [
+              "right food",
+              12
+            ]
+          ]
+        }
+      }
+    },
+    "muted_self_audio": {
+      "train7_en": 6.1,
+      "holdout2_en": 0.0,
+      "holdout2_en_any_order": 0.0,
+      "train7_proto": 0.0,
+      "per_cell": {
+        "0": {
+          "en_target": "food up",
+          "en_exact": 0.0,
+          "en_any_order": 0.0,
+          "proto_exact": 0.0,
+          "top3": [
+            [
+              "right right",
+              38
+            ],
+            [
+              "food right",
+              30
+            ],
+            [
+              "right food",
+              12
+            ]
+          ]
+        },
+        "1": {
+          "en_target": "food left",
+          "en_exact": 0.0,
+          "en_any_order": 0.8,
+          "proto_exact": 0.0,
+          "top3": [
+            [
+              "food right",
+              36
+            ],
+            [
+              "food food",
+              29
+            ],
+            [
+              "right food",
+              23
+            ]
+          ]
+        },
+        "2": {
+          "en_target": "food right",
+          "en_exact": 16.7,
+          "en_any_order": 35.8,
+          "proto_exact": 0.0,
+          "top3": [
+            [
+              "right right",
+              65
+            ],
+            [
+              "right food",
+              23
+            ],
+            [
+              "food right",
+              20
+            ]
+          ]
+        },
+        "3": {
+          "en_target": "water up",
+          "en_exact": 0.0,
+          "en_any_order": 0.0,
+          "proto_exact": 0.0,
+          "top3": [
+            [
+              "cold right",
+              35
+            ],
+            [
+              "cold cold",
+              23
+            ],
+            [
+              "right cold",
+              19
+            ]
+          ]
+        },
+        "4": {
+          "en_target": "water left",
+          "en_exact": 1.7,
+          "en_any_order": 4.2,
+          "proto_exact": 0.0,
+          "top3": [
+            [
+              "right right",
+              29
+            ],
+            [
+              "right food",
+              15
+            ],
+            [
+              "food right",
+              9
+            ]
+          ]
+        },
+        "5": {
+          "en_target": "water right",
+          "en_exact": 0.0,
+          "en_any_order": 0.0,
+          "proto_exact": 0.0,
+          "top3": [
+            [
+              "right right",
+              76
+            ],
+            [
+              "cold right",
+              12
+            ],
+            [
+              "right cold",
+              9
+            ]
+          ]
+        },
+        "6": {
+          "en_target": "cold up",
+          "en_exact": 0.0,
+          "en_any_order": 0.8,
+          "proto_exact": 0.0,
+          "top3": [
+            [
+              "cold cold",
+              36
+            ],
+            [
+              "cold right",
+              31
+            ],
+            [
+              "right cold",
+              20
+            ]
+          ]
+        },
+        "7": {
+          "en_target": "cold left",
+          "en_exact": 0.0,
+          "en_any_order": 0.0,
+          "proto_exact": 0.0,
+          "top3": [
+            [
+              "right right",
+              38
+            ],
+            [
+              "right cold",
+              18
+            ],
+            [
+              "cold right",
+              16
+            ]
+          ]
+        },
+        "8": {
+          "en_target": "cold right",
+          "en_exact": 24.2,
+          "en_any_order": 40.0,
+          "proto_exact": 0.0,
+          "top3": [
+            [
+              "right right",
+              40
+            ],
+            [
+              "cold right",
+              29
+            ],
+            [
+              "right cold",
+              19
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "live_pure_english_dialogue": {
+    "acc": 14.3,
+    "hits": 1,
+    "total": 7,
+    "transcripts": [
+      {
+        "cell": 0,
+        "tag": "TRAIN",
+        "true_need": 0,
+        "true_zone": 0,
+        "baby_spoken": "right food",
+        "llm_pred_need": 0,
+        "llm_pred_zone": 2,
+        "llm_reply_en": "Here is some yummy food!",
+        "success": false
+      },
+      {
+        "cell": 4,
+        "tag": "TRAIN",
+        "true_need": 1,
+        "true_zone": 1,
+        "baby_spoken": "right water",
+        "llm_pred_need": 1,
+        "llm_pred_zone": 2,
+        "llm_reply_en": "Here is some water",
+        "success": false
+      },
+      {
+        "cell": 8,
+        "tag": "TRAIN",
+        "true_need": 2,
+        "true_zone": 2,
+        "baby_spoken": "cold right",
+        "llm_pred_need": 2,
+        "llm_pred_zone": 2,
+        "llm_reply_en": "Oh, you're cold? Let's get warm over here.",
+        "success": true
+      },
+      {
+        "cell": 5,
+        "tag": "ZERO-SHOT HOLDOUT",
+        "true_need": 1,
+        "true_zone": 2,
+        "baby_spoken": "right right",
+        "llm_pred_need": 2,
+        "llm_pred_zone": 2,
+        "llm_reply_en": "Let's get warm!",
+        "success": false
+      },
+      {
+        "cell": 5,
+        "tag": "ZERO-SHOT HOLDOUT",
+        "true_need": 1,
+        "true_zone": 2,
+        "baby_spoken": "right food",
+        "llm_pred_need": 0,
+        "llm_pred_zone": 2,
+        "llm_reply_en": "Here is some yummy food!",
+        "success": false
+      },
+      {
+        "cell": 7,
+        "tag": "ZERO-SHOT HOLDOUT",
+        "true_need": 2,
+        "true_zone": 1,
+        "baby_spoken": "water food",
+        "llm_pred_need": 1,
+        "llm_pred_zone": 1,
+        "llm_reply_en": "Here is some water, sweetie.",
+        "success": false
+      },
+      {
+        "cell": 7,
+        "tag": "ZERO-SHOT HOLDOUT",
+        "true_need": 2,
+        "true_zone": 1,
+        "baby_spoken": "right right",
+        "llm_pred_need": 2,
+        "llm_pred_zone": 2,
+        "llm_reply_en": "Here is a warm blanket.",
+        "success": false
+      }
+    ]
+  }
+}
