@@ -1,0 +1,99 @@
+[Pre-social seed=42 wm REUSED] {'seed': 42, 'reused_ckpt': 'level1_v2b_presocial_wm.pt', 'immediate_eval_eat_rate': 63.0, 'delayed_eval_eat_rate': 94.0, 'rehearsal_len': 610}
+[Pre-social seed=42 nowm REUSED] {'seed': 42, 'reused_ckpt': 'level1_v2b_presocial_nowm.pt', 'immediate_eval_eat_rate': 73.0, 'delayed_eval_eat_rate': 100.0, 'rehearsal_len': 484}
+[Pre-social seed=1024 wm REUSED] {'seed': 1024, 'reused_ckpt': 'level1_v3_presocial_seed1024_wm.pt', 'immediate_eval_eat_rate': 79.0, 'delayed_eval_eat_rate': 100.0, 'rehearsal_len': 401}
+[Pre-social seed=1024 nowm REUSED] {'seed': 1024, 'reused_ckpt': 'level1_v3_presocial_seed1024_nowm.pt', 'immediate_eval_eat_rate': 70.0, 'delayed_eval_eat_rate': 100.0, 'rehearsal_len': 356}
+[Pre-social seed=2027 wm REUSED] {'seed': 2027, 'reused_ckpt': 'level1_v3_presocial_seed2027_wm.pt', 'immediate_eval_eat_rate': 74.0, 'delayed_eval_eat_rate': 99.0, 'rehearsal_len': 419}
+[Pre-social seed=2027 nowm REUSED] {'seed': 2027, 'reused_ckpt': 'level1_v3_presocial_seed2027_nowm.pt', 'immediate_eval_eat_rate': 66.0, 'delayed_eval_eat_rate': 99.0, 'rehearsal_len': 438}
+  [LLM] Gemma-4-E4B-it server ready in 21.6s
+
+=== [seed=42] Running Cond1_WM_Ledger (baby=wm, ledger=True, n=201) ===
+  [s=42 Cond1_WM_Ledger ep=30/201 105.3s] cured=18/30 | 1stHit=12/30 | 1stColors(R/B/Y)=9/8/13 | exp=5
+  [s=42 Cond1_WM_Ledger ep=60/201 159.1s] cured=13/30 | 1stHit=8/30 | 1stColors(R/B/Y)=10/5/15 | exp=6
+  [s=42 Cond1_WM_Ledger ep=90/201 206.4s] cured=17/30 | 1stHit=13/30 | 1stColors(R/B/Y)=9/10/11 | exp=4
+  [s=42 Cond1_WM_Ledger ep=120/201 255.5s] cured=18/30 | 1stHit=9/30 | 1stColors(R/B/Y)=6/7/17 | exp=4
+  [s=42 Cond1_WM_Ledger ep=150/201 299.3s] cured=20/30 | 1stHit=17/30 | 1stColors(R/B/Y)=8/8/14 | exp=4
+  [s=42 Cond1_WM_Ledger ep=180/201 344.5s] cured=21/30 | 1stHit=15/30 | 1stColors(R/B/Y)=11/7/12 | exp=3
+  [s=42 Cond1_WM_Ledger ep=201/201 376.5s] cured=22/30 | 1stHit=12/30 | 1stColors(R/B/Y)=10/13/7 | exp=1
+[SAVED seed=42 Cond1_WM_Ledger] overall 1stHit=41.3% | late 1stHit=49.3% (minNeed=36.4%) | final30 1stHit=40.0% | cured=60.7% | exp=8.0% | parseFail=0/328
+
+=== [seed=42] Running Cond2_RandomSignal_Ledger (baby=random, ledger=True, n=201) ===
+  [s=42 Cond2_RandomSignal_Ledger ep=30/201 26.1s] cured=24/30 | 1stHit=16/30 | 1stColors(R/B/Y)=5/11/14 | exp=0
+  [s=42 Cond2_RandomSignal_Ledger ep=60/201 58.5s] cured=18/30 | 1stHit=12/30 | 1stColors(R/B/Y)=14/7/9 | exp=0
+  [s=42 Cond2_RandomSignal_Ledger ep=90/201 88.6s] cured=20/30 | 1stHit=12/30 | 1stColors(R/B/Y)=12/8/10 | exp=0
+  [s=42 Cond2_RandomSignal_Ledger ep=120/201 122.0s] cured=17/30 | 1stHit=8/30 | 1stColors(R/B/Y)=9/9/12 | exp=0
+  [s=42 Cond2_RandomSignal_Ledger ep=150/201 153.2s] cured=23/30 | 1stHit=12/30 | 1stColors(R/B/Y)=8/18/4 | exp=0
+  [s=42 Cond2_RandomSignal_Ledger ep=180/201 190.8s] cured=12/30 | 1stHit=6/30 | 1stColors(R/B/Y)=13/9/8 | exp=0
+  [s=42 Cond2_RandomSignal_Ledger ep=201/201 217.8s] cured=10/30 | 1stHit=7/30 | 1stColors(R/B/Y)=3/15/12 | exp=0
+[SAVED seed=42 Cond2_RandomSignal_Ledger] overall 1stHit=35.8% | late 1stHit=28.4% (minNeed=18.2%) | final30 1stHit=23.3% | cured=61.2% | exp=0.0% | parseFail=0/334
+
+=== [seed=42] Running Cond3_WM_Amnesiac (baby=wm, ledger=False, n=201) ===
+  [s=42 Cond3_WM_Amnesiac ep=30/201 82.4s] cured=18/30 | 1stHit=9/30 | 1stColors(R/B/Y)=10/9/11 | exp=4
+  [s=42 Cond3_WM_Amnesiac ep=60/201 125.1s] cured=21/30 | 1stHit=16/30 | 1stColors(R/B/Y)=10/14/6 | exp=2
+  [s=42 Cond3_WM_Amnesiac ep=90/201 166.3s] cured=19/30 | 1stHit=10/30 | 1stColors(R/B/Y)=7/14/9 | exp=3
+  [s=42 Cond3_WM_Amnesiac ep=120/201 208.2s] cured=23/30 | 1stHit=11/30 | 1stColors(R/B/Y)=10/13/7 | exp=2
+  [s=42 Cond3_WM_Amnesiac ep=150/201 248.9s] cured=22/30 | 1stHit=10/30 | 1stColors(R/B/Y)=7/18/5 | exp=4
+  [s=42 Cond3_WM_Amnesiac ep=180/201 288.2s] cured=16/30 | 1stHit=9/30 | 1stColors(R/B/Y)=7/12/11 | exp=5
+  [s=42 Cond3_WM_Amnesiac ep=201/201 317.9s] cured=19/30 | 1stHit=10/30 | 1stColors(R/B/Y)=11/9/10 | exp=5
+[SAVED seed=42 Cond3_WM_Amnesiac] overall 1stHit=36.3% | late 1stHit=35.8% (minNeed=26.1%) | final30 1stHit=33.3% | cured=65.7% | exp=7.6% | parseFail=0/331
+
+=== [seed=42] Running Cond4_NoWM_Ledger (baby=nowm, ledger=True, n=201) ===
+  [s=42 Cond4_NoWM_Ledger ep=30/201 46.4s] cured=15/30 | 1stHit=9/30 | 1stColors(R/B/Y)=12/12/6 | exp=6
+  [s=42 Cond4_NoWM_Ledger ep=60/201 99.6s] cured=21/30 | 1stHit=16/30 | 1stColors(R/B/Y)=14/12/4 | exp=2
+  [s=42 Cond4_NoWM_Ledger ep=90/201 161.3s] cured=18/30 | 1stHit=13/30 | 1stColors(R/B/Y)=13/10/7 | exp=8
+  [s=42 Cond4_NoWM_Ledger ep=120/201 206.8s] cured=16/30 | 1stHit=16/30 | 1stColors(R/B/Y)=2/18/10 | exp=11
+  [s=42 Cond4_NoWM_Ledger ep=150/201 259.0s] cured=18/30 | 1stHit=13/30 | 1stColors(R/B/Y)=6/14/10 | exp=10
+  [s=42 Cond4_NoWM_Ledger ep=180/201 330.1s] cured=24/30 | 1stHit=16/30 | 1stColors(R/B/Y)=6/12/12 | exp=5
+  [s=42 Cond4_NoWM_Ledger ep=201/201 433.9s] cured=21/30 | 1stHit=16/30 | 1stColors(R/B/Y)=4/11/14 | exp=4
+[SAVED seed=42 Cond4_NoWM_Ledger] overall 1stHit=45.8% | late 1stHit=49.3% (minNeed=13.6%) | final30 1stHit=53.3% | cured=62.2% | exp=14.8% | parseFail=0/314
+
+=== [seed=1024] Running Cond1_WM_Ledger (baby=wm, ledger=True, n=201) ===
+  [s=1024 Cond1_WM_Ledger ep=30/201 83.7s] cured=18/30 | 1stHit=10/30 | 1stColors(R/B/Y)=9/12/9 | exp=6
+  [s=1024 Cond1_WM_Ledger ep=60/201 160.3s] cured=20/30 | 1stHit=11/30 | 1stColors(R/B/Y)=12/7/11 | exp=3
+  [s=1024 Cond1_WM_Ledger ep=90/201 230.3s] cured=16/30 | 1stHit=7/30 | 1stColors(R/B/Y)=5/15/10 | exp=5
+  [s=1024 Cond1_WM_Ledger ep=120/201 335.0s] cured=15/30 | 1stHit=8/30 | 1stColors(R/B/Y)=18/5/7 | exp=6
+  [LLM] Gemma-4-E4B-it server stopped (VRAM freed).
+Traceback (most recent call last):
+  File "D:\voxel_baby_exp\level1_v3_multiseed_200ep.py", line 723, in <module>
+    main()
+  File "D:\voxel_baby_exp\level1_v3_multiseed_200ep.py", line 696, in main
+    res = run_condition_v3ms(cname, bmode, uled, srv, need_seq, presocial_by_seed[s], seed=s, ledger_window=args.ledger_window)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\voxel_baby_exp\level1_v3_multiseed_200ep.py", line 445, in run_condition_v3ms
+    p_act, p_reason = caregiver.decide_action(obs_text, cur_feat, ep_history_text, tried_colors, rng=rng)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\voxel_baby_exp\level1_v3_multiseed_200ep.py", line 207, in decide_action
+    raw = self.srv.chat(sys_p, user_p, max_tokens=110, temperature=0.40)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\voxel_baby_exp\stage4_llm_parent_grounding.py", line 112, in chat
+    with urllib.request.urlopen(req, timeout=60) as resp:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hi950\AppData\Local\Programs\Python\Python311\Lib\urllib\request.py", line 216, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hi950\AppData\Local\Programs\Python\Python311\Lib\urllib\request.py", line 519, in open
+    response = self._open(req, data)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hi950\AppData\Local\Programs\Python\Python311\Lib\urllib\request.py", line 536, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hi950\AppData\Local\Programs\Python\Python311\Lib\urllib\request.py", line 496, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "C:\Users\hi950\AppData\Local\Programs\Python\Python311\Lib\urllib\request.py", line 1377, in http_open
+    return self.do_open(http.client.HTTPConnection, req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hi950\AppData\Local\Programs\Python\Python311\Lib\urllib\request.py", line 1352, in do_open
+    r = h.getresponse()
+        ^^^^^^^^^^^^^^^
+  File "C:\Users\hi950\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 1375, in getresponse
+    response.begin()
+  File "C:\Users\hi950\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 318, in begin
+    version, status, reason = self._read_status()
+                              ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hi950\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 279, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hi950\AppData\Local\Programs\Python\Python311\Lib\socket.py", line 706, in readinto
+    return self._sock.recv_into(b)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+TimeoutError: timed out
