@@ -1,0 +1,613 @@
+[SYS] Windows sleep inhibition enabled for Level 2 run.
+[v4 Pre-social seed=42 wm REUSED] {'seed': 42, 'reused_ckpt': 'level1_v4_presocial_seed42_wm.pt', 'immediate_eval_eat_rate': 75.0, 'delayed_eval_eat_rate': 100.0, 'rehearsal_len': 324}
+[v4 Pre-social seed=42 nowm REUSED] {'seed': 42, 'reused_ckpt': 'level1_v4_presocial_seed42_nowm.pt', 'immediate_eval_eat_rate': 79.0, 'delayed_eval_eat_rate': 100.0, 'rehearsal_len': 456}
+[v4 Pre-social seed=1024 wm REUSED] {'seed': 1024, 'reused_ckpt': 'level1_v4_presocial_seed1024_wm.pt', 'immediate_eval_eat_rate': 77.0, 'delayed_eval_eat_rate': 98.0, 'rehearsal_len': 361}
+[v4 Pre-social seed=1024 nowm REUSED] {'seed': 1024, 'reused_ckpt': 'level1_v4_presocial_seed1024_nowm.pt', 'immediate_eval_eat_rate': 71.0, 'delayed_eval_eat_rate': 100.0, 'rehearsal_len': 510}
+[v4 Pre-social seed=2027 wm REUSED] {'seed': 2027, 'reused_ckpt': 'level1_v4_presocial_seed2027_wm.pt', 'immediate_eval_eat_rate': 79.0, 'delayed_eval_eat_rate': 93.0, 'rehearsal_len': 444}
+[v4 Pre-social seed=2027 nowm REUSED] {'seed': 2027, 'reused_ckpt': 'level1_v4_presocial_seed2027_nowm.pt', 'immediate_eval_eat_rate': 76.0, 'delayed_eval_eat_rate': 92.0, 'rehearsal_len': 527}
+  [LLM] Gemma-4-E4B-it server ready in 9.1s
+
+=== [L2 seed=42] Running Cond1_WM_L2 (baby=wm, ledger=True) ===
+  [s=42 Cond1_WM_L2 L1 ep=90/210 145.9s] 1stHit=20/45 | cured=25/45
+  [s=42 Cond1_WM_L2 L1 ep=150/210 229.1s] 1stHit=21/45 | cured=25/45
+  [s=42 Cond1_WM_L2 L1 ep=210/210 301.3s] 1stHit=41/45 | cured=40/45
+  [s=42 Cond1_WM_L2 L2-ZeroShot ep=30/36 39.2s] bothCured=16/30 | bothHit=19/30 | T2condHit=19/27 | switch=18/27
+  [s=42 Cond1_WM_L2 L2-ZeroShot ep=36/36 46.7s] bothCured=14/30 | bothHit=16/30 | T2condHit=16/27 | switch=16/27
+  [s=42 Cond1_WM_L2 L2-Adapt ep=30/60 56.9s] bothCured=13/30 | bothHit=17/30 | T2condHit=15/27 | switch=12/27
+  [s=42 Cond1_WM_L2 L2-Adapt ep=60/60 111.6s] bothCured=12/30 | bothHit=15/30 | T2condHit=14/27 | switch=14/27
+[SAVED L2 seed=42 Cond1_WM_L2] L1=88.5% | ZS: bothCured=50.0%, T2cond=63.6%, sw=63.6% | ADAPT: bothCured=41.7%, T2cond=53.7%, sw=48.1% | parseFail=0/492
+
+=== [L2 seed=42] Running Cond2_Random_L2 (baby=random, ledger=True) ===
+  [s=42 Cond2_Random_L2 L1 ep=90/210 91.1s] 1stHit=13/45 | cured=29/45
+  [s=42 Cond2_Random_L2 L1 ep=150/210 138.6s] 1stHit=18/45 | cured=22/45
+  [s=42 Cond2_Random_L2 L1 ep=210/210 177.6s] 1stHit=16/45 | cured=16/45
+  [s=42 Cond2_Random_L2 L2-ZeroShot ep=30/36 37.0s] bothCured=7/30 | bothHit=7/30 | T2condHit=7/21 | switch=15/21
+  [s=42 Cond2_Random_L2 L2-ZeroShot ep=36/36 44.1s] bothCured=8/30 | bothHit=8/30 | T2condHit=8/21 | switch=15/21
+  [s=42 Cond2_Random_L2 L2-Adapt ep=30/60 38.6s] bothCured=11/30 | bothHit=11/30 | T2condHit=11/23 | switch=19/23
+  [s=42 Cond2_Random_L2 L2-Adapt ep=60/60 76.4s] bothCured=6/30 | bothHit=6/30 | T2condHit=6/13 | switch=10/13
+[SAVED L2 seed=42 Cond2_Random_L2] L1=36.5% | ZS: bothCured=25.0%, T2cond=36.0%, sw=68.0% | ADAPT: bothCured=28.3%, T2cond=47.2%, sw=80.6% | parseFail=1/484
+
+=== [L2 seed=42] Running Cond3_WM_Amnesiac_L2 (baby=wm, ledger=False) ===
+  [s=42 Cond3_WM_Amnesiac_L2 L1 ep=90/210 127.0s] 1stHit=14/45 | cured=27/45
+  [s=42 Cond3_WM_Amnesiac_L2 L1 ep=150/210 212.4s] 1stHit=14/45 | cured=15/45
+  [s=42 Cond3_WM_Amnesiac_L2 L1 ep=210/210 291.7s] 1stHit=17/45 | cured=12/45
+  [s=42 Cond3_WM_Amnesiac_L2 L2-ZeroShot ep=30/36 30.7s] bothCured=7/30 | bothHit=9/30 | T2condHit=8/19 | switch=16/19
+  [s=42 Cond3_WM_Amnesiac_L2 L2-ZeroShot ep=36/36 36.9s] bothCured=8/30 | bothHit=9/30 | T2condHit=9/21 | switch=16/21
+  [s=42 Cond3_WM_Amnesiac_L2 L2-Adapt ep=30/60 48.1s] bothCured=5/30 | bothHit=7/30 | T2condHit=7/16 | switch=8/16
+  [s=42 Cond3_WM_Amnesiac_L2 L2-Adapt ep=60/60 96.9s] bothCured=8/30 | bothHit=12/30 | T2condHit=11/20 | switch=10/20
+[SAVED L2 seed=42 Cond3_WM_Amnesiac_L2] L1=36.5% | ZS: bothCured=25.0%, T2cond=41.7%, sw=75.0% | ADAPT: bothCured=21.7%, T2cond=50.0%, sw=50.0% | parseFail=0/547
+
+=== [L2 seed=42] Running Cond4_NoWM_L2 (baby=nowm, ledger=True) ===
+  [s=42 Cond4_NoWM_L2 L1 ep=90/210 140.4s] 1stHit=20/45 | cured=33/45
+  [s=42 Cond4_NoWM_L2 L1 ep=150/210 214.7s] 1stHit=32/45 | cured=36/45
+  [s=42 Cond4_NoWM_L2 L1 ep=210/210 282.7s] 1stHit=40/45 | cured=39/45
+  [s=42 Cond4_NoWM_L2 L2-ZeroShot ep=30/36 39.6s] bothCured=12/30 | bothHit=16/30 | T2condHit=14/28 | switch=15/28
+  [s=42 Cond4_NoWM_L2 L2-ZeroShot ep=36/36 46.8s] bothCured=12/30 | bothHit=14/30 | T2condHit=13/28 | switch=16/28
+  [s=42 Cond4_NoWM_L2 L2-Adapt ep=30/60 55.1s] bothCured=10/30 | bothHit=13/30 | T2condHit=12/20 | switch=12/20
+  [s=42 Cond4_NoWM_L2 L2-Adapt ep=60/60 112.1s] bothCured=10/30 | bothHit=12/30 | T2condHit=11/25 | switch=14/25
+[SAVED L2 seed=42 Cond4_NoWM_L2] L1=84.6% | ZS: bothCured=38.9%, T2cond=48.5%, sw=54.5% | ADAPT: bothCured=33.3%, T2cond=51.1%, sw=57.8% | parseFail=0/477
+[LLM] Refreshing llama-server cleanly after seed=42...
+  [LLM] Gemma-4-E4B-it server stopped (VRAM freed).
+  [LLM] Gemma-4-E4B-it server ready in 9.6s
+
+=== [L2 seed=1024] Running Cond1_WM_L2 (baby=wm, ledger=True) ===
+  [s=1024 Cond1_WM_L2 L1 ep=90/210 142.3s] 1stHit=16/45 | cured=28/45
+  [s=1024 Cond1_WM_L2 L1 ep=150/210 227.9s] 1stHit=18/45 | cured=18/45
+  [s=1024 Cond1_WM_L2 L1 ep=210/210 301.6s] 1stHit=22/45 | cured=21/45
+  [s=1024 Cond1_WM_L2 L2-ZeroShot ep=30/36 39.2s] bothCured=19/30 | bothHit=20/30 | T2condHit=20/28 | switch=15/28
+  [s=1024 Cond1_WM_L2 L2-ZeroShot ep=36/36 46.9s] bothCured=20/30 | bothHit=21/30 | T2condHit=21/26 | switch=12/26
+  [s=1024 Cond1_WM_L2 L2-Adapt ep=30/60 57.9s] bothCured=15/30 | bothHit=15/30 | T2condHit=15/27 | switch=10/27
+  [s=1024 Cond1_WM_L2 L2-Adapt ep=60/60 112.8s] bothCured=15/30 | bothHit=19/30 | T2condHit=17/25 | switch=10/25
+[SAVED L2 seed=1024 Cond1_WM_L2] L1=50.0% | ZS: bothCured=63.9%, T2cond=75.0%, sw=50.0% | ADAPT: bothCured=50.0%, T2cond=61.5%, sw=38.5% | parseFail=0/486
+
+=== [L2 seed=1024] Running Cond2_Random_L2 (baby=random, ledger=True) ===
+  [s=1024 Cond2_Random_L2 L1 ep=90/210 94.2s] 1stHit=15/45 | cured=28/45
+  [s=1024 Cond2_Random_L2 L1 ep=150/210 144.2s] 1stHit=17/45 | cured=22/45
+  [s=1024 Cond2_Random_L2 L1 ep=210/210 182.0s] 1stHit=16/45 | cured=16/45
+  [s=1024 Cond2_Random_L2 L2-ZeroShot ep=30/36 37.7s] bothCured=10/30 | bothHit=10/30 | T2condHit=10/20 | switch=13/20
+  [s=1024 Cond2_Random_L2 L2-ZeroShot ep=36/36 44.7s] bothCured=9/30 | bothHit=9/30 | T2condHit=9/18 | switch=11/18
+  [s=1024 Cond2_Random_L2 L2-Adapt ep=30/60 39.6s] bothCured=10/30 | bothHit=10/30 | T2condHit=10/18 | switch=13/18
+  [s=1024 Cond2_Random_L2 L2-Adapt ep=60/60 77.4s] bothCured=14/30 | bothHit=14/30 | T2condHit=14/20 | switch=14/20
+[SAVED L2 seed=1024 Cond2_Random_L2] L1=34.6% | ZS: bothCured=30.6%, T2cond=50.0%, sw=63.6% | ADAPT: bothCured=40.0%, T2cond=63.2%, sw=71.1% | parseFail=0/480
+
+=== [L2 seed=1024] Running Cond3_WM_Amnesiac_L2 (baby=wm, ledger=False) ===
+  [s=1024 Cond3_WM_Amnesiac_L2 L1 ep=90/210 123.4s] 1stHit=20/45 | cured=28/45
+  [s=1024 Cond3_WM_Amnesiac_L2 L1 ep=150/210 206.3s] 1stHit=13/45 | cured=17/45
+  [s=1024 Cond3_WM_Amnesiac_L2 L1 ep=210/210 284.9s] 1stHit=14/45 | cured=14/45
+  [s=1024 Cond3_WM_Amnesiac_L2 L2-ZeroShot ep=30/36 32.0s] bothCured=7/30 | bothHit=8/30 | T2condHit=7/19 | switch=10/19
+  [s=1024 Cond3_WM_Amnesiac_L2 L2-ZeroShot ep=36/36 38.3s] bothCured=6/30 | bothHit=7/30 | T2condHit=6/20 | switch=11/20
+  [s=1024 Cond3_WM_Amnesiac_L2 L2-Adapt ep=30/60 48.4s] bothCured=10/30 | bothHit=12/30 | T2condHit=11/18 | switch=7/18
+  [s=1024 Cond3_WM_Amnesiac_L2 L2-Adapt ep=60/60 96.0s] bothCured=8/30 | bothHit=9/30 | T2condHit=9/16 | switch=9/16
+[SAVED L2 seed=1024 Cond3_WM_Amnesiac_L2] L1=32.7% | ZS: bothCured=22.2%, T2cond=32.0%, sw=56.0% | ADAPT: bothCured=30.0%, T2cond=58.8%, sw=47.1% | parseFail=0/540
+
+=== [L2 seed=1024] Running Cond4_NoWM_L2 (baby=nowm, ledger=True) ===
+  [s=1024 Cond4_NoWM_L2 L1 ep=90/210 149.8s] 1stHit=13/45 | cured=32/45
+  [s=1024 Cond4_NoWM_L2 L1 ep=150/210 233.7s] 1stHit=18/45 | cured=21/45
+  [s=1024 Cond4_NoWM_L2 L1 ep=210/210 304.1s] 1stHit=35/45 | cured=31/45
+  [s=1024 Cond4_NoWM_L2 L2-ZeroShot ep=30/36 40.0s] bothCured=12/30 | bothHit=15/30 | T2condHit=15/27 | switch=18/27
+  [s=1024 Cond4_NoWM_L2 L2-ZeroShot ep=36/36 47.2s] bothCured=13/30 | bothHit=15/30 | T2condHit=15/28 | switch=21/28
+  [s=1024 Cond4_NoWM_L2 L2-Adapt ep=30/60 57.5s] bothCured=6/30 | bothHit=12/30 | T2condHit=9/19 | switch=11/19
+  [s=1024 Cond4_NoWM_L2 L2-Adapt ep=60/60 115.4s] bothCured=9/30 | bothHit=14/30 | T2condHit=12/24 | switch=17/24
+[SAVED L2 seed=1024 Cond4_NoWM_L2] L1=75.0% | ZS: bothCured=41.7%, T2cond=54.5%, sw=72.7% | ADAPT: bothCured=25.0%, T2cond=48.8%, sw=65.1% | parseFail=0/495
+[LLM] Refreshing llama-server cleanly after seed=1024...
+  [LLM] Gemma-4-E4B-it server stopped (VRAM freed).
+  [LLM] Gemma-4-E4B-it server ready in 9.6s
+
+=== [L2 seed=2027] Running Cond1_WM_L2 (baby=wm, ledger=True) ===
+  [s=2027 Cond1_WM_L2 L1 ep=90/210 142.6s] 1stHit=15/45 | cured=25/45
+  [s=2027 Cond1_WM_L2 L1 ep=150/210 224.2s] 1stHit=25/45 | cured=24/45
+  [s=2027 Cond1_WM_L2 L1 ep=210/210 294.9s] 1stHit=38/45 | cured=36/45
+  [s=2027 Cond1_WM_L2 L2-ZeroShot ep=30/36 39.3s] bothCured=14/30 | bothHit=18/30 | T2condHit=17/27 | switch=22/27
+  [s=2027 Cond1_WM_L2 L2-ZeroShot ep=36/36 47.2s] bothCured=14/30 | bothHit=18/30 | T2condHit=17/27 | switch=22/27
+  [s=2027 Cond1_WM_L2 L2-Adapt ep=30/60 57.0s] bothCured=13/30 | bothHit=17/30 | T2condHit=16/26 | switch=18/26
+  [s=2027 Cond1_WM_L2 L2-Adapt ep=60/60 111.7s] bothCured=21/30 | bothHit=22/30 | T2condHit=21/27 | switch=16/27
+[SAVED L2 seed=2027 Cond1_WM_L2] L1=84.6% | ZS: bothCured=44.4%, T2cond=57.6%, sw=78.8% | ADAPT: bothCured=56.7%, T2cond=69.8%, sw=64.2% | parseFail=0/479
+
+=== [L2 seed=2027] Running Cond2_Random_L2 (baby=random, ledger=True) ===
+  [s=2027 Cond2_Random_L2 L1 ep=90/210 92.7s] 1stHit=16/45 | cured=23/45
+  [s=2027 Cond2_Random_L2 L1 ep=150/210 141.1s] 1stHit=14/45 | cured=19/45
+  [s=2027 Cond2_Random_L2 L1 ep=210/210 180.6s] 1stHit=17/45 | cured=17/45
+  [s=2027 Cond2_Random_L2 L2-ZeroShot ep=30/36 38.4s] bothCured=11/30 | bothHit=11/30 | T2condHit=11/21 | switch=18/21
+  [s=2027 Cond2_Random_L2 L2-ZeroShot ep=36/36 45.5s] bothCured=11/30 | bothHit=11/30 | T2condHit=11/19 | switch=16/19
+  [s=2027 Cond2_Random_L2 L2-Adapt ep=30/60 38.7s] bothCured=12/30 | bothHit=12/30 | T2condHit=12/24 | switch=17/24
+  [s=2027 Cond2_Random_L2 L2-Adapt ep=60/60 76.8s] bothCured=13/30 | bothHit=13/30 | T2condHit=13/19 | switch=18/19
+[SAVED L2 seed=2027 Cond2_Random_L2] L1=36.5% | ZS: bothCured=36.1%, T2cond=54.2%, sw=83.3% | ADAPT: bothCured=41.7%, T2cond=58.1%, sw=81.4% | parseFail=0/482
+
+=== [L2 seed=2027] Running Cond3_WM_Amnesiac_L2 (baby=wm, ledger=False) ===
+  [s=2027 Cond3_WM_Amnesiac_L2 L1 ep=90/210 135.2s] 1stHit=15/45 | cured=27/45
+  [s=2027 Cond3_WM_Amnesiac_L2 L1 ep=150/210 216.4s] 1stHit=18/45 | cured=16/45
+  [s=2027 Cond3_WM_Amnesiac_L2 L1 ep=210/210 294.2s] 1stHit=15/45 | cured=13/45
+  [s=2027 Cond3_WM_Amnesiac_L2 L2-ZeroShot ep=30/36 31.7s] bothCured=4/30 | bothHit=9/30 | T2condHit=7/13 | switch=7/13
+  [s=2027 Cond3_WM_Amnesiac_L2 L2-ZeroShot ep=36/36 37.8s] bothCured=6/30 | bothHit=10/30 | T2condHit=8/14 | switch=7/14
+  [s=2027 Cond3_WM_Amnesiac_L2 L2-Adapt ep=30/60 47.3s] bothCured=9/30 | bothHit=12/30 | T2condHit=11/20 | switch=12/20
+  [s=2027 Cond3_WM_Amnesiac_L2 L2-Adapt ep=60/60 94.8s] bothCured=9/30 | bothHit=10/30 | T2condHit=10/19 | switch=15/19
+[SAVED L2 seed=2027 Cond3_WM_Amnesiac_L2] L1=30.8% | ZS: bothCured=19.4%, T2cond=62.5%, sw=50.0% | ADAPT: bothCured=30.0%, T2cond=53.8%, sw=69.2% | parseFail=0/538
+
+=== [L2 seed=2027] Running Cond4_NoWM_L2 (baby=nowm, ledger=True) ===
+  [s=2027 Cond4_NoWM_L2 L1 ep=90/210 132.0s] 1stHit=21/45 | cured=31/45
+  [s=2027 Cond4_NoWM_L2 L1 ep=150/210 203.9s] 1stHit=35/45 | cured=37/45
+  [s=2027 Cond4_NoWM_L2 L1 ep=210/210 273.5s] 1stHit=31/45 | cured=30/45
+  [s=2027 Cond4_NoWM_L2 L2-ZeroShot ep=30/36 39.6s] bothCured=11/30 | bothHit=16/30 | T2condHit=15/26 | switch=18/26
+  [s=2027 Cond4_NoWM_L2 L2-ZeroShot ep=36/36 47.4s] bothCured=11/30 | bothHit=15/30 | T2condHit=14/25 | switch=17/25
+  [s=2027 Cond4_NoWM_L2 L2-Adapt ep=30/60 55.1s] bothCured=11/30 | bothHit=14/30 | T2condHit=13/24 | switch=16/24
+  [s=2027 Cond4_NoWM_L2 L2-Adapt ep=60/60 119.1s] bothCured=15/30 | bothHit=16/30 | T2condHit=16/27 | switch=15/27
+[SAVED L2 seed=2027 Cond4_NoWM_L2] L1=73.1% | ZS: bothCured=38.9%, T2cond=58.1%, sw=67.7% | ADAPT: bothCured=43.3%, T2cond=56.9%, sw=60.8% | parseFail=1/460
+  [LLM] Gemma-4-E4B-it server stopped (VRAM freed).
+
+=== LEVEL 2 MULTI-SEED (3x4) COMPLETE in 4973.3s ===
+{
+  "by_condition": {
+    "Cond1_WM_L2": {
+      "n_seeds": 3,
+      "phaseA_l1_mean_1st_hit": 74.4,
+      "phaseA_l1_seed_1st_hits": [
+        88.5,
+        50.0,
+        84.6
+      ],
+      "phaseB_zeroshot": {
+        "pooled_n": 108,
+        "pooled_both_cured_count": 57,
+        "pooled_both_cured_rate": 52.8,
+        "pooled_both_cured_binom_p": 2.5e-05,
+        "mean_both_cured_rate": 52.8,
+        "sd_both_cured_rate": 10.0,
+        "seed_both_cured_rates": [
+          50.0,
+          63.9,
+          44.4
+        ],
+        "pooled_both_hit_count": 65,
+        "pooled_both_hit_rate": 60.2,
+        "pooled_both_hit_binom_p": 0.0,
+        "seed_both_hit_rates": [
+          58.3,
+          66.7,
+          55.6
+        ],
+        "pooled_t1_eaten_ok": 98,
+        "pooled_t2_cond_hit_count": 64,
+        "pooled_t2_cond_hit_rate": 65.3,
+        "pooled_t2_cond_binom_p": 0.001594,
+        "seed_t2_cond_rates": [
+          63.6,
+          75.0,
+          57.6
+        ],
+        "pooled_switch_rate": 64.3,
+        "seed_switch_rates": [
+          63.6,
+          50.0,
+          78.8
+        ],
+        "mean_turn2_mi": 0.3707,
+        "mean_min_pair_both_cured": 38.9,
+        "seed_min_pair_both_cured": [
+          33.3,
+          50.0,
+          33.3
+        ]
+      },
+      "phaseC_adapt": {
+        "pooled_n": 180,
+        "pooled_both_cured_count": 89,
+        "pooled_both_cured_rate": 49.4,
+        "pooled_both_cured_binom_p": 6e-06,
+        "mean_both_cured_rate": 49.5,
+        "sd_both_cured_rate": 7.5,
+        "seed_both_cured_rates": [
+          41.7,
+          50.0,
+          56.7
+        ],
+        "pooled_both_hit_count": 105,
+        "pooled_both_hit_rate": 58.3,
+        "pooled_both_hit_binom_p": 0.0,
+        "seed_both_hit_rates": [
+          53.3,
+          56.7,
+          65.0
+        ],
+        "pooled_t1_eaten_ok": 159,
+        "pooled_t2_cond_hit_count": 98,
+        "pooled_t2_cond_hit_rate": 61.6,
+        "pooled_t2_cond_binom_p": 0.002079,
+        "seed_t2_cond_rates": [
+          53.7,
+          61.5,
+          69.8
+        ],
+        "pooled_switch_rate": 50.3,
+        "seed_switch_rates": [
+          48.1,
+          38.5,
+          64.2
+        ],
+        "mean_turn2_mi": 0.2053,
+        "mean_min_pair_both_cured": 31.7,
+        "seed_min_pair_both_cured": [
+          15.0,
+          35.0,
+          45.0
+        ]
+      }
+    },
+    "Cond2_Random_L2": {
+      "n_seeds": 3,
+      "phaseA_l1_mean_1st_hit": 35.9,
+      "phaseA_l1_seed_1st_hits": [
+        36.5,
+        34.6,
+        36.5
+      ],
+      "phaseB_zeroshot": {
+        "pooled_n": 108,
+        "pooled_both_cured_count": 33,
+        "pooled_both_cured_rate": 30.6,
+        "pooled_both_cured_binom_p": 0.760705,
+        "mean_both_cured_rate": 30.6,
+        "sd_both_cured_rate": 5.6,
+        "seed_both_cured_rates": [
+          25.0,
+          30.6,
+          36.1
+        ],
+        "pooled_both_hit_count": 33,
+        "pooled_both_hit_rate": 30.6,
+        "pooled_both_hit_binom_p": 0.760705,
+        "seed_both_hit_rates": [
+          25.0,
+          30.6,
+          36.1
+        ],
+        "pooled_t1_eaten_ok": 71,
+        "pooled_t2_cond_hit_count": 33,
+        "pooled_t2_cond_hit_rate": 46.5,
+        "pooled_t2_cond_binom_p": 0.761656,
+        "seed_t2_cond_rates": [
+          36.0,
+          50.0,
+          54.2
+        ],
+        "pooled_switch_rate": 71.8,
+        "seed_switch_rates": [
+          68.0,
+          63.6,
+          83.3
+        ],
+        "mean_turn2_mi": 0.1703,
+        "mean_min_pair_both_cured": 13.9,
+        "seed_min_pair_both_cured": [
+          16.7,
+          25.0,
+          0.0
+        ]
+      },
+      "phaseC_adapt": {
+        "pooled_n": 180,
+        "pooled_both_cured_count": 66,
+        "pooled_both_cured_rate": 36.7,
+        "pooled_both_cured_binom_p": 0.191674,
+        "mean_both_cured_rate": 36.7,
+        "sd_both_cured_rate": 7.3,
+        "seed_both_cured_rates": [
+          28.3,
+          40.0,
+          41.7
+        ],
+        "pooled_both_hit_count": 66,
+        "pooled_both_hit_rate": 36.7,
+        "pooled_both_hit_binom_p": 0.191674,
+        "seed_both_hit_rates": [
+          28.3,
+          40.0,
+          41.7
+        ],
+        "pooled_t1_eaten_ok": 117,
+        "pooled_t2_cond_hit_count": 66,
+        "pooled_t2_cond_hit_rate": 56.4,
+        "pooled_t2_cond_binom_p": 0.097675,
+        "seed_t2_cond_rates": [
+          47.2,
+          63.2,
+          58.1
+        ],
+        "pooled_switch_rate": 77.8,
+        "seed_switch_rates": [
+          80.6,
+          71.1,
+          81.4
+        ],
+        "mean_turn2_mi": 0.1487,
+        "mean_min_pair_both_cured": 26.7,
+        "seed_min_pair_both_cured": [
+          25.0,
+          25.0,
+          30.0
+        ]
+      }
+    },
+    "Cond3_WM_Amnesiac_L2": {
+      "n_seeds": 3,
+      "phaseA_l1_mean_1st_hit": 33.3,
+      "phaseA_l1_seed_1st_hits": [
+        36.5,
+        32.7,
+        30.8
+      ],
+      "phaseB_zeroshot": {
+        "pooled_n": 108,
+        "pooled_both_cured_count": 24,
+        "pooled_both_cured_rate": 22.2,
+        "pooled_both_cured_binom_p": 0.995771,
+        "mean_both_cured_rate": 22.2,
+        "sd_both_cured_rate": 2.8,
+        "seed_both_cured_rates": [
+          25.0,
+          22.2,
+          19.4
+        ],
+        "pooled_both_hit_count": 32,
+        "pooled_both_hit_rate": 29.6,
+        "pooled_both_hit_binom_p": 0.820366,
+        "seed_both_hit_rates": [
+          30.6,
+          25.0,
+          33.3
+        ],
+        "pooled_t1_eaten_ok": 65,
+        "pooled_t2_cond_hit_count": 28,
+        "pooled_t2_cond_hit_rate": 43.1,
+        "pooled_t2_cond_binom_p": 0.89273,
+        "seed_t2_cond_rates": [
+          41.7,
+          32.0,
+          62.5
+        ],
+        "pooled_switch_rate": 61.5,
+        "seed_switch_rates": [
+          75.0,
+          56.0,
+          50.0
+        ],
+        "mean_turn2_mi": 0.3199,
+        "mean_min_pair_both_cured": 13.9,
+        "seed_min_pair_both_cured": [
+          16.7,
+          16.7,
+          8.3
+        ]
+      },
+      "phaseC_adapt": {
+        "pooled_n": 180,
+        "pooled_both_cured_count": 49,
+        "pooled_both_cured_rate": 27.2,
+        "pooled_both_cured_binom_p": 0.96725,
+        "mean_both_cured_rate": 27.2,
+        "sd_both_cured_rate": 4.8,
+        "seed_both_cured_rates": [
+          21.7,
+          30.0,
+          30.0
+        ],
+        "pooled_both_hit_count": 62,
+        "pooled_both_hit_rate": 34.4,
+        "pooled_both_hit_binom_p": 0.403087,
+        "seed_both_hit_rates": [
+          31.7,
+          35.0,
+          36.7
+        ],
+        "pooled_t1_eaten_ok": 109,
+        "pooled_t2_cond_hit_count": 59,
+        "pooled_t2_cond_hit_rate": 54.1,
+        "pooled_t2_cond_binom_p": 0.221835,
+        "seed_t2_cond_rates": [
+          50.0,
+          58.8,
+          53.8
+        ],
+        "pooled_switch_rate": 56.0,
+        "seed_switch_rates": [
+          50.0,
+          47.1,
+          69.2
+        ],
+        "mean_turn2_mi": 0.1918,
+        "mean_min_pair_both_cured": 18.3,
+        "seed_min_pair_both_cured": [
+          10.0,
+          25.0,
+          20.0
+        ]
+      }
+    },
+    "Cond4_NoWM_L2": {
+      "n_seeds": 3,
+      "phaseA_l1_mean_1st_hit": 77.6,
+      "phaseA_l1_seed_1st_hits": [
+        84.6,
+        75.0,
+        73.1
+      ],
+      "phaseB_zeroshot": {
+        "pooled_n": 108,
+        "pooled_both_cured_count": 43,
+        "pooled_both_cured_rate": 39.8,
+        "pooled_both_cured_binom_p": 0.09351,
+        "mean_both_cured_rate": 39.8,
+        "sd_both_cured_rate": 1.6,
+        "seed_both_cured_rates": [
+          38.9,
+          41.7,
+          38.9
+        ],
+        "pooled_both_hit_count": 55,
+        "pooled_both_hit_rate": 50.9,
+        "pooled_both_hit_binom_p": 0.00012,
+        "seed_both_hit_rates": [
+          50.0,
+          50.0,
+          52.8
+        ],
+        "pooled_t1_eaten_ok": 97,
+        "pooled_t2_cond_hit_count": 52,
+        "pooled_t2_cond_hit_rate": 53.6,
+        "pooled_t2_cond_binom_p": 0.271305,
+        "seed_t2_cond_rates": [
+          48.5,
+          54.5,
+          58.1
+        ],
+        "pooled_switch_rate": 64.9,
+        "seed_switch_rates": [
+          54.5,
+          72.7,
+          67.7
+        ],
+        "mean_turn2_mi": 0.2581,
+        "mean_min_pair_both_cured": 19.5,
+        "seed_min_pair_both_cured": [
+          16.7,
+          16.7,
+          25.0
+        ]
+      },
+      "phaseC_adapt": {
+        "pooled_n": 180,
+        "pooled_both_cured_count": 61,
+        "pooled_both_cured_rate": 33.9,
+        "pooled_both_cured_binom_p": 0.46503,
+        "mean_both_cured_rate": 33.9,
+        "sd_both_cured_rate": 9.2,
+        "seed_both_cured_rates": [
+          33.3,
+          25.0,
+          43.3
+        ],
+        "pooled_both_hit_count": 81,
+        "pooled_both_hit_rate": 45.0,
+        "pooled_both_hit_binom_p": 0.000747,
+        "seed_both_hit_rates": [
+          41.7,
+          43.3,
+          50.0
+        ],
+        "pooled_t1_eaten_ok": 139,
+        "pooled_t2_cond_hit_count": 73,
+        "pooled_t2_cond_hit_rate": 52.5,
+        "pooled_t2_cond_binom_p": 0.305487,
+        "seed_t2_cond_rates": [
+          51.1,
+          48.8,
+          56.9
+        ],
+        "pooled_switch_rate": 61.2,
+        "seed_switch_rates": [
+          57.8,
+          65.1,
+          60.8
+        ],
+        "mean_turn2_mi": 0.1396,
+        "mean_min_pair_both_cured": 18.3,
+        "seed_min_pair_both_cured": [
+          10.0,
+          10.0,
+          35.0
+        ]
+      }
+    }
+  },
+  "pairwise_pooled_fisher": {
+    "Cond1_WM_L2_vs_Cond2_Random_L2": {
+      "phaseB_zeroshot": {
+        "both_cured_diff_pt": 22.2,
+        "both_cured_fisher_p": 0.001438,
+        "both_hit_diff_pt": 29.6,
+        "both_hit_fisher_p": 2e-05,
+        "t2_cond_diff_pt": 18.8,
+        "t2_cond_fisher_p": 0.018165
+      },
+      "phaseC_adapt": {
+        "both_cured_diff_pt": 12.7,
+        "both_cured_fisher_p": 0.019061,
+        "both_hit_diff_pt": 21.6,
+        "both_hit_fisher_p": 5.7e-05,
+        "t2_cond_diff_pt": 5.2,
+        "t2_cond_fisher_p": 0.388526
+      }
+    },
+    "Cond1_WM_L2_vs_Cond3_WM_Amnesiac_L2": {
+      "phaseB_zeroshot": {
+        "both_cured_diff_pt": 30.6,
+        "both_cured_fisher_p": 6e-06,
+        "both_hit_diff_pt": 30.6,
+        "both_hit_fisher_p": 1e-05,
+        "t2_cond_diff_pt": 22.2,
+        "t2_cond_fisher_p": 0.006185
+      },
+      "phaseC_adapt": {
+        "both_cured_diff_pt": 22.2,
+        "both_cured_fisher_p": 2.2e-05,
+        "both_hit_diff_pt": 23.9,
+        "both_hit_fisher_p": 8e-06,
+        "t2_cond_diff_pt": 7.5,
+        "t2_cond_fisher_p": 0.256171
+      }
+    },
+    "Cond1_WM_L2_vs_Cond4_NoWM_L2": {
+      "phaseB_zeroshot": {
+        "both_cured_diff_pt": 13.0,
+        "both_cured_fisher_p": 0.075826,
+        "both_hit_diff_pt": 9.3,
+        "both_hit_fisher_p": 0.217718,
+        "t2_cond_diff_pt": 11.7,
+        "t2_cond_fisher_p": 0.109641
+      },
+      "phaseC_adapt": {
+        "both_cured_diff_pt": 15.5,
+        "both_cured_fisher_p": 0.003829,
+        "both_hit_diff_pt": 13.3,
+        "both_hit_fisher_p": 0.015161,
+        "t2_cond_diff_pt": 9.1,
+        "t2_cond_fisher_p": 0.127377
+      }
+    },
+    "Cond4_NoWM_L2_vs_Cond2_Random_L2": {
+      "phaseB_zeroshot": {
+        "both_cured_diff_pt": 9.2,
+        "both_cured_fisher_p": 0.199581,
+        "both_hit_diff_pt": 20.3,
+        "both_hit_fisher_p": 0.003526,
+        "t2_cond_diff_pt": 7.1,
+        "t2_cond_fisher_p": 0.435054
+      },
+      "phaseC_adapt": {
+        "both_cured_diff_pt": -2.8,
+        "both_cured_fisher_p": 0.659156,
+        "both_hit_diff_pt": 8.3,
+        "both_hit_fisher_p": 0.133184,
+        "t2_cond_diff_pt": -3.9,
+        "t2_cond_fisher_p": 0.614563
+      }
+    },
+    "Cond4_NoWM_L2_vs_Cond3_WM_Amnesiac_L2": {
+      "phaseB_zeroshot": {
+        "both_cured_diff_pt": 17.6,
+        "both_cured_fisher_p": 0.007856,
+        "both_hit_diff_pt": 21.3,
+        "both_hit_fisher_p": 0.002187,
+        "t2_cond_diff_pt": 10.5,
+        "t2_cond_fisher_p": 0.203252
+      },
+      "phaseC_adapt": {
+        "both_cured_diff_pt": 6.7,
+        "both_cured_fisher_p": 0.208084,
+        "both_hit_diff_pt": 10.6,
+        "both_hit_fisher_p": 0.052353,
+        "t2_cond_diff_pt": -1.6,
+        "t2_cond_fisher_p": 0.898024
+      }
+    }
+  }
+}

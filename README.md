@@ -1,7 +1,7 @@
-# Voxel Baby 3D World Model (`Stage 1 → Stage 5g + Rigorous Audit + Level 1 Embodied Co-Evolution`)
+# Voxel Baby 3D World Model (`Stage 1 → Stage 5g + Rigorous Audit + Level 1 v1–v5 + Level 2 Multi-Need Dialog`)
 
-**3Dボクセル空間におけるマルチステップ世界モデル補助損失（`GRU, H=4`）と 6 離散シンボル組み合わせ汎化・3クラス日本語誘導の原理検証＆厳密監査リポジトリ**  
-*Empirical Evaluation and Audit of Multi-Step 3D World Model Auxiliary Loss for Combinatorial Symbol Generalization and 3-Zone Japanese Grounding*
+**3Dボクセル空間におけるマルチステップ世界モデル補助損失（`GRU, H=4`）の厳密監査、およびゼロ辞書・ゲージ完全秘匿・直接チャネルゼロにおける親子共進化（Level 1）と複数ニーズ2ターン対話（Level 2）の実証リポジトリ**  
+*Empirical Evaluation and Audit of Multi-Step 3D World Model Auxiliary Loss and Zero-Dictionary Embodied Parent-Baby Co-Evolution (Level 1–2)*
 
 > [!IMPORTANT]
 > **2026-12-14 厳密監査について**：初期版実験のコード監査・データリーク除去・マルチシード再検証を実施し、過大評価や評価バグを修正しました。詳細は [`docs/rigorous_audit_report.md`](docs/rigorous_audit_report.md) を参照してください。
@@ -83,15 +83,53 @@ Stage 2〜5 の「固定ルール自販機問題」を克服するため、**行
   - **3色完全分化（全3色とも50%超）は未達（0/6実行）**: 固定窓（60ep）による方言ドリフトと2手目訂正での報酬飽和がボトルネック。
   - **色オブジェ交絡の露見**: 記憶なし親（`Cond3`）でも色オブジェ近接には **99.6% (232/233)** で同色投下する事前言語知識が働き、`seed=1024` のベビーがそれを逆利用して空間的指差しを獲得しました。
 
+### 5. Level 1 v4 → v4b → v5：色オブジェ完全撤廃・足場かけ漸減・Clean Recency-DQN による 3/3 全シード3色完全分化
+
+v3 の3つのボトルネック（色オブジェ事前知識交絡・固定窓ドリフト・2色ロックイン）を段階的に除去し、**ゼロ辞書・ゲージ完全秘匿・直接チャネルゼロ・色オブジェゼロ（純粋4身体表現 `jump / crouch / sound_low / sound_high` のみ）** で検証を進めました（各 3シード `42, 1024, 2027`）。
+
+| 実験版 | 主な改良点 | 条件 | 評価 1-drop 初手的中 | 評価 1-drop 回復率 | 評価 `minNeed` | 全3色 `>=50%` 達成数 | `Cond1` vs `Cond4 (NoWM)` |
+|---|---|---|---:|---:|---:|---:|---|
+| **v4** (`210ep×4条件`) | 色オブジェ完全撤廃＋ステップ漸減 (`2→1`)＋指数減衰台帳 (`0.985`) | `Cond1_WM_Fade` (`n=270`) | **57.8%** (`p<1e-6`) | **55.6%** | 28.9% | `1 / 3` (`seed=1024` `[70/60/70]`) | **+12.6pt (`p=0.00445`)** / 回復 `+13.0pt (p=0.00339)` |
+| ([`docs/level1_v4_report.md`](docs/level1_v4_report.md)) | `ParseFail 0/3,551` (`Cond3_Amnesiac=33.7%` で交絡完全消滅) | `Cond4_NoWM_Fade` (`n=270`) | 45.2% (`p=0.000035`) | 42.6% | — | `0 / 3` | — |
+| **v4b** (`240ep×3条件`) | 確率的漸減 (`p_1drop: 0.2→0.8`)＋`MutualExclusivityLedger` | `Cond1_WM_ProbFade` (`n=180`) | **55.6%** (`p<1e-6`) | **53.9%** | **36.7%** (`0%`崩壊解消) | `1 / 3` (`seed=42` `[75/65/70]`) | **+12.3pt (`p=0.0267`)** / 回復 `+13.9pt (p=0.0112)` |
+| ([`docs/level1_v4b_report.md`](docs/level1_v4b_report.md)) | `ParseFail 0/3,015` | `Cond4_NoWM_ProbFade` (`n=180`) | 43.3% (`p=0.00327`) | 40.0% | 13.3% | `0 / 3` | — |
+| **v5 Clean Recency-DQN** (`240ep×3条件`) | 純粋ブロック存在Pre-socialリハーサル＋短期社会バッファ (`soc_cap=750`)＋Boltzmann (`tau: 0.28→0.06`) | **`Cond1_WM_CleanDQN`** (`n=180`) | **83.3%** (`p<1e-6`, `MI=1.0730`) | **82.2%** | **71.7%** | **`3 / 3` 全シード!** (`[88.3, 75.0, 86.7%]`) | +4.4pt (`p=0.3460`, 単一ニーズでは非有意へ縮小) |
+| ([`docs/level1_v5_report.md`](docs/level1_v5_report.md)) | `ParseFail 1/2,920 (0.0342%)` / 対 `Cond2_Random (38.9%)`: **`+44.4pt (p<1e-6)`** | **`Cond4_NoWM_CleanDQN`** (`n=180`) | **78.9%** (`p<1e-6`, `MI=0.9763`) | **75.6%** | **71.7%** | **`3 / 3` 全シード!** (`[80.0, 75.0, 81.7%]`) | — |
+
+- **重要な設計上の知見（負の結果を含む）**:
+  - **t=0..5 偽報酬汚染の除去が決定的**: 従来の Pre-social リプレイの約 47% はブロック未出現時の探索ステップ（何をしても `t=5` で正解ブロックが自動投下される）であり、社会表現の Q 値学習を汚染していました。ブロック物理存在遷移のみ（`filter_block_present_transitions`）へ純化＋時間スケール同期（`soc_cap=750`）＋Boltzmann 探索により、**6/6 全実行（`Cond1` 3シード＋`Cond4` 3シード）で3色完全分化** を達成しました。
+  - **オンポリシー PPO は低サンプル環境で崩壊**: 並行して検証したオンポリシー Actor-Critic（`level1_v5_actor_critic.py`）は、摂食 KL 保護で `expired=5.0%` まで抑制できたものの、1ニーズ約 80ep 規模・高分散の非定常環境では 3 回の修正パイロットすべてで `MI = 0.0375〜0.3127` に留まり不安定でした。
+  - **単一ニーズ Level 1 での WM 効果の変化**: クリーンな v5 環境では `NoWM` も `78.9%` に到達し、`WM` との差は `+4.4pt (p=0.3460)` へ縮小しました（ノイズ耐性が不要になるほど単一ニーズ課題は単純化したため）。
+
+### 6. Level 2：複数ニーズ同時欠乏における Zero-Shot 2ターン構成的対話と世界モデルの決定的優位性
+
+単一ニーズ Level 1 の達成を受け、**1エピソード中に異なる2つのニーズが同時に低下し、1個目を食べた直後の5ステップ間に内部感覚の変化に応じて2つ目の身体表現へ動的に切り替えて要求する「Level 2（複数ニーズ2ターン対話）」** を検証しました（3シード × 4条件 × 306ep = **3,672エピソード**, `ParseFail 2/5,960 = 0.0336%`, 詳細は [`docs/level2_multineed_report.md`](docs/level2_multineed_report.md)）。親へのゲージ秘匿および部分回復後の残存ニーズ間のテキストバイト完全一致はユニットテスト済みです（ランダム偶然期待値：`bothCured = 33.3%`, `T2condHit = 50.0%`）。
+
+| 条件 | Phase A L1 (`1-drop`) | フェーズ | 両色完全回復率 `bothCured` (vs 33.3%) | 2色ペア的中 `bothHit` | **ターン2条件付き的中 `T2condHit` (vs 50.0%)** | `MI2` |
+|---|---:|---|---:|---:|---:|---:|
+| **`Cond1_WM_L2`** | 74.4% | **Phase B Zero-Shot (`n=108`, 重み・台帳完全凍結)** | **52.8%** (**p=0.000025**) | **60.2%** (**p<1e-6**) | **65.3%** (64/98, **p=0.00159**) | **0.3707** |
+| | | **Phase C オンライン適応 (`n=180`)** | **49.4%** (**p=0.000006**) | **58.3%** (**p<1e-6**) | **61.6%** (98/159, **p=0.00208**) | **0.2053** |
+| **`Cond4_NoWM_L2`** | 77.6% | **Phase B Zero-Shot (`n=108`)** | 39.8% (p=0.0935) | 50.9% (p=0.00012) | 53.6% (p=0.2713) | 0.2581 |
+| | | **Phase C オンライン適応 (`n=180`)** | **33.9%** (p=0.4650 **偶然水準へ崩壊**) | 45.0% (p=0.00075) | 52.5% (p=0.3055) | 0.1396 |
+| `Cond2_Random_L2` | 35.9% | Phase B (ZS) / Phase C (ADAPT) | 30.6% / 36.7% | 30.6% / 36.7% | 46.5% / 56.4% | 0.1703 / 0.1487 |
+| `Cond3_WM_Amnesiac_L2` | 33.3% | Phase B (ZS) / Phase C (ADAPT) | 22.2% / 27.2% | 29.6% / 34.4% | 43.1% / 54.1% | 0.3199 / 0.1918 |
+
+- **確認された科学的結論**:
+  - **Zero-Shot 2ターン構成的対話の成立**: 単一ニーズしか学んでいない親子ペアが、重み・台帳完全凍結のまま `bothCured = 52.8% (p=0.000025)`・`T2condHit = 65.3% (p=0.00159)` を達成し、対 `Cond2`（`30.6%, p=0.00144`）および対 `Cond3`（`22.2%, p=0.000006`）を有意に上回りました。
+  - **複雑・非定常な複数ニーズ適応下での世界モデル（WM）の決定的優位（`p=0.00383`）**: Level 1（`Phase A`）で `77.6%` だった `Cond4_NoWM_L2` は、部分回復と複数ターン遷移が混在する複数ニーズ適応（`Phase C`）に入ると `bothCured = 33.9%`（ランダム子未満）へ崩壊した一方、世界モデル補助損失を持つ `Cond1_WM_L2` は `49.4%` を安定保持し、**`Cond1` vs `Cond4` で `bothCured +15.5pt (Fisher p=0.00383, 3/3全シード勝利)` / `bothHit +13.3pt (p=0.01516)`** の統計的有意差を示しました。
+- **率直な限界点**:
+  - Phase C（オンライン適応）で `Cond1_WM_L2` 全体平均が Zero-Shot（`52.8%`）から上積みされず微減（`49.4%`）しており、部分回復（`+1.5`）と完全回復（`+3.5`）混在下での時間的信用割当に課題が残ります。
+  - 親の観察台帳は4行動別の指数集計を外部補助構造として持っており、無構造生テキストのみでの長期相関マイニングや、親の発話音素を聞いてベビーが音声模倣・初語獲得を行う課題（Level 3）は未実装です。
+
 ---
 
 ## 限界と今後の課題 / Limitations
 
-1. **固定ルール自販機問題**: 親がハードコード辞書テーブルでブロックを出現させる設定であり、双方学習エージェント間の言語創発ではありません。
-2. **Stage 1.5 単一シード warm-start 依存**: Stage 3.6（5シード）および Stage 5g（3シード）は既存の単一 Stage 1.5 チェックポイント（`seed=42`）からの warm-start であり、Stage 1.5 自体からの完全独立マルチシードは未実施です。
-3. **高い同音反復率と失敗率**: Stage 3.6 5シード平均でも、未見組み合わせ時の約 `34.8%` が同音反復（吃音）となり、厳密一致の失敗率は約 `84%` です。
-4. **世界モデルの役割**: `imagine_step` は表現学習の補助損失としてのみ機能しており、行動選択時の想像ロールアウト・プランニングには使っていません。
-5. **トイ環境・3クラス分類**: `5×5×3` グリッドおよび文字バイグラム分類に依存し、未知表現（`OOV_JP`）では `44.4〜50.0%` へ低下します。
+1. **固定ルール自販機問題（Stage 2〜5）と親台帳の構造化補助（Level 1–2）**: Stage 2〜5 は固定辞書テーブル環境でした。Level 1–2 ではゼロ辞書・ゲージ秘匿・直接チャネルゼロを達成しましたが、4B モデル（`Gemma-4-E4B-it`）の制約上、親の短期記憶には身体行動カテゴリの指数集計台帳（`MutualExclusivityLedger`）を用いています。
+2. **Level 2 オンライン適応での微減**: `Cond1_WM_L2` の `Phase C (49.4%)` は `Phase B Zero-Shot (52.8%)` より低く、2段階報酬環境での信用割当のさらなる改善余地があります。
+3. **音声・音素レベルの模倣と語彙獲得（Level 3）は未着手**: Level 1–2 の発声は 2 種（`sound_low / sound_high`）に留まり、親が発声する音素列を聞いて真似し、意味と結びつける音韻獲得は未検証です。
+4. **Stage 1.5 単一シード warm-start 依存・低レベル指標**: Stage 3.6（5シード）および Stage 5g（3シード）は単一チェックポイント（`seed=42`）からの warm-start であり、Stage 1.5 の Object Permanence (`lag=8`, `68.3% < 85.8%`) や段差登り MSE では不利指標が残っています。
+5. **トイ環境・世界モデルの用途**: `5×5` / `5×5×3` 離散グリッドであり、Level 1–2 の `predict_next(z, a)` は主に表現正則化の補助損失として機能しています（プランニング／能動的想像には未利用）。
 
 ---
 
@@ -105,18 +143,23 @@ Stage 2〜5 の「固定ルール自販機問題」を克服するため、**行
 │   ├── test_audit_fixes.py       # リーク除去・統一評価器・構文の自動ユニットテスト
 │   ├── level1_embodied_baby.py / level1_v2_embodied_baby.py / level1_v3_coevolution.py
 │   ├── level1_v3_multiseed_200ep.py  # ゼロ辞書・ゲージ秘匿・3シード×201ep親子共進化実験
-│   └── test_level1_embodied.py ... test_level1_v3_multiseed.py
+│   ├── level1_v4_zero_prior_fading.py / level1_v4b_prob_fading.py
+│   ├── level1_v5_clean_dqn.py        # 6/6 全シード3色完全分化 (Clean Recency-DQN)
+│   ├── level2_multineed_dialog.py    # 複数ニーズ同時欠乏 Zero-Shot 2ターン構成的対話
+│   └── test_level1_embodied.py ... test_level2_multineed_dialog.py
 ├── results/
 │   ├── audit_reeval.json / .log
 │   ├── audit_stage36_multiseed.json / .log
 │   ├── audit_stage4e_clean.json / .log
 │   ├── audit_stage5g_echo_ablation.json / .log
 │   ├── stage1_3d_results_1000u.json ... stage5g_summary.json
-│   └── level1_embodied_results.json ... level1_v3_multiseed_200ep_results.json
+│   └── level1_embodied_results.json ... level2_multineed_results.json
 ├── docs/
 │   ├── rigorous_audit_report.md             # Stage 1-5g 監査・再検証レポート
-│   ├── level1_ethogram_report.md / level1_v2_ethogram_report.md / level1_v3_report.md
-│   ├── level1_v3_multiseed_report.md        # Level 1 3シード×201ep 再現性・分離分析レポート
+│   ├── level1_ethogram_report.md ... level1_v3_multiseed_report.md
+│   ├── level1_v4_report.md / level1_v4b_report.md
+│   ├── level1_v5_report.md                  # Level 1 v5 Clean Recency-DQN (83.3%) レポート
+│   ├── level2_multineed_report.md           # Level 2 Zero-Shot 対話 & WM優位性レポート
 │   ├── complete_report_stage1_to_4e.md      # 当時の実験ログ（冒頭に訂正注記あり）
 │   └── stage5_english_acquisition_report.md # 当時のStage 5ログ（冒頭に訂正注記あり）
 ├── requirements.txt
@@ -142,6 +185,16 @@ python scripts/rigorous_audit.py --phase stage5g_echo_ablation
 # Level 1 v3 マルチシード（3シード×201ep）ユニットテスト＆実行
 python scripts/test_level1_v3_multiseed.py
 python scripts/level1_v3_multiseed_200ep.py --episodes 201 --seeds 42,1024,2027
+
+# Level 1 v4 / v4b / v5 (Clean Recency-DQN) ユニットテスト＆実行
+python scripts/test_level1_v4_zero_prior_fading.py
+python scripts/test_level1_v4b_prob_fading.py
+python scripts/test_level1_v5_clean_dqn.py
+python scripts/level1_v5_clean_dqn.py --episodes 240 --seeds 42,1024,2027
+
+# Level 2 複数ニーズ同時欠乏 2ターン対話 ユニットテスト＆実行
+python scripts/test_level2_multineed_dialog.py
+python scripts/level2_multineed_dialog.py --seeds 42,1024,2027
 ```
 
 ※ `reeval` / `stage4e_clean` のライブ対話フェーズを実行する場合は、ローカルで `llama-server.exe`（`Gemma-4-E4B-it-Q4_K_M.gguf`）を利用できる環境が必要です。スクリプト内の `OUT_DIR` および `llama-server` パスは環境に合わせて調整してください。

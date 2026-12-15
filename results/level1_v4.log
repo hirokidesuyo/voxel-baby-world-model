@@ -1,0 +1,1011 @@
+[SYS] Windows sleep inhibition enabled for v4 experiment run.
+[v4 Pre-social seed=42 wm REUSED] {'seed': 42, 'reused_ckpt': 'level1_v4_presocial_seed42_wm.pt', 'immediate_eval_eat_rate': 75.0, 'delayed_eval_eat_rate': 100.0, 'rehearsal_len': 324}
+[v4 Pre-social seed=42 nowm REUSED] {'seed': 42, 'reused_ckpt': 'level1_v4_presocial_seed42_nowm.pt', 'immediate_eval_eat_rate': 79.0, 'delayed_eval_eat_rate': 100.0, 'rehearsal_len': 456}
+[v4 Pre-social seed=1024 wm TRAINING on GPU]...
+[v4 Pre-social seed=1024 wm DONE] {'n_episodes': 600, 'early_train_eat_rate': 62.0, 'late_train_eat_rate': 84.0, 'immediate_eval_eat_rate': 73.0, 'delayed_eval_eat_rate': 100.0, 'wm_loss_early': 0.02237, 'wm_loss_late': 0.00663, 'seed': 1024, 'rehearsal_len': 600}
+[v4 Pre-social seed=1024 nowm TRAINING on GPU]...
+[v4 Pre-social seed=1024 nowm DONE] {'n_episodes': 600, 'early_train_eat_rate': 68.0, 'late_train_eat_rate': 90.0, 'immediate_eval_eat_rate': 79.0, 'delayed_eval_eat_rate': 100.0, 'wm_loss_early': 0.0, 'wm_loss_late': 0.0, 'seed': 1024, 'rehearsal_len': 600}
+[v4 Pre-social seed=2027 wm TRAINING on GPU]...
+[v4 Pre-social seed=2027 wm DONE] {'n_episodes': 600, 'early_train_eat_rate': 71.0, 'late_train_eat_rate': 89.0, 'immediate_eval_eat_rate': 81.0, 'delayed_eval_eat_rate': 96.0, 'wm_loss_early': 0.02311, 'wm_loss_late': 0.00586, 'seed': 2027, 'rehearsal_len': 600}
+[v4 Pre-social seed=2027 nowm TRAINING on GPU]...
+[v4 Pre-social seed=2027 nowm DONE] {'n_episodes': 600, 'early_train_eat_rate': 54.0, 'late_train_eat_rate': 84.0, 'immediate_eval_eat_rate': 76.0, 'delayed_eval_eat_rate': 93.0, 'wm_loss_early': 0.0, 'wm_loss_late': 0.0, 'seed': 2027, 'rehearsal_len': 600}
+  [LLM] Gemma-4-E4B-it server ready in 8.6s
+
+=== [v4 seed=42] Running Cond1_WM_Fade (baby=wm, ledger=True, n=210, fade@121) ===
+  [s=42 Cond1_WM_Fade ep=30/210 (2-DROP) 45.7s] cured=11/30 | 1stHit=3/30 | 1stColors(R/B/Y)=7/7/16 | exp=3
+  [s=42 Cond1_WM_Fade ep=60/210 (2-DROP) 90.3s] cured=17/30 | 1stHit=9/30 | 1stColors(R/B/Y)=13/5/12 | exp=7
+  [s=42 Cond1_WM_Fade ep=90/210 (2-DROP) 127.1s] cured=23/30 | 1stHit=19/30 | 1stColors(R/B/Y)=9/15/6 | exp=3
+  [s=42 Cond1_WM_Fade ep=120/210 (2-DROP) 171.3s] cured=18/30 | 1stHit=10/30 | 1stColors(R/B/Y)=4/8/18 | exp=4
+  [s=42 Cond1_WM_Fade ep=150/210 (1-DROP) 203.4s] cured=13/30 | 1stHit=14/30 | 1stColors(R/B/Y)=0/12/18 | exp=1
+  [s=42 Cond1_WM_Fade ep=180/210 (1-DROP) 235.8s] cured=15/30 | 1stHit=16/30 | 1stColors(R/B/Y)=1/10/19 | exp=3
+  [s=42 Cond1_WM_Fade ep=210/210 (1-DROP) 267.3s] cured=16/30 | 1stHit=16/30 | 1stColors(R/B/Y)=2/12/16 | exp=2
+[SAVED v4 seed=42 Cond1_WM_Fade] overall 1stHit=41.4% | FADED(1-drop) 1stHit=51.1% (minNeed=0.0%, cured=48.9%) | exp=7.8% | noneFeat=12.9% | parseFail=0/293
+
+=== [v4 seed=42] Running Cond2_RandomSignal_Fade (baby=random, ledger=True, n=210, fade@121) ===
+  [s=42 Cond2_RandomSignal_Fade ep=30/210 (2-DROP) 31.3s] cured=22/30 | 1stHit=5/30 | 1stColors(R/B/Y)=10/11/9 | exp=0
+  [s=42 Cond2_RandomSignal_Fade ep=60/210 (2-DROP) 59.1s] cured=23/30 | 1stHit=12/30 | 1stColors(R/B/Y)=12/10/8 | exp=0
+  [s=42 Cond2_RandomSignal_Fade ep=90/210 (2-DROP) 88.1s] cured=22/30 | 1stHit=10/30 | 1stColors(R/B/Y)=11/12/7 | exp=0
+  [s=42 Cond2_RandomSignal_Fade ep=120/210 (2-DROP) 114.9s] cured=22/30 | 1stHit=14/30 | 1stColors(R/B/Y)=11/11/8 | exp=0
+  [s=42 Cond2_RandomSignal_Fade ep=150/210 (1-DROP) 132.3s] cured=5/30 | 1stHit=5/30 | 1stColors(R/B/Y)=10/14/6 | exp=0
+  [s=42 Cond2_RandomSignal_Fade ep=180/210 (1-DROP) 149.7s] cured=12/30 | 1stHit=12/30 | 1stColors(R/B/Y)=5/10/15 | exp=0
+  [s=42 Cond2_RandomSignal_Fade ep=210/210 (1-DROP) 167.0s] cured=12/30 | 1stHit=12/30 | 1stColors(R/B/Y)=9/5/16 | exp=0
+[SAVED v4 seed=42 Cond2_RandomSignal_Fade] overall 1stHit=33.3% | FADED(1-drop) 1stHit=32.2% (minNeed=23.3%, cured=32.2%) | exp=0.0% | noneFeat=4.3% | parseFail=0/289
+
+=== [v4 seed=42] Running Cond3_WM_Amnesiac_Fade (baby=wm, ledger=False, n=210, fade@121) ===
+  [s=42 Cond3_WM_Amnesiac_Fade ep=30/210 (2-DROP) 39.8s] cured=14/30 | 1stHit=7/30 | 1stColors(R/B/Y)=11/10/9 | exp=5
+  [s=42 Cond3_WM_Amnesiac_Fade ep=60/210 (2-DROP) 79.3s] cured=14/30 | 1stHit=7/30 | 1stColors(R/B/Y)=8/10/12 | exp=7
+  [s=42 Cond3_WM_Amnesiac_Fade ep=90/210 (2-DROP) 117.1s] cured=16/30 | 1stHit=11/30 | 1stColors(R/B/Y)=7/11/12 | exp=5
+  [s=42 Cond3_WM_Amnesiac_Fade ep=120/210 (2-DROP) 155.2s] cured=15/30 | 1stHit=8/30 | 1stColors(R/B/Y)=9/8/13 | exp=9
+  [s=42 Cond3_WM_Amnesiac_Fade ep=150/210 (1-DROP) 182.8s] cured=13/30 | 1stHit=14/30 | 1stColors(R/B/Y)=1/13/16 | exp=1
+  [s=42 Cond3_WM_Amnesiac_Fade ep=180/210 (1-DROP) 213.7s] cured=8/30 | 1stHit=9/30 | 1stColors(R/B/Y)=4/12/14 | exp=7
+  [s=42 Cond3_WM_Amnesiac_Fade ep=210/210 (1-DROP) 243.1s] cured=9/30 | 1stHit=9/30 | 1stColors(R/B/Y)=3/10/17 | exp=4
+[SAVED v4 seed=42 Cond3_WM_Amnesiac_Fade] overall 1stHit=31.0% | FADED(1-drop) 1stHit=35.6% (minNeed=3.3%, cured=33.3%) | exp=12.6% | noneFeat=10.0% | parseFail=0/312
+
+=== [v4 seed=42] Running Cond4_NoWM_Fade (baby=nowm, ledger=True, n=210, fade@121) ===
+  [s=42 Cond4_NoWM_Fade ep=30/210 (2-DROP) 45.5s] cured=16/30 | 1stHit=9/30 | 1stColors(R/B/Y)=11/6/13 | exp=6
+  [s=42 Cond4_NoWM_Fade ep=60/210 (2-DROP) 90.9s] cured=16/30 | 1stHit=9/30 | 1stColors(R/B/Y)=10/6/14 | exp=2
+  [s=42 Cond4_NoWM_Fade ep=90/210 (2-DROP) 133.1s] cured=17/30 | 1stHit=11/30 | 1stColors(R/B/Y)=9/6/15 | exp=6
+  [s=42 Cond4_NoWM_Fade ep=120/210 (2-DROP) 173.9s] cured=19/30 | 1stHit=14/30 | 1stColors(R/B/Y)=11/2/17 | exp=5
+  [s=42 Cond4_NoWM_Fade ep=150/210 (1-DROP) 207.1s] cured=13/30 | 1stHit=13/30 | 1stColors(R/B/Y)=5/1/24 | exp=2
+  [s=42 Cond4_NoWM_Fade ep=180/210 (1-DROP) 237.1s] cured=11/30 | 1stHit=12/30 | 1stColors(R/B/Y)=13/2/15 | exp=1
+  [s=42 Cond4_NoWM_Fade ep=210/210 (1-DROP) 268.2s] cured=16/30 | 1stHit=17/30 | 1stColors(R/B/Y)=15/2/13 | exp=5
+[SAVED v4 seed=42 Cond4_NoWM_Fade] overall 1stHit=40.5% | FADED(1-drop) 1stHit=46.7% (minNeed=6.7%, cured=44.4%) | exp=9.3% | noneFeat=4.8% | parseFail=0/289
+[LLM] Refreshing llama-server cleanly after seed=42...
+  [LLM] Gemma-4-E4B-it server stopped (VRAM freed).
+  [LLM] Gemma-4-E4B-it server ready in 9.6s
+
+=== [v4 seed=1024] Running Cond1_WM_Fade (baby=wm, ledger=True, n=210, fade@121) ===
+  [s=1024 Cond1_WM_Fade ep=30/210 (2-DROP) 45.3s] cured=15/30 | 1stHit=8/30 | 1stColors(R/B/Y)=15/8/7 | exp=4
+  [s=1024 Cond1_WM_Fade ep=60/210 (2-DROP) 90.4s] cured=15/30 | 1stHit=13/30 | 1stColors(R/B/Y)=10/6/14 | exp=12
+  [s=1024 Cond1_WM_Fade ep=90/210 (2-DROP) 131.8s] cured=22/30 | 1stHit=14/30 | 1stColors(R/B/Y)=14/9/7 | exp=2
+  [s=1024 Cond1_WM_Fade ep=120/210 (2-DROP) 172.0s] cured=23/30 | 1stHit=17/30 | 1stColors(R/B/Y)=11/9/10 | exp=4
+  [s=1024 Cond1_WM_Fade ep=150/210 (1-DROP) 204.8s] cured=17/30 | 1stHit=18/30 | 1stColors(R/B/Y)=11/11/8 | exp=2
+  [s=1024 Cond1_WM_Fade ep=180/210 (1-DROP) 236.7s] cured=24/30 | 1stHit=26/30 | 1stColors(R/B/Y)=13/7/10 | exp=3
+  [s=1024 Cond1_WM_Fade ep=210/210 (1-DROP) 268.8s] cured=16/30 | 1stHit=16/30 | 1stColors(R/B/Y)=12/10/8 | exp=2
+[SAVED v4 seed=1024 Cond1_WM_Fade] overall 1stHit=53.3% | FADED(1-drop) 1stHit=66.7% (minNeed=60.0%, cured=63.3%) | exp=10.2% | noneFeat=4.8% | parseFail=0/285
+
+=== [v4 seed=1024] Running Cond2_RandomSignal_Fade (baby=random, ledger=True, n=210, fade@121) ===
+  [s=1024 Cond2_RandomSignal_Fade ep=30/210 (2-DROP) 28.5s] cured=23/30 | 1stHit=9/30 | 1stColors(R/B/Y)=6/12/12 | exp=0
+  [s=1024 Cond2_RandomSignal_Fade ep=60/210 (2-DROP) 60.2s] cured=16/30 | 1stHit=5/30 | 1stColors(R/B/Y)=9/12/9 | exp=0
+  [s=1024 Cond2_RandomSignal_Fade ep=90/210 (2-DROP) 88.3s] cured=20/30 | 1stHit=11/30 | 1stColors(R/B/Y)=10/13/7 | exp=0
+  [s=1024 Cond2_RandomSignal_Fade ep=120/210 (2-DROP) 121.1s] cured=20/30 | 1stHit=5/30 | 1stColors(R/B/Y)=13/8/9 | exp=0
+  [s=1024 Cond2_RandomSignal_Fade ep=150/210 (1-DROP) 139.4s] cured=7/30 | 1stHit=7/30 | 1stColors(R/B/Y)=16/9/5 | exp=0
+  [s=1024 Cond2_RandomSignal_Fade ep=180/210 (1-DROP) 156.7s] cured=12/30 | 1stHit=12/30 | 1stColors(R/B/Y)=10/11/9 | exp=0
+  [s=1024 Cond2_RandomSignal_Fade ep=210/210 (1-DROP) 173.9s] cured=7/30 | 1stHit=7/30 | 1stColors(R/B/Y)=6/13/11 | exp=0
+[SAVED v4 seed=1024 Cond2_RandomSignal_Fade] overall 1stHit=26.7% | FADED(1-drop) 1stHit=28.9% (minNeed=26.7%, cured=28.9%) | exp=0.0% | noneFeat=2.4% | parseFail=0/300
+
+=== [v4 seed=1024] Running Cond3_WM_Amnesiac_Fade (baby=wm, ledger=False, n=210, fade@121) ===
+  [s=1024 Cond3_WM_Amnesiac_Fade ep=30/210 (2-DROP) 38.1s] cured=18/30 | 1stHit=9/30 | 1stColors(R/B/Y)=4/15/11 | exp=2
+  [s=1024 Cond3_WM_Amnesiac_Fade ep=60/210 (2-DROP) 78.5s] cured=21/30 | 1stHit=9/30 | 1stColors(R/B/Y)=6/13/11 | exp=5
+  [s=1024 Cond3_WM_Amnesiac_Fade ep=90/210 (2-DROP) 120.2s] cured=18/30 | 1stHit=9/30 | 1stColors(R/B/Y)=16/9/5 | exp=5
+  [s=1024 Cond3_WM_Amnesiac_Fade ep=120/210 (2-DROP) 159.2s] cured=18/30 | 1stHit=8/30 | 1stColors(R/B/Y)=8/10/12 | exp=2
+  [s=1024 Cond3_WM_Amnesiac_Fade ep=150/210 (1-DROP) 188.7s] cured=18/30 | 1stHit=18/30 | 1stColors(R/B/Y)=1/11/18 | exp=0
+  [s=1024 Cond3_WM_Amnesiac_Fade ep=180/210 (1-DROP) 218.0s] cured=7/30 | 1stHit=7/30 | 1stColors(R/B/Y)=5/12/13 | exp=3
+  [s=1024 Cond3_WM_Amnesiac_Fade ep=210/210 (1-DROP) 247.8s] cured=9/30 | 1stHit=9/30 | 1stColors(R/B/Y)=2/9/19 | exp=4
+[SAVED v4 seed=1024 Cond3_WM_Amnesiac_Fade] overall 1stHit=32.9% | FADED(1-drop) 1stHit=37.8% (minNeed=6.7%, cured=37.8%) | exp=7.0% | noneFeat=3.8% | parseFail=0/301
+
+=== [v4 seed=1024] Running Cond4_NoWM_Fade (baby=nowm, ledger=True, n=210, fade@121) ===
+  [s=1024 Cond4_NoWM_Fade ep=30/210 (2-DROP) 44.2s] cured=13/30 | 1stHit=8/30 | 1stColors(R/B/Y)=5/14/11 | exp=10
+  [s=1024 Cond4_NoWM_Fade ep=60/210 (2-DROP) 90.0s] cured=15/30 | 1stHit=5/30 | 1stColors(R/B/Y)=12/10/8 | exp=7
+  [s=1024 Cond4_NoWM_Fade ep=90/210 (2-DROP) 135.3s] cured=15/30 | 1stHit=10/30 | 1stColors(R/B/Y)=15/13/2 | exp=9
+  [s=1024 Cond4_NoWM_Fade ep=120/210 (2-DROP) 178.9s] cured=18/30 | 1stHit=11/30 | 1stColors(R/B/Y)=8/20/2 | exp=6
+  [s=1024 Cond4_NoWM_Fade ep=150/210 (1-DROP) 213.6s] cured=10/30 | 1stHit=11/30 | 1stColors(R/B/Y)=8/22/0 | exp=2
+  [s=1024 Cond4_NoWM_Fade ep=180/210 (1-DROP) 244.2s] cured=12/30 | 1stHit=13/30 | 1stColors(R/B/Y)=11/19/0 | exp=4
+  [s=1024 Cond4_NoWM_Fade ep=210/210 (1-DROP) 275.4s] cured=15/30 | 1stHit=16/30 | 1stColors(R/B/Y)=6/18/5 | exp=4
+[SAVED v4 seed=1024 Cond4_NoWM_Fade] overall 1stHit=35.2% | FADED(1-drop) 1stHit=44.4% (minNeed=10.0%, cured=41.1%) | exp=14.1% | noneFeat=8.6% | parseFail=0/301
+[LLM] Refreshing llama-server cleanly after seed=1024...
+  [LLM] Gemma-4-E4B-it server stopped (VRAM freed).
+  [LLM] Gemma-4-E4B-it server ready in 9.6s
+
+=== [v4 seed=2027] Running Cond1_WM_Fade (baby=wm, ledger=True, n=210, fade@121) ===
+  [s=2027 Cond1_WM_Fade ep=30/210 (2-DROP) 42.0s] cured=19/30 | 1stHit=11/30 | 1stColors(R/B/Y)=7/6/17 | exp=6
+  [s=2027 Cond1_WM_Fade ep=60/210 (2-DROP) 86.1s] cured=20/30 | 1stHit=11/30 | 1stColors(R/B/Y)=6/14/10 | exp=2
+  [s=2027 Cond1_WM_Fade ep=90/210 (2-DROP) 129.3s] cured=17/30 | 1stHit=11/30 | 1stColors(R/B/Y)=4/16/10 | exp=3
+  [s=2027 Cond1_WM_Fade ep=120/210 (2-DROP) 171.8s] cured=16/30 | 1stHit=11/30 | 1stColors(R/B/Y)=2/17/11 | exp=3
+  [s=2027 Cond1_WM_Fade ep=150/210 (1-DROP) 204.4s] cured=15/30 | 1stHit=16/30 | 1stColors(R/B/Y)=4/11/15 | exp=2
+  [s=2027 Cond1_WM_Fade ep=180/210 (1-DROP) 236.7s] cured=18/30 | 1stHit=18/30 | 1stColors(R/B/Y)=6/5/18 | exp=1
+  [s=2027 Cond1_WM_Fade ep=210/210 (1-DROP) 269.0s] cured=16/30 | 1stHit=16/30 | 1stColors(R/B/Y)=6/8/16 | exp=1
+[SAVED v4 seed=2027 Cond1_WM_Fade] overall 1stHit=44.8% | FADED(1-drop) 1stHit=55.6% (minNeed=26.7%, cured=54.4%) | exp=6.2% | noneFeat=7.6% | parseFail=0/293
+
+=== [v4 seed=2027] Running Cond2_RandomSignal_Fade (baby=random, ledger=True, n=210, fade@121) ===
+  [s=2027 Cond2_RandomSignal_Fade ep=30/210 (2-DROP) 28.0s] cured=17/30 | 1stHit=10/30 | 1stColors(R/B/Y)=10/12/8 | exp=0
+  [s=2027 Cond2_RandomSignal_Fade ep=60/210 (2-DROP) 56.7s] cured=18/30 | 1stHit=10/30 | 1stColors(R/B/Y)=17/6/7 | exp=0
+  [s=2027 Cond2_RandomSignal_Fade ep=90/210 (2-DROP) 87.9s] cured=20/30 | 1stHit=6/30 | 1stColors(R/B/Y)=15/7/8 | exp=0
+  [s=2027 Cond2_RandomSignal_Fade ep=120/210 (2-DROP) 120.0s] cured=17/30 | 1stHit=5/30 | 1stColors(R/B/Y)=8/13/9 | exp=0
+  [s=2027 Cond2_RandomSignal_Fade ep=150/210 (1-DROP) 137.6s] cured=11/30 | 1stHit=11/30 | 1stColors(R/B/Y)=17/4/9 | exp=0
+  [s=2027 Cond2_RandomSignal_Fade ep=180/210 (1-DROP) 155.0s] cured=7/30 | 1stHit=7/30 | 1stColors(R/B/Y)=7/3/20 | exp=0
+  [s=2027 Cond2_RandomSignal_Fade ep=210/210 (1-DROP) 172.3s] cured=10/30 | 1stHit=10/30 | 1stColors(R/B/Y)=16/3/11 | exp=0
+[SAVED v4 seed=2027 Cond2_RandomSignal_Fade] overall 1stHit=28.1% | FADED(1-drop) 1stHit=31.1% (minNeed=6.7%, cured=31.1%) | exp=0.0% | noneFeat=2.9% | parseFail=0/299
+
+=== [v4 seed=2027] Running Cond3_WM_Amnesiac_Fade (baby=wm, ledger=False, n=210, fade@121) ===
+  [s=2027 Cond3_WM_Amnesiac_Fade ep=30/210 (2-DROP) 38.1s] cured=17/30 | 1stHit=9/30 | 1stColors(R/B/Y)=11/7/12 | exp=5
+  [s=2027 Cond3_WM_Amnesiac_Fade ep=60/210 (2-DROP) 73.3s] cured=22/30 | 1stHit=15/30 | 1stColors(R/B/Y)=6/14/10 | exp=0
+  [s=2027 Cond3_WM_Amnesiac_Fade ep=90/210 (2-DROP) 112.5s] cured=20/30 | 1stHit=10/30 | 1stColors(R/B/Y)=9/12/9 | exp=0
+  [s=2027 Cond3_WM_Amnesiac_Fade ep=120/210 (2-DROP) 151.4s] cured=21/30 | 1stHit=10/30 | 1stColors(R/B/Y)=9/10/11 | exp=4
+  [s=2027 Cond3_WM_Amnesiac_Fade ep=150/210 (1-DROP) 181.8s] cured=6/30 | 1stHit=6/30 | 1stColors(R/B/Y)=5/6/19 | exp=1
+  [s=2027 Cond3_WM_Amnesiac_Fade ep=180/210 (1-DROP) 211.1s] cured=15/30 | 1stHit=15/30 | 1stColors(R/B/Y)=5/7/18 | exp=2
+  [s=2027 Cond3_WM_Amnesiac_Fade ep=210/210 (1-DROP) 240.4s] cured=4/30 | 1stHit=4/30 | 1stColors(R/B/Y)=1/12/17 | exp=1
+[SAVED v4 seed=2027 Cond3_WM_Amnesiac_Fade] overall 1stHit=32.9% | FADED(1-drop) 1stHit=27.8% (minNeed=16.7%, cured=27.8%) | exp=4.5% | noneFeat=6.7% | parseFail=0/298
+
+=== [v4 seed=2027] Running Cond4_NoWM_Fade (baby=nowm, ledger=True, n=210, fade@121) ===
+  [s=2027 Cond4_NoWM_Fade ep=30/210 (2-DROP) 45.5s] cured=14/30 | 1stHit=7/30 | 1stColors(R/B/Y)=9/7/14 | exp=5
+  [s=2027 Cond4_NoWM_Fade ep=60/210 (2-DROP) 89.7s] cured=15/30 | 1stHit=10/30 | 1stColors(R/B/Y)=4/5/21 | exp=7
+  [s=2027 Cond4_NoWM_Fade ep=90/210 (2-DROP) 131.9s] cured=17/30 | 1stHit=13/30 | 1stColors(R/B/Y)=0/10/20 | exp=8
+  [s=2027 Cond4_NoWM_Fade ep=120/210 (2-DROP) 173.0s] cured=18/30 | 1stHit=14/30 | 1stColors(R/B/Y)=5/13/12 | exp=6
+  [s=2027 Cond4_NoWM_Fade ep=150/210 (1-DROP) 206.0s] cured=9/30 | 1stHit=10/30 | 1stColors(R/B/Y)=10/13/7 | exp=4
+  [s=2027 Cond4_NoWM_Fade ep=180/210 (1-DROP) 238.1s] cured=13/30 | 1stHit=14/30 | 1stColors(R/B/Y)=12/9/9 | exp=2
+  [s=2027 Cond4_NoWM_Fade ep=210/210 (1-DROP) 269.5s] cured=16/30 | 1stHit=16/30 | 1stColors(R/B/Y)=21/6/3 | exp=1
+[SAVED v4 seed=2027 Cond4_NoWM_Fade] overall 1stHit=40.0% | FADED(1-drop) 1stHit=44.4% (minNeed=26.7%, cured=42.2%) | exp=11.3% | noneFeat=3.8% | parseFail=0/291
+  [LLM] Gemma-4-E4B-it server stopped (VRAM freed).
+
+=== LEVEL 1 v4 MULTI-SEED (3x4x210) COMPLETE in 3336.5s ===
+{
+  "by_condition": {
+    "Cond1_WM_Fade": {
+      "n_seeds": 3,
+      "overall": {
+        "pooled_n": 630,
+        "pooled_first_hit_count": 293,
+        "pooled_first_hit_rate": 46.5,
+        "pooled_first_hit_binom_p": 0.0,
+        "mean_first_hit_rate": 46.5,
+        "sd_first_hit_rate": 6.1,
+        "seed_first_hit_rates": [
+          41.4,
+          53.3,
+          44.8
+        ],
+        "pooled_cured_count": 366,
+        "pooled_cured_rate": 58.1,
+        "mean_cured_rate": 58.1,
+        "sd_cured_rate": 4.6,
+        "mean_expired_pct": 8.1,
+        "mean_none_feat_pct": 8.4,
+        "mean_ethogram_mi": 0.252,
+        "mean_min_need_hit": 27.6,
+        "seed_min_need_hits": [
+          18.6,
+          47.1,
+          17.1
+        ],
+        "n_seeds_all3_above_50": 0,
+        "pooled_per_need": {
+          "0": {
+            "n": 210,
+            "first_hit_count": 68,
+            "first_hit_rate": 32.4,
+            "binom_p": 0.64011
+          },
+          "1": {
+            "n": 210,
+            "first_hit_count": 107,
+            "first_hit_rate": 51.0,
+            "binom_p": 0.0
+          },
+          "2": {
+            "n": 210,
+            "first_hit_count": 118,
+            "first_hit_rate": 56.2,
+            "binom_p": 0.0
+          }
+        }
+      },
+      "scaffold_phase": {
+        "pooled_n": 360,
+        "pooled_first_hit_count": 137,
+        "pooled_first_hit_rate": 38.1,
+        "pooled_first_hit_binom_p": 0.033528,
+        "mean_first_hit_rate": 38.1,
+        "sd_first_hit_rate": 4.7,
+        "seed_first_hit_rates": [
+          34.2,
+          43.3,
+          36.7
+        ],
+        "pooled_cured_count": 216,
+        "pooled_cured_rate": 60.0,
+        "mean_cured_rate": 60.0,
+        "sd_cured_rate": 2.5,
+        "mean_expired_pct": 8.9,
+        "mean_none_feat_pct": 9.7,
+        "mean_ethogram_mi": 0.1468,
+        "mean_min_need_hit": 26.7,
+        "seed_min_need_hits": [
+          32.5,
+          37.5,
+          10.0
+        ],
+        "n_seeds_all3_above_50": 0,
+        "pooled_per_need": {
+          "0": {
+            "n": 120,
+            "first_hit_count": 39,
+            "first_hit_rate": 32.5,
+            "binom_p": 0.6104
+          },
+          "1": {
+            "n": 120,
+            "first_hit_count": 53,
+            "first_hit_rate": 44.2,
+            "binom_p": 0.00868
+          },
+          "2": {
+            "n": 120,
+            "first_hit_count": 45,
+            "first_hit_rate": 37.5,
+            "binom_p": 0.19106
+          }
+        }
+      },
+      "faded_phase": {
+        "pooled_n": 270,
+        "pooled_first_hit_count": 156,
+        "pooled_first_hit_rate": 57.8,
+        "pooled_first_hit_binom_p": 0.0,
+        "mean_first_hit_rate": 57.8,
+        "sd_first_hit_rate": 8.0,
+        "seed_first_hit_rates": [
+          51.1,
+          66.7,
+          55.6
+        ],
+        "pooled_cured_count": 150,
+        "pooled_cured_rate": 55.6,
+        "mean_cured_rate": 55.5,
+        "sd_cured_rate": 7.3,
+        "mean_expired_pct": 6.3,
+        "mean_none_feat_pct": 6.7,
+        "mean_ethogram_mi": 0.4802,
+        "mean_min_need_hit": 28.9,
+        "seed_min_need_hits": [
+          0.0,
+          60.0,
+          26.7
+        ],
+        "n_seeds_all3_above_50": 1,
+        "pooled_per_need": {
+          "0": {
+            "n": 90,
+            "first_hit_count": 29,
+            "first_hit_rate": 32.2,
+            "binom_p": 0.62703
+          },
+          "1": {
+            "n": 90,
+            "first_hit_count": 54,
+            "first_hit_rate": 60.0,
+            "binom_p": 0.0
+          },
+          "2": {
+            "n": 90,
+            "first_hit_count": 73,
+            "first_hit_rate": 81.1,
+            "binom_p": 0.0
+          }
+        }
+      },
+      "final45_slice": {
+        "pooled_n": 135,
+        "pooled_first_hit_count": 78,
+        "pooled_first_hit_rate": 57.8,
+        "pooled_first_hit_binom_p": 0.0,
+        "mean_first_hit_rate": 57.8,
+        "sd_first_hit_rate": 6.7,
+        "seed_first_hit_rates": [
+          51.1,
+          64.4,
+          57.8
+        ],
+        "pooled_cured_count": 78,
+        "pooled_cured_rate": 57.8,
+        "mean_cured_rate": 57.8,
+        "sd_cured_rate": 6.7,
+        "mean_expired_pct": 5.2,
+        "mean_none_feat_pct": 7.4,
+        "mean_ethogram_mi": 0.6733,
+        "mean_min_need_hit": 28.9,
+        "seed_min_need_hits": [
+          0.0,
+          60.0,
+          26.7
+        ],
+        "n_seeds_all3_above_50": 1,
+        "pooled_per_need": {
+          "0": {
+            "n": 45,
+            "first_hit_count": 14,
+            "first_hit_rate": 31.1,
+            "binom_p": 0.67714
+          },
+          "1": {
+            "n": 45,
+            "first_hit_count": 28,
+            "first_hit_rate": 62.2,
+            "binom_p": 7e-05
+          },
+          "2": {
+            "n": 45,
+            "first_hit_count": 36,
+            "first_hit_rate": 80.0,
+            "binom_p": 0.0
+          }
+        }
+      }
+    },
+    "Cond2_RandomSignal_Fade": {
+      "n_seeds": 3,
+      "overall": {
+        "pooled_n": 630,
+        "pooled_first_hit_count": 185,
+        "pooled_first_hit_rate": 29.4,
+        "pooled_first_hit_binom_p": 0.985143,
+        "mean_first_hit_rate": 29.4,
+        "sd_first_hit_rate": 3.5,
+        "seed_first_hit_rates": [
+          33.3,
+          26.7,
+          28.1
+        ],
+        "pooled_cured_count": 323,
+        "pooled_cured_rate": 51.3,
+        "mean_cured_rate": 51.3,
+        "sd_cured_rate": 4.4,
+        "mean_expired_pct": 0.0,
+        "mean_none_feat_pct": 3.2,
+        "mean_ethogram_mi": 0.0064,
+        "mean_min_need_hit": 22.9,
+        "seed_min_need_hits": [
+          28.6,
+          24.3,
+          15.7
+        ],
+        "n_seeds_all3_above_50": 0,
+        "pooled_per_need": {
+          "0": {
+            "n": 210,
+            "first_hit_count": 70,
+            "first_hit_rate": 33.3,
+            "binom_p": 0.52593
+          },
+          "1": {
+            "n": 210,
+            "first_hit_count": 56,
+            "first_hit_rate": 26.7,
+            "binom_p": 0.98446
+          },
+          "2": {
+            "n": 210,
+            "first_hit_count": 59,
+            "first_hit_rate": 28.1,
+            "binom_p": 0.95547
+          }
+        }
+      },
+      "scaffold_phase": {
+        "pooled_n": 360,
+        "pooled_first_hit_count": 102,
+        "pooled_first_hit_rate": 28.3,
+        "pooled_first_hit_binom_p": 0.981747,
+        "mean_first_hit_rate": 28.3,
+        "sd_first_hit_rate": 5.1,
+        "seed_first_hit_rates": [
+          34.2,
+          25.0,
+          25.8
+        ],
+        "pooled_cured_count": 240,
+        "pooled_cured_rate": 66.7,
+        "mean_cured_rate": 66.7,
+        "sd_cured_rate": 7.1,
+        "mean_expired_pct": 0.0,
+        "mean_none_feat_pct": 3.9,
+        "mean_ethogram_mi": 0.0252,
+        "mean_min_need_hit": 20.8,
+        "seed_min_need_hits": [
+          20.0,
+          22.5,
+          20.0
+        ],
+        "n_seeds_all3_above_50": 0,
+        "pooled_per_need": {
+          "0": {
+            "n": 120,
+            "first_hit_count": 39,
+            "first_hit_rate": 32.5,
+            "binom_p": 0.6104
+          },
+          "1": {
+            "n": 120,
+            "first_hit_count": 38,
+            "first_hit_rate": 31.7,
+            "binom_p": 0.6828
+          },
+          "2": {
+            "n": 120,
+            "first_hit_count": 25,
+            "first_hit_rate": 20.8,
+            "binom_p": 0.99909
+          }
+        }
+      },
+      "faded_phase": {
+        "pooled_n": 270,
+        "pooled_first_hit_count": 83,
+        "pooled_first_hit_rate": 30.7,
+        "pooled_first_hit_binom_p": 0.833437,
+        "mean_first_hit_rate": 30.7,
+        "sd_first_hit_rate": 1.7,
+        "seed_first_hit_rates": [
+          32.2,
+          28.9,
+          31.1
+        ],
+        "pooled_cured_count": 83,
+        "pooled_cured_rate": 30.7,
+        "mean_cured_rate": 30.7,
+        "sd_cured_rate": 1.7,
+        "mean_expired_pct": 0.0,
+        "mean_none_feat_pct": 2.2,
+        "mean_ethogram_mi": 0.0504,
+        "mean_min_need_hit": 18.9,
+        "seed_min_need_hits": [
+          23.3,
+          26.7,
+          6.7
+        ],
+        "n_seeds_all3_above_50": 0,
+        "pooled_per_need": {
+          "0": {
+            "n": 90,
+            "first_hit_count": 31,
+            "first_hit_rate": 34.4,
+            "binom_p": 0.45065
+          },
+          "1": {
+            "n": 90,
+            "first_hit_count": 18,
+            "first_hit_rate": 20.0,
+            "binom_p": 0.99821
+          },
+          "2": {
+            "n": 90,
+            "first_hit_count": 34,
+            "first_hit_rate": 37.8,
+            "binom_p": 0.21556
+          }
+        }
+      },
+      "final45_slice": {
+        "pooled_n": 135,
+        "pooled_first_hit_count": 43,
+        "pooled_first_hit_rate": 31.9,
+        "pooled_first_hit_binom_p": 0.672965,
+        "mean_first_hit_rate": 31.8,
+        "sd_first_hit_rate": 2.5,
+        "seed_first_hit_rates": [
+          33.3,
+          28.9,
+          33.3
+        ],
+        "pooled_cured_count": 43,
+        "pooled_cured_rate": 31.9,
+        "mean_cured_rate": 31.8,
+        "sd_cured_rate": 2.5,
+        "mean_expired_pct": 0.0,
+        "mean_none_feat_pct": 3.0,
+        "mean_ethogram_mi": 0.1817,
+        "mean_min_need_hit": 8.9,
+        "seed_min_need_hits": [
+          13.3,
+          6.7,
+          6.7
+        ],
+        "n_seeds_all3_above_50": 0,
+        "pooled_per_need": {
+          "0": {
+            "n": 45,
+            "first_hit_count": 13,
+            "first_hit_rate": 28.9,
+            "binom_p": 0.78328
+          },
+          "1": {
+            "n": 45,
+            "first_hit_count": 7,
+            "first_hit_rate": 15.6,
+            "binom_p": 0.99789
+          },
+          "2": {
+            "n": 45,
+            "first_hit_count": 23,
+            "first_hit_rate": 51.1,
+            "binom_p": 0.0103
+          }
+        }
+      }
+    },
+    "Cond3_WM_Amnesiac_Fade": {
+      "n_seeds": 3,
+      "overall": {
+        "pooled_n": 630,
+        "pooled_first_hit_count": 203,
+        "pooled_first_hit_rate": 32.2,
+        "pooled_first_hit_binom_p": 0.735981,
+        "mean_first_hit_rate": 32.3,
+        "sd_first_hit_rate": 1.1,
+        "seed_first_hit_rates": [
+          31.0,
+          32.9,
+          32.9
+        ],
+        "pooled_cured_count": 303,
+        "pooled_cured_rate": 48.1,
+        "mean_cured_rate": 48.1,
+        "sd_cured_rate": 5.0,
+        "mean_expired_pct": 8.0,
+        "mean_none_feat_pct": 6.8,
+        "mean_ethogram_mi": 0.1265,
+        "mean_min_need_hit": 18.6,
+        "seed_min_need_hits": [
+          14.3,
+          15.7,
+          25.7
+        ],
+        "n_seeds_all3_above_50": 0,
+        "pooled_per_need": {
+          "0": {
+            "n": 210,
+            "first_hit_count": 39,
+            "first_hit_rate": 18.6,
+            "binom_p": 1.0
+          },
+          "1": {
+            "n": 210,
+            "first_hit_count": 78,
+            "first_hit_rate": 37.1,
+            "binom_p": 0.13644
+          },
+          "2": {
+            "n": 210,
+            "first_hit_count": 86,
+            "first_hit_rate": 41.0,
+            "binom_p": 0.01254
+          }
+        }
+      },
+      "scaffold_phase": {
+        "pooled_n": 360,
+        "pooled_first_hit_count": 112,
+        "pooled_first_hit_rate": 31.1,
+        "pooled_first_hit_binom_p": 0.828879,
+        "mean_first_hit_rate": 31.1,
+        "sd_first_hit_rate": 4.9,
+        "seed_first_hit_rates": [
+          27.5,
+          29.2,
+          36.7
+        ],
+        "pooled_cured_count": 214,
+        "pooled_cured_rate": 59.4,
+        "mean_cured_rate": 59.5,
+        "sd_cured_rate": 9.1,
+        "mean_expired_pct": 7.8,
+        "mean_none_feat_pct": 5.8,
+        "mean_ethogram_mi": 0.1038,
+        "mean_min_need_hit": 25.0,
+        "seed_min_need_hits": [
+          22.5,
+          22.5,
+          30.0
+        ],
+        "n_seeds_all3_above_50": 0,
+        "pooled_per_need": {
+          "0": {
+            "n": 120,
+            "first_hit_count": 31,
+            "first_hit_rate": 25.8,
+            "binom_p": 0.9693
+          },
+          "1": {
+            "n": 120,
+            "first_hit_count": 44,
+            "first_hit_rate": 36.7,
+            "binom_p": 0.24718
+          },
+          "2": {
+            "n": 120,
+            "first_hit_count": 37,
+            "first_hit_rate": 30.8,
+            "binom_p": 0.7491
+          }
+        }
+      },
+      "faded_phase": {
+        "pooled_n": 270,
+        "pooled_first_hit_count": 91,
+        "pooled_first_hit_rate": 33.7,
+        "pooled_first_hit_binom_p": 0.471427,
+        "mean_first_hit_rate": 33.7,
+        "sd_first_hit_rate": 5.3,
+        "seed_first_hit_rates": [
+          35.6,
+          37.8,
+          27.8
+        ],
+        "pooled_cured_count": 89,
+        "pooled_cured_rate": 33.0,
+        "mean_cured_rate": 33.0,
+        "sd_cured_rate": 5.0,
+        "mean_expired_pct": 8.5,
+        "mean_none_feat_pct": 8.1,
+        "mean_ethogram_mi": 0.2303,
+        "mean_min_need_hit": 8.9,
+        "seed_min_need_hits": [
+          3.3,
+          6.7,
+          16.7
+        ],
+        "n_seeds_all3_above_50": 0,
+        "pooled_per_need": {
+          "0": {
+            "n": 90,
+            "first_hit_count": 8,
+            "first_hit_rate": 8.9,
+            "binom_p": 1.0
+          },
+          "1": {
+            "n": 90,
+            "first_hit_count": 34,
+            "first_hit_rate": 37.8,
+            "binom_p": 0.21556
+          },
+          "2": {
+            "n": 90,
+            "first_hit_count": 49,
+            "first_hit_rate": 54.4,
+            "binom_p": 3e-05
+          }
+        }
+      },
+      "final45_slice": {
+        "pooled_n": 135,
+        "pooled_first_hit_count": 36,
+        "pooled_first_hit_rate": 26.7,
+        "pooled_first_hit_binom_p": 0.960669,
+        "mean_first_hit_rate": 26.7,
+        "sd_first_hit_rate": 0.0,
+        "seed_first_hit_rates": [
+          26.7,
+          26.7,
+          26.7
+        ],
+        "pooled_cured_count": 36,
+        "pooled_cured_rate": 26.7,
+        "mean_cured_rate": 26.7,
+        "sd_cured_rate": 0.0,
+        "mean_expired_pct": 10.4,
+        "mean_none_feat_pct": 9.7,
+        "mean_ethogram_mi": 0.2481,
+        "mean_min_need_hit": 4.5,
+        "seed_min_need_hits": [
+          0.0,
+          6.7,
+          6.7
+        ],
+        "n_seeds_all3_above_50": 0,
+        "pooled_per_need": {
+          "0": {
+            "n": 45,
+            "first_hit_count": 2,
+            "first_hit_rate": 4.4,
+            "binom_p": 1.0
+          },
+          "1": {
+            "n": 45,
+            "first_hit_count": 15,
+            "first_hit_rate": 33.3,
+            "binom_p": 0.55584
+          },
+          "2": {
+            "n": 45,
+            "first_hit_count": 19,
+            "first_hit_rate": 42.2,
+            "binom_p": 0.13481
+          }
+        }
+      }
+    },
+    "Cond4_NoWM_Fade": {
+      "n_seeds": 3,
+      "overall": {
+        "pooled_n": 630,
+        "pooled_first_hit_count": 243,
+        "pooled_first_hit_rate": 38.6,
+        "pooled_first_hit_binom_p": 0.003271,
+        "mean_first_hit_rate": 38.6,
+        "sd_first_hit_rate": 2.9,
+        "seed_first_hit_rates": [
+          40.5,
+          35.2,
+          40.0
+        ],
+        "pooled_cured_count": 308,
+        "pooled_cured_rate": 48.9,
+        "mean_cured_rate": 48.9,
+        "sd_cured_rate": 2.4,
+        "mean_expired_pct": 11.6,
+        "mean_none_feat_pct": 5.7,
+        "mean_ethogram_mi": 0.0721,
+        "mean_min_need_hit": 18.6,
+        "seed_min_need_hits": [
+          8.6,
+          10.0,
+          37.1
+        ],
+        "n_seeds_all3_above_50": 0,
+        "pooled_per_need": {
+          "0": {
+            "n": 210,
+            "first_hit_count": 83,
+            "first_hit_rate": 39.5,
+            "binom_p": 0.03491
+          },
+          "1": {
+            "n": 210,
+            "first_hit_count": 75,
+            "first_hit_rate": 35.7,
+            "binom_p": 0.2536
+          },
+          "2": {
+            "n": 210,
+            "first_hit_count": 85,
+            "first_hit_rate": 40.5,
+            "binom_p": 0.01795
+          }
+        }
+      },
+      "scaffold_phase": {
+        "pooled_n": 360,
+        "pooled_first_hit_count": 121,
+        "pooled_first_hit_rate": 33.6,
+        "pooled_first_hit_binom_p": 0.475247,
+        "mean_first_hit_rate": 33.6,
+        "sd_first_hit_rate": 4.6,
+        "seed_first_hit_rates": [
+          35.8,
+          28.3,
+          36.7
+        ],
+        "pooled_cured_count": 193,
+        "pooled_cured_rate": 53.6,
+        "mean_cured_rate": 53.6,
+        "sd_cured_rate": 3.0,
+        "mean_expired_pct": 12.6,
+        "mean_none_feat_pct": 6.7,
+        "mean_ethogram_mi": 0.0552,
+        "mean_min_need_hit": 12.5,
+        "seed_min_need_hits": [
+          10.0,
+          10.0,
+          17.5
+        ],
+        "n_seeds_all3_above_50": 0,
+        "pooled_per_need": {
+          "0": {
+            "n": 120,
+            "first_hit_count": 35,
+            "first_hit_rate": 29.2,
+            "binom_p": 0.85698
+          },
+          "1": {
+            "n": 120,
+            "first_hit_count": 36,
+            "first_hit_rate": 30.0,
+            "binom_p": 0.8075
+          },
+          "2": {
+            "n": 120,
+            "first_hit_count": 50,
+            "first_hit_rate": 41.7,
+            "binom_p": 0.03452
+          }
+        }
+      },
+      "faded_phase": {
+        "pooled_n": 270,
+        "pooled_first_hit_count": 122,
+        "pooled_first_hit_rate": 45.2,
+        "pooled_first_hit_binom_p": 3.5e-05,
+        "mean_first_hit_rate": 45.2,
+        "sd_first_hit_rate": 1.3,
+        "seed_first_hit_rates": [
+          46.7,
+          44.4,
+          44.4
+        ],
+        "pooled_cured_count": 115,
+        "pooled_cured_rate": 42.6,
+        "mean_cured_rate": 42.6,
+        "sd_cured_rate": 1.7,
+        "mean_expired_pct": 9.3,
+        "mean_none_feat_pct": 4.4,
+        "mean_ethogram_mi": 0.1305,
+        "mean_min_need_hit": 14.5,
+        "seed_min_need_hits": [
+          6.7,
+          10.0,
+          26.7
+        ],
+        "n_seeds_all3_above_50": 0,
+        "pooled_per_need": {
+          "0": {
+            "n": 90,
+            "first_hit_count": 48,
+            "first_hit_rate": 53.3,
+            "binom_p": 7e-05
+          },
+          "1": {
+            "n": 90,
+            "first_hit_count": 39,
+            "first_hit_rate": 43.3,
+            "binom_p": 0.03044
+          },
+          "2": {
+            "n": 90,
+            "first_hit_count": 35,
+            "first_hit_rate": 38.9,
+            "binom_p": 0.15713
+          }
+        }
+      },
+      "final45_slice": {
+        "pooled_n": 135,
+        "pooled_first_hit_count": 68,
+        "pooled_first_hit_rate": 50.4,
+        "pooled_first_hit_binom_p": 3.2e-05,
+        "mean_first_hit_rate": 50.4,
+        "sd_first_hit_rate": 3.4,
+        "seed_first_hit_rates": [
+          46.7,
+          51.1,
+          53.3
+        ],
+        "pooled_cured_count": 66,
+        "pooled_cured_rate": 48.9,
+        "mean_cured_rate": 48.9,
+        "sd_cured_rate": 4.5,
+        "mean_expired_pct": 9.0,
+        "mean_none_feat_pct": 3.7,
+        "mean_ethogram_mi": 0.3131,
+        "mean_min_need_hit": 20.0,
+        "seed_min_need_hits": [
+          13.3,
+          20.0,
+          26.7
+        ],
+        "n_seeds_all3_above_50": 0,
+        "pooled_per_need": {
+          "0": {
+            "n": 45,
+            "first_hit_count": 29,
+            "first_hit_rate": 64.4,
+            "binom_p": 2e-05
+          },
+          "1": {
+            "n": 45,
+            "first_hit_count": 22,
+            "first_hit_rate": 48.9,
+            "binom_p": 0.02199
+          },
+          "2": {
+            "n": 45,
+            "first_hit_count": 17,
+            "first_hit_rate": 37.8,
+            "binom_p": 0.31299
+          }
+        }
+      }
+    }
+  },
+  "pairwise_pooled_fisher": {
+    "Cond1_WM_Fade_vs_Cond2_RandomSignal_Fade": {
+      "overall": {
+        "first_hit_diff_pt": 17.1,
+        "first_hit_fisher_p": 0.0,
+        "cured_diff_pt": 6.8,
+        "cured_fisher_p": 0.017424
+      },
+      "faded_phase": {
+        "first_hit_diff_pt": 27.1,
+        "first_hit_fisher_p": 0.0,
+        "cured_diff_pt": 24.9,
+        "cured_fisher_p": 0.0
+      },
+      "final45_slice": {
+        "first_hit_diff_pt": 25.9,
+        "first_hit_fisher_p": 2.9e-05,
+        "cured_diff_pt": 25.9,
+        "cured_fisher_p": 2.9e-05
+      }
+    },
+    "Cond1_WM_Fade_vs_Cond3_WM_Amnesiac_Fade": {
+      "overall": {
+        "first_hit_diff_pt": 14.3,
+        "first_hit_fisher_p": 0.0,
+        "cured_diff_pt": 10.0,
+        "cured_fisher_p": 0.000461
+      },
+      "faded_phase": {
+        "first_hit_diff_pt": 24.1,
+        "first_hit_fisher_p": 0.0,
+        "cured_diff_pt": 22.6,
+        "cured_fisher_p": 0.0
+      },
+      "final45_slice": {
+        "first_hit_diff_pt": 31.1,
+        "first_hit_fisher_p": 0.0,
+        "cured_diff_pt": 31.1,
+        "cured_fisher_p": 0.0
+      }
+    },
+    "Cond1_WM_Fade_vs_Cond4_NoWM_Fade": {
+      "overall": {
+        "first_hit_diff_pt": 7.9,
+        "first_hit_fisher_p": 0.005215,
+        "cured_diff_pt": 9.2,
+        "cured_fisher_p": 0.001275
+      },
+      "faded_phase": {
+        "first_hit_diff_pt": 12.6,
+        "first_hit_fisher_p": 0.004447,
+        "cured_diff_pt": 13.0,
+        "cured_fisher_p": 0.003388
+      },
+      "final45_slice": {
+        "first_hit_diff_pt": 7.4,
+        "first_hit_fisher_p": 0.271697,
+        "cured_diff_pt": 8.9,
+        "cured_fisher_p": 0.179535
+      }
+    },
+    "Cond4_NoWM_Fade_vs_Cond2_RandomSignal_Fade": {
+      "overall": {
+        "first_hit_diff_pt": 9.2,
+        "first_hit_fisher_p": 0.000689,
+        "cured_diff_pt": -2.4,
+        "cured_fisher_p": 0.430234
+      },
+      "faded_phase": {
+        "first_hit_diff_pt": 14.5,
+        "first_hit_fisher_p": 0.000734,
+        "cured_diff_pt": 11.9,
+        "cured_fisher_p": 0.005571
+      },
+      "final45_slice": {
+        "first_hit_diff_pt": 18.5,
+        "first_hit_fisher_p": 0.002914,
+        "cured_diff_pt": 17.0,
+        "cured_fisher_p": 0.006235
+      }
+    },
+    "Cond4_NoWM_Fade_vs_Cond3_WM_Amnesiac_Fade": {
+      "overall": {
+        "first_hit_diff_pt": 6.4,
+        "first_hit_fisher_p": 0.021535,
+        "cured_diff_pt": 0.8,
+        "cured_fisher_p": 0.821619
+      },
+      "faded_phase": {
+        "first_hit_diff_pt": 11.5,
+        "first_hit_fisher_p": 0.008183,
+        "cured_diff_pt": 9.6,
+        "cured_fisher_p": 0.026374
+      },
+      "final45_slice": {
+        "first_hit_diff_pt": 23.7,
+        "first_hit_fisher_p": 9.7e-05,
+        "cured_diff_pt": 22.2,
+        "cured_fisher_p": 0.000254
+      }
+    }
+  }
+}
