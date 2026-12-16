@@ -1,0 +1,59 @@
+[SYS] Windows sleep inhibition enabled for Level 3b run.
+  [LLM] Gemma-4-E4B-it server ready in 9.7s
+
+=== [L3b FROZEN seed=42] Cond1_WM_Auditory_PureQ (beta_img=0.00, n=36, words=['pa-lo', 'mo-sa', 'nu-te']) ===
+  [s=42 Cond1_WM_Auditory_PureQ 36/36 54.6s] bothCured=12/36 | T1_Word=20/36 | T2_Word=4/33 | BOTH_WORDS=3/36
+
+=== [L3b FROZEN seed=42] Cond1_WM_Auditory_WMImg (beta_img=1.00, n=36, words=['pa-lo', 'mo-sa', 'nu-te']) ===
+  [s=42 Cond1_WM_Auditory_WMImg 36/36 51.2s] bothCured=28/36 | T1_Word=30/36 | T2_Word=17/36 | BOTH_WORDS=12/36
+
+=== [L3b FROZEN seed=42] Cond3_WM_Deaf (beta_img=0.00, n=36, words=['pa-lo', 'mo-sa', 'nu-te']) ===
+  [s=42 Cond3_WM_Deaf 36/36 58.0s] bothCured=14/36 | T1_Word=1/36 | T2_Word=1/32 | BOTH_WORDS=0/36
+
+=== [L3b FROZEN seed=42] Cond4_NoWM_Auditory (beta_img=0.00, n=36, words=['pa-lo', 'mo-sa', 'nu-te']) ===
+  [s=42 Cond4_NoWM_Auditory 36/36 55.2s] bothCured=8/36 | T1_Word=5/36 | T2_Word=0/32 | BOTH_WORDS=0/36
+
+=== [L3b FROZEN seed=42] Cond2_Random_Auditory (beta_img=0.00, n=36, words=['pa-lo', 'mo-sa', 'nu-te']) ===
+  [s=42 Cond2_Random_Auditory 36/36 40.9s] bothCured=18/36 | T1_Word=2/36 | T2_Word=0/27 | BOTH_WORDS=0/36
+  [LLM] Gemma-4-E4B-it server stopped (VRAM freed).
+  [LLM] Gemma-4-E4B-it server ready in 10.5s
+
+=== [L3b FROZEN seed=1024] Cond1_WM_Auditory_PureQ (beta_img=0.00, n=36, words=['sa-te', 'nu-mo', 'pa-lo']) ===
+  [s=1024 Cond1_WM_Auditory_PureQ 36/36 56.5s] bothCured=19/36 | T1_Word=27/36 | T2_Word=2/36 | BOTH_WORDS=1/36
+
+=== [L3b FROZEN seed=1024] Cond1_WM_Auditory_WMImg (beta_img=1.00, n=36, words=['sa-te', 'nu-mo', 'pa-lo']) ===
+  [s=1024 Cond1_WM_Auditory_WMImg 36/36 55.4s] bothCured=23/36 | T1_Word=30/36 | T2_Word=22/36 | BOTH_WORDS=20/36
+
+=== [L3b FROZEN seed=1024] Cond3_WM_Deaf (beta_img=0.00, n=36, words=['sa-te', 'nu-mo', 'pa-lo']) ===
+  [s=1024 Cond3_WM_Deaf 36/36 61.2s] bothCured=18/36 | T1_Word=3/36 | T2_Word=0/34 | BOTH_WORDS=0/36
+
+=== [L3b FROZEN seed=1024] Cond4_NoWM_Auditory (beta_img=0.00, n=36, words=['sa-te', 'nu-mo', 'pa-lo']) ===
+  [s=1024 Cond4_NoWM_Auditory 36/36 59.1s] bothCured=8/36 | T1_Word=0/36 | T2_Word=0/24 | BOTH_WORDS=0/36
+
+=== [L3b FROZEN seed=1024] Cond2_Random_Auditory (beta_img=0.00, n=36, words=['sa-te', 'nu-mo', 'pa-lo']) ===
+  [s=1024 Cond2_Random_Auditory 36/36 39.5s] bothCured=9/36 | T1_Word=1/36 | T2_Word=0/20 | BOTH_WORDS=0/36
+  [LLM] Gemma-4-E4B-it server stopped (VRAM freed).
+  [LLM] Gemma-4-E4B-it server ready in 9.5s
+
+=== [L3b FROZEN seed=2027] Cond1_WM_Auditory_PureQ (beta_img=0.00, n=36, words=['sa-mo', 'lo-pa', 'nu-te']) ===
+  [s=2027 Cond1_WM_Auditory_PureQ 36/36 52.3s] bothCured=17/36 | T1_Word=23/36 | T2_Word=1/35 | BOTH_WORDS=1/36
+
+=== [L3b FROZEN seed=2027] Cond1_WM_Auditory_WMImg (beta_img=1.00, n=36, words=['sa-mo', 'lo-pa', 'nu-te']) ===
+  [s=2027 Cond1_WM_Auditory_WMImg 36/36 49.3s] bothCured=22/36 | T1_Word=29/36 | T2_Word=19/34 | BOTH_WORDS=18/36
+
+=== [L3b FROZEN seed=2027] Cond3_WM_Deaf (beta_img=0.00, n=36, words=['sa-mo', 'lo-pa', 'nu-te']) ===
+  [s=2027 Cond3_WM_Deaf 36/36 57.2s] bothCured=14/36 | T1_Word=1/36 | T2_Word=0/31 | BOTH_WORDS=0/36
+
+=== [L3b FROZEN seed=2027] Cond4_NoWM_Auditory (beta_img=0.00, n=36, words=['sa-mo', 'lo-pa', 'nu-te']) ===
+  [s=2027 Cond4_NoWM_Auditory 36/36 60.3s] bothCured=10/36 | T1_Word=1/36 | T2_Word=1/30 | BOTH_WORDS=0/36
+
+=== [L3b FROZEN seed=2027] Cond2_Random_Auditory (beta_img=0.00, n=36, words=['sa-mo', 'lo-pa', 'nu-te']) ===
+  [s=2027 Cond2_Random_Auditory 36/36 40.4s] bothCured=11/36 | T1_Word=1/36 | T2_Word=0/18 | BOTH_WORDS=0/36
+
+=== LEVEL 3b SUMMARY ===
+  Cond1_WM_Auditory_PureQ : bothCured=44.4% (p=0.010532) | bothHit=51.9% | T2cond=53.8% | T1Word=64.8% T2Word=6.7% | BOTH_WORDS=4.6% (p=8.5e-07)
+  Cond1_WM_Auditory_WMImg : bothCured=67.6% (p=0.0) | bothHit=80.6% | T2cond=82.1% | T1Word=82.4% T2Word=54.7% | BOTH_WORDS=46.3% (p=0.0)
+  Cond3_WM_Deaf           : bothCured=42.6% (p=0.027846) | bothHit=49.1% | T2cond=54.6% | T1Word=4.6% T2Word=1.0% | BOTH_WORDS=0.0% (p=1.0)
+  Cond4_NoWM_Auditory     : bothCured=24.1% (p=0.985896) | bothHit=33.3% | T2cond=41.9% | T1Word=5.6% T2Word=1.2% | BOTH_WORDS=0.0% (p=1.0)
+  Cond2_Random_Auditory   : bothCured=35.2% (p=0.375899) | bothHit=35.2% | T2cond=58.5% | T1Word=3.7% T2Word=0.0% | BOTH_WORDS=0.0% (p=1.0)
+  [LLM] Gemma-4-E4B-it server stopped (VRAM freed).

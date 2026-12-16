@@ -1,7 +1,7 @@
-# Voxel Baby 3D World Model (`Stage 1 → Stage 5g + Rigorous Audit + Level 1 v1–v5 + Level 2 Multi-Need Dialog`)
+# Voxel Baby 3D World Model (`Stage 1 → Stage 5g + Rigorous Audit + Level 1 v1–v5 + Level 2 + Level 3a/3b`)
 
-**3Dボクセル空間におけるマルチステップ世界モデル補助損失（`GRU, H=4`）の厳密監査、およびゼロ辞書・ゲージ完全秘匿・直接チャネルゼロにおける親子共進化（Level 1）と複数ニーズ2ターン対話（Level 2）の実証リポジトリ**  
-*Empirical Evaluation and Audit of Multi-Step 3D World Model Auxiliary Loss and Zero-Dictionary Embodied Parent-Baby Co-Evolution (Level 1–2)*
+**3Dボクセル空間におけるマルチステップ世界モデル補助損失（`GRU, H=4`）の厳密監査、ゼロ辞書・ゲージ秘匿・直接チャネルゼロにおける親子共進化（Level 1–2）、および聴覚音素受容・世界モデル発声想像による2音節初語創発＆凍結2ターン音声対話（Level 3a/3b）の実証リポジトリ**  
+*Empirical Evaluation and Audit of Multi-Step 3D World Model Auxiliary Loss, Zero-Dictionary Embodied Co-Evolution (Level 1–2), and Auditory First-Word Emergence (Level 3a/3b)*
 
 > [!IMPORTANT]
 > **2026-12-14 厳密監査について**：初期版実験のコード監査・データリーク除去・マルチシード再検証を実施し、過大評価や評価バグを修正しました。詳細は [`docs/rigorous_audit_report.md`](docs/rigorous_audit_report.md) を参照してください。
@@ -119,17 +119,52 @@ v3 の3つのボトルネック（色オブジェ事前知識交絡・固定窓�
   - **複雑・非定常な複数ニーズ適応下での世界モデル（WM）の決定的優位（`p=0.00383`）**: Level 1（`Phase A`）で `77.6%` だった `Cond4_NoWM_L2` は、部分回復と複数ターン遷移が混在する複数ニーズ適応（`Phase C`）に入ると `bothCured = 33.9%`（ランダム子未満）へ崩壊した一方、世界モデル補助損失を持つ `Cond1_WM_L2` は `49.4%` を安定保持し、**`Cond1` vs `Cond4` で `bothCured +15.5pt (Fisher p=0.00383, 3/3全シード勝利)` / `bothHit +13.3pt (p=0.01516)`** の統計的有意差を示しました。
 - **率直な限界点**:
   - Phase C（オンライン適応）で `Cond1_WM_L2` 全体平均が Zero-Shot（`52.8%`）から上積みされず微減（`49.4%`）しており、部分回復（`+1.5`）と完全回復（`+3.5`）混在下での時間的信用割当に課題が残ります。
-  - 親の観察台帳は4行動別の指数集計を外部補助構造として持っており、無構造生テキストのみでの長期相関マイニングや、親の発話音素を聞いてベビーが音声模倣・初語獲得を行う課題（Level 3）は未実装です。
+  - 親の観察台帳は4行動別の指数集計を外部補助構造として持っており、無構造生テキストのみでの長期相関マイニングや音素レベルの語彙獲得は続く Level 3a/3b で検証しました。
+
+### 7. Level 3a：聴覚音素受容＋世界モデル発声想像による2音節初語創発と二重解離
+
+Level 1–2 の 2 音種から踏み込み、**言語教師損失ゼロ（`loss_echo=0`）・ゲージ完全秘匿・直接チャネルゼロ・色連想ゼロの 6 音節（`["pa", "mo", "nu", "te", "lo", "sa"]`、36 通りの2音節空間・偶然 `2.78%`）** で、親がブロック投下時に世界へ発声するシード別ランダム 2 音節無意味語を聞き取り、シード別ランダム声道マッピング `motor_to_syl`（6行動→6音節）を世界モデル順予測（全非 deaf WM 3/3 で **`vocal_wm_correct = 6/6`**）のみで自力習得したうえで親語彙へ収束できるか検証しました（3 シード `42, 1024, 2027` × 4 条件 × 240ep = **2,880エピソード**, `ParseFail = 0/3,736 = 0.0000%`, 詳細は [`docs/level3_first_words_report.md`](docs/level3_first_words_report.md)）。最終評価 Phase 3 (`eval_1drop`, `n=180`) では想像足場かけを **`beta_img = 0.0` に完全遮断**し、純粋 `Q(z, a)` ポリシーのみで比較しました。
+
+| 条件 | フェーズ | 親2音節完全一致 `ExactWord` (`p vs 2.78%`, シード別) | 初手的中 `1stHit` (`p vs 33.3%`, シード別) | 回復率 `cured` | `expired%` | 発声 MI |
+|---|---|---:|---:|---:|---:|---:|
+| **`Cond1_WM_Auditory`** | 確率漸減 (`beta>0, n=270`) | **94.8%** (`256/270, p<1e-16`) `[91.1, 94.4, 98.9]` | **96.7%** `[92.2, 97.8, 100.0]` | **94.4%** | 3.2% | 1.4631 |
+| (WM あり＋聴覚あり) | **最終 1-drop (`beta=0.0` 純粋Q, `n=180`)** | **47.8%** (`86/180, p<1e-16`) `[46.7, 55.0, 41.7]` | **73.9%** (`p<1e-16`) `[81.7, 71.7, 68.3]` | **72.2%** | **4.5%** | **1.2185** |
+| **`Cond3_WM_Deaf`** (WM＋無聴覚) | **最終 1-drop (`n=180`)** | **2.8%** (`5/180, p=0.562` 偶然同等) `[3.3, 3.3, 1.7]` | **60.6%** (独自反復方言) `[68.3, 73.3, 40.0]` | 55.6% | 23.7% | 1.0206 |
+| **`Cond4_NoWM_Auditory`** (WMなし＋聴覚) | **最終 1-drop (`n=180`)** | **2.8%** (`5/180, p=0.562` `[8.3, 0.0, 0.0]`) | 50.0% `[43.3, 48.3, 58.3]` | 43.3% | 20.5% | 0.9926 |
+| `Cond2_Random_Auditory` | **最終 1-drop (`n=180`)** | 1.7% (`3/180, p=0.879`) `[3.3, 1.7, 0.0]` | 30.6% `[31.7, 35.0, 25.0]` | 30.6% | 0.0% | 0.6640 |
+
+- **確認された科学的結論（「耳」と「世界モデル」の完全な二重解離）**:
+  - **Fisher 両側検定 (`eval_1drop`, `beta=0.0`)**: `Cond1 vs Cond3` で `ExactWord +45.0pt (p<1e-16)` / `1stHit +13.3pt (p=0.00966)`、`Cond1 vs Cond4` で `ExactWord +45.0pt (p<1e-16)` / `1stHit +23.9pt (p=0.000005)`、`Cond1 vs Cond2` で `ExactWord +46.1pt (p<1e-16)` / `1stHit +43.3pt (p<1e-16)`。
+  - 世界モデルだけでも聴覚がなければ親語彙は学べず独自反復方言（`lo-lo, te-te, sa-sa`）になり（`Cond3`）、逆に耳から親語彙が入っても声道順モデルがなければ模倣創発できない（`Cond4`: `seed=1024/2027` で `0.0%`）という **二重解離** が成立しました。
+- **率直な限界点**:
+  - `beta > 0`（`94.8%`）から `beta = 0.0`（`47.8%`）へ切替時に一致率が半減しました（想像足場かけ中の誤経験不足により Q マージンが薄く、一部の語が部分一致方言へドリフト）。
+  - 回復直前の親聴覚を予測する `rec_audio_head`（`z.detach()` で Q 勾配分離済み）および親プロンプト側の母語 3 語事前保持（全条件共通の親設定）を用いており、完全無事前知識の親＋純粋無補助探索での音韻創発とは区別が必要です。空間も離散 6 音節・2 スロット固定枠に限定されます。
+
+### 8. Level 3b：完全凍結 Zero-Shot 複数ニーズ2ターン音声対話とテスト時 WM 想像の決定的効果
+
+Level 3a で育成した最終エージェントの重みと親台帳を **完全凍結（追加学習・台帳更新ゼロ）** したまま、Level 2 と同一の複数ニーズ同時欠乏環境（6 順序対 × 36ep × 3 シード × 5 条件 = **540エピソード**, `ParseFail = 0/1,079 = 0.0000%`, 詳細は [`docs/level3b_spoken_multineed_report.md`](docs/level3b_spoken_multineed_report.md)）へ投入し、**同一の凍結重み** で純粋 `Q`（`PureQ`, `beta_img=0.0`）とテスト時世界モデル音響想像（`WMImg`, `beta_img=1.0`）を比較しました。
+
+| 条件 (`n=108` / 条件) | 両色完全回復 `bothCured` (偶然 `33.3%`, シード別) | 2色的中 `bothHit` | **T2条件付き的中 `T2condHit` (偶然 `50.0%`)** | T1 有効親語 `T1Word` (偶然 `5.56%`) | T2 有効親語 `T2Word` (偶然 `2.78%`) | **2語連続完全一致 `BOTH_WORDS` (偶然 `0.154%`, シード別)** |
+|---|---:|---:|---:|---:|---:|---:|
+| **`Cond1_WM_Auditory_WMImg`** (`beta=1.0` 凍結) | **67.6%** (`73/108, p<1e-16`) `[77.8, 63.9, 61.1]` | **80.6%** | **82.1%** (`87/106, p<1e-16`) | **82.4%** | **54.7%** | **46.3%** (`50/108, p<1e-16`) `[33.3, 55.6, 50.0]` |
+| **`Cond1_WM_Auditory_PureQ`** (`beta=0.0` 同一重み) | 44.4% (`48/108, p=0.0105`) `[33.3, 52.8, 47.2]` | 51.9% | 53.8% (p=0.246) | 64.8% | **6.7%** (OOD崩壊) | **4.6%** (`5/108, p=8.5e-7`) `[8.3, 2.8, 2.8]` |
+| `Cond3_WM_Deaf` (`beta=0.0` 凍結) | 42.6% (`46/108, p=0.0278`) | 49.1% | 54.6% | 4.6% | 1.0% | **0.0%** (`0/108`) |
+| `Cond4_NoWM_Auditory` (`beta=0.0` 凍結) | 24.1% (`26/108, p=0.986`) | 33.3% | 41.9% | 5.6% | 1.2% | **0.0%** (`0/108`) |
+| `Cond2_Random_Auditory` | 35.2% (`38/108, p=0.376`) | 35.2% | 58.5% | 3.7% | 0.0% | **0.0%** (`0/108`) |
+
+- **確認された結論と限界**:
+  - **同一重みでのテスト時想像の決定的効果**: `Cond1_WMImg` vs `Cond1_PureQ` の Fisher 検定で `bothCured +23.2pt (p=0.000955)`、`BOTH_WORDS +41.7pt (p<1e-16)`、`T2condHit +28.3pt (p=0.000014)`。単一ニーズのみの `Q(seq, a)` は Turn 1 部分回復後の Turn 2 履歴を分布外（OOD）として `6.7%` へ崩落した一方、世界モデル音響想像は潜在状態 `z` と順予測 `predict_next(z, a)` により OOD の Turn 2 にも汎化し、全 3 シードの `ep=1` から 2 語連続切替発話を実証しました。
+  - **限界**: `Cond1_WMImg` でも `T2Word = 54.7%` / `BOTH_WORDS = 46.3%` であり、約半数は Turn 2 で履歴干渉等により失敗しています。また `PureQ` 単独では OOD 連続対話を維持できません。
 
 ---
 
 ## 限界と今後の課題 / Limitations
 
-1. **固定ルール自販機問題（Stage 2〜5）と親台帳の構造化補助（Level 1–2）**: Stage 2〜5 は固定辞書テーブル環境でした。Level 1–2 ではゼロ辞書・ゲージ秘匿・直接チャネルゼロを達成しましたが、4B モデル（`Gemma-4-E4B-it`）の制約上、親の短期記憶には身体行動カテゴリの指数集計台帳（`MutualExclusivityLedger`）を用いています。
-2. **Level 2 オンライン適応での微減**: `Cond1_WM_L2` の `Phase C (49.4%)` は `Phase B Zero-Shot (52.8%)` より低く、2段階報酬環境での信用割当のさらなる改善余地があります。
-3. **音声・音素レベルの模倣と語彙獲得（Level 3）は未着手**: Level 1–2 の発声は 2 種（`sound_low / sound_high`）に留まり、親が発声する音素列を聞いて真似し、意味と結びつける音韻獲得は未検証です。
+1. **固定ルール自販機問題（Stage 2〜5）と親台帳の構造化補助（Level 1–3）**: Stage 2〜5 は固定辞書テーブル環境でした。Level 1–3 ではゼロ行動辞書・ゲージ秘匿・直接チャネルゼロを達成しましたが、4B モデル（`Gemma-4-E4B-it`）の制約上、親の短期記憶には `MutualExclusivityLedger` / `DynamicVocalLedger` を、Level 3 親プロンプトには母語 3 語認識を組み込んでいます。
+2. **純粋 `Q` 単独での定着低下と OOD 連続対話崩壊**: Level 3a では `beta=0.0` で `94.8% → 47.8%` へ半減し、Level 3b の `PureQ` は Turn 2 で `6.7%` に崩壊しました（テスト時世界モデル音響想像 `WMImg` で `BOTH_WORDS = 46.3%` まで改善するものの依然約半数が失敗）。Level 2 オンライン適応（`Phase C 49.4%`）でも微減が見られます。
+3. **離散音韻・固定2音節枠・限定語彙（連続音声・文法未着手）**: Level 3a/3b の音素は `6` 離散シンボル（2 音節固定長・3 語のみ）であり、連続音響波形・可変長発話・文法・開いた一般語彙には未到達です。
 4. **Stage 1.5 単一シード warm-start 依存・低レベル指標**: Stage 3.6（5シード）および Stage 5g（3シード）は単一チェックポイント（`seed=42`）からの warm-start であり、Stage 1.5 の Object Permanence (`lag=8`, `68.3% < 85.8%`) や段差登り MSE では不利指標が残っています。
-5. **トイ環境・世界モデルの用途**: `5×5` / `5×5×3` 離散グリッドであり、Level 1–2 の `predict_next(z, a)` は主に表現正則化の補助損失として機能しています（プランニング／能動的想像には未利用）。
+5. **トイ環境・世界モデル用途の境界**: `5×5` / `5×5×3` 離散グリッドです。Level 1–2 では `predict_next` が表現補助損失として、Level 3a/3b では声道順モデル＋テスト時能動的想像に拡張されましたが、長期モデルベース・ツリープランニングには未対応です。
 
 ---
 
@@ -146,20 +181,24 @@ v3 の3つのボトルネック（色オブジェ事前知識交絡・固定窓�
 │   ├── level1_v4_zero_prior_fading.py / level1_v4b_prob_fading.py
 │   ├── level1_v5_clean_dqn.py        # 6/6 全シード3色完全分化 (Clean Recency-DQN)
 │   ├── level2_multineed_dialog.py    # 複数ニーズ同時欠乏 Zero-Shot 2ターン構成的対話
-│   └── test_level1_embodied.py ... test_level2_multineed_dialog.py
+│   ├── level3_phoneme_first_words.py # 聴覚音素受容＋WM発声想像による2音節初語創発と二重解離
+│   ├── level3b_spoken_multineed_eval.py # 完全凍結 Zero-Shot 複数ニーズ2語連続対話評価
+│   └── test_level1_embodied.py ... test_level3b_spoken_multineed_eval.py
 ├── results/
 │   ├── audit_reeval.json / .log
 │   ├── audit_stage36_multiseed.json / .log
 │   ├── audit_stage4e_clean.json / .log
 │   ├── audit_stage5g_echo_ablation.json / .log
 │   ├── stage1_3d_results_1000u.json ... stage5g_summary.json
-│   └── level1_embodied_results.json ... level2_multineed_results.json
+│   └── level1_embodied_results.json ... level3b_spoken_multineed_results.json
 ├── docs/
 │   ├── rigorous_audit_report.md             # Stage 1-5g 監査・再検証レポート
 │   ├── level1_ethogram_report.md ... level1_v3_multiseed_report.md
 │   ├── level1_v4_report.md / level1_v4b_report.md
 │   ├── level1_v5_report.md                  # Level 1 v5 Clean Recency-DQN (83.3%) レポート
 │   ├── level2_multineed_report.md           # Level 2 Zero-Shot 対話 & WM優位性レポート
+│   ├── level3_first_words_report.md         # Level 3a 2音節初語創発 & 二重解離レポート
+│   ├── level3b_spoken_multineed_report.md   # Level 3b 凍結 Zero-Shot 2語対話レポート
 │   ├── complete_report_stage1_to_4e.md      # 当時の実験ログ（冒頭に訂正注記あり）
 │   └── stage5_english_acquisition_report.md # 当時のStage 5ログ（冒頭に訂正注記あり）
 ├── requirements.txt
@@ -195,6 +234,14 @@ python scripts/level1_v5_clean_dqn.py --episodes 240 --seeds 42,1024,2027
 # Level 2 複数ニーズ同時欠乏 2ターン対話 ユニットテスト＆実行
 python scripts/test_level2_multineed_dialog.py
 python scripts/level2_multineed_dialog.py --seeds 42,1024,2027
+
+# Level 3a 聴覚音素受容・2音節初語創発 ユニットテスト＆実行
+python scripts/test_level3_phoneme_first_words.py
+python scripts/level3_phoneme_first_words.py --episodes 240 --seeds 42,1024,2027
+
+# Level 3b 完全凍結 Zero-Shot 複数ニーズ2語対話 ユニットテスト＆実行（Level 3a 最終 .pt 生成後に実行）
+python scripts/test_level3b_spoken_multineed_eval.py
+python scripts/level3b_spoken_multineed_eval.py --episodes 36 --seeds 42,1024,2027
 ```
 
 ※ `reeval` / `stage4e_clean` のライブ対話フェーズを実行する場合は、ローカルで `llama-server.exe`（`Gemma-4-E4B-it-Q4_K_M.gguf`）を利用できる環境が必要です。スクリプト内の `OUT_DIR` および `llama-server` パスは環境に合わせて調整してください。
