@@ -4,13 +4,13 @@
 *An experimental study on embodied symbol grounding and first-word emergence in a scratch-trained Transformer baby interacting with a caregiver LLM strictly through a discrete voxel world.*
 
 > [!IMPORTANT]
-> **完全公開と厳密自己監査の方針**：本プロジェクトは初期実験（`Stage 1–5g`）における過大評価やデータリークを自己監査で徹底修正したうえで、非チート原則のもと `Level 1 → Level 3b` を段階構築しています（監査記録：[`docs/rigorous_audit_report.md`](docs/rigorous_audit_report.md)）。
+> **完全公開と厳密自己監査の方針**：本プロジェクトは初期実験（`Stage 1–5g`）における過大評価やデータリークを自己監査で徹底修正したうえで、非チート原則のもと `Level 1 → Level 3c` を段階構築しています（監査記録：[`docs/rigorous_audit_report.md`](docs/rigorous_audit_report.md)）。
 
 ### 目次 / Contents
 - [1. この研究のコア設計（4つの厳格ルール）](#1-この研究のコア設計4つの厳格ルール)
 - [2. 現在の到達点：できていること / まだできていないこと](#2-現在の到達点できていること--まだできていないこと)
 - [3. 発達マイルストーン全体像](#3-発達マイルストーン全体像)
-- [4. 主要実験結果ハイライト（Level 1 → Level 3b）](#4-主要実験結果ハイライトlevel-1--level-3b)
+- [4. 主要実験結果ハイライト（Level 1 → Level 3c）](#4-主要実験結果ハイライトlevel-1--level-3c)
 - [5. 前史と厳密自己監査（Stage 1–5g）](#5-前史と厳密自己監査stage-15g)
 - [6. 率直な限界と今後の課題](#6-率直な限界と今後の課題)
 - [7. ドキュメント案内（おすすめ読順）](#7-ドキュメント案内おすすめ読順)
@@ -41,14 +41,14 @@ flowchart LR
 ## 2. 現在の到達点：できていること / まだできていないこと
 
 > **現在地を一言で表すと**：  
-> 「言葉を理解して自由に話す AI」ではなく、**「極小の `5×5` ボクセル世界の中で、世界モデルと聴覚を使って『生き延びるための 2 音節の初語 3 つ』を親から覚え、2 つの不調が同時に起きたときに 2 ターン続けて使い分け始めた乳児プロトタイプ」** です。
+> 「言葉を理解して自由に話す AI」ではなく、**「極小の `5×5` ボクセル世界の中で、世界モデルと聴覚を使って『生き延びるための 2 音節の初語 3 つ』を親（構造化台帳なしの直近 12 エピソード観察下でも）から自発獲得し、2 つの不調が同時に起きたときに凍結状態でも 2 ターン続けて使い分け始めた乳児プロトタイプ」** です。
 
 | 今の所 **できていること**（3〜5シード実験で実証済み） | 今の所 **まだできていないこと**（明確な限界と残る壁） |
 | :--- | :--- |
-| **ゼロ辞書での身体プロト言語創発（Level 1 v5）**：色オブジェ・事前辞書なしで `3/3` 全シード3色完全分化（評価 1-drop 初手的中 `83.3%`, 回復 `82.2%`, 対ランダム `+44.4pt, p<1e-6`）。 | **純粋 Q 単独での完全定着と未知（OOD）ターン維持**：Level 3a で想像補助を切ると `94.8% → 47.8%` へ半減し、Level 3b の `PureQ` は 2 ターン目が `6.7%` へ崩壊（テスト時想像なしでは2語連続対話を保てない）。 |
-| **複数ニーズ 2 ターン対話と WM の忘却耐性（Level 2）**：単一ニーズ学習のみから Zero-Shot で両色回復 `52.8%`。オンライン複数ニーズ適応では `NoWM (33.9%)` の崩壊に対し `WM (49.4%)` が有意に保持（`p=0.00383`）。 | **自由な文法・文生成・開いた語彙**：語彙は 3 色の要求を表す「離散 6 音節 × 2 スロット固定枠」の 3 語のみ。動詞・形容詞・疑問・可変長発話や構文は未着手。 |
-| **「耳」と「世界モデル」の二重解離に基づく 2 音節初語創発（Level 3a）**：36 通り空間（偶然 `2.78%`）で、親語彙を純粋 Q へ定着（想像オフ `47.8%`, `1stHit 73.9%`, `p<1e-16`）。耳のみ（`NoWM: 2.8%`）でも WM のみ（`Deaf: 2.8%`）でも習得不可。 | **親側の構造化補助・事前認識の完全撤廃**：4B LLM 親はコード側の指数減衰台帳（`DynamicVocalLedger` 等）を短期記憶として使い、Level 3 では親母語 3 語をプロンプト保持しています。 |
-| **テスト時 WM 音響想像による凍結 Zero-Shot 2 語連続発話（Level 3b）**：重み・台帳完全凍結のまま初見 2 ニーズで `bothCured 67.6%`, `BOTH_WORDS 46.3%`（偶然 `0.154%`, 対照群全 `0.0%`）。全 3 シード初回エピソードから切替成功。 | **本物の連続音声・連続 3D 物理・汎用日本語理解**：音声は離散 one-hot、世界は `5×5` グリッド。初期日本語実験（Stage 4e 監査）でも未知言い回し `OOV_JP` は `44〜50%` に留まりました。 |
+| **ゼロ辞書での身体プロト言語創発（Level 1 v5）**：色オブジェ・事前辞書なしで `3/3` 全シード3色完全分化（評価 1-drop 初手的中 `83.3%`, 回復 `82.2%`, 対ランダム `+44.4pt, p<1e-6`）。 | **2語連続対話におけるシード間安定性**：Level 3c 凍結 Zero-Shot (`MPC_H2`) でもシードにより `BOTH_WORDS` が `41.7%〜91.7%` とばらつき、`seed=1024` では `PureQ (72.2%)` を下回る予測誤差逆転や Turn 2 反復（`switched=False`）が残存。 |
+| **「耳」と「世界モデル」の二重解離に基づく 2 音節初語創発（Level 3a → 3c）**：36 通り空間（偶然 `2.78%`）で、Level 3c のターン不変表現＋遅延弱 CQL により純粋 Q 単独でも **`100.0% (180/180)`**（従来 `47.8%`）を達成。耳なし（`Deaf: 15.6%`）や WM なし（`NoWM: 10.6%`）とは二重解離が成立。 | **固定 2 音節・3 語名詞枠を超えた構成タスク**：語彙は 3 色の要求を表す「離散 6 音節 × 2 スロット固定枠」の 3 語のみ。「対象物 × 行為」の構成的表現や自由文法・可変長発話は未実装（次期課題）。 |
+| **凍結 Zero-Shot 2 語連続発話と OOD 崩壊の大幅軽減（Level 3b → 3c）**：Level 3c で重み・台帳完全凍結のまま `PureQ T2W` を `6.7% → 47.2%` へ改善し、`H=2` Beam MPC 併用では **`BOTH_WORDS 65.7%`, `bothCured 73.1%`, `bothHit 84.3%`** を達成。 | **長期非定常・多語彙下での親 LLM 無構造記憶限界**：`P2`（直近 12 エピソード生ウィンドウ）は 3 語彙タスクで `100.0%` 成立したが、語彙拡張時や希少語彙が 12 話窓外へ流出する環境では機能限界に達する見込み（親母語 3 語もプロンプト保持）。 |
+| **親構造化台帳の完全撤廃下での初語創発（Level 3c Exp 2）**：親の比率ヒントを排した `P1` で **`95.6%`**、構造化台帳そのものを撤廃し直近 12 エピソードの生テキストのみを渡した `P2` でも **`100.0% (180/180)`**（`ParseFail 0/10,190`）を達成。 | **本物の連続音声・連続 3D 物理・汎用日本語理解**：音声は離散 one-hot、世界は `5×5` グリッド。初期日本語実験（Stage 4e 監査）でも未知言い回し `OOV_JP` は `44〜50%` に留まりました。 |
 
 ---
 
@@ -61,10 +61,11 @@ flowchart LR
 | **Level 2** | 単一ニーズ学習後、2 ニーズ同時欠乏で Zero-Shot 2 ターン動的切替は起きるか？ | `Level 1` 拡張、3シード (`3,672ep`, 偶然 `33.3%`) | Zero-Shot `bothCured 52.8%` (`T2cond 65.3%`)；適応期 **`WM 49.4% vs NoWM 33.9% (p=0.00383)`** | [`level2_multineed_report.md`](docs/level2_multineed_report.md) |
 | **Level 3a** | 言語教師なしで、親の発音（2音節36通り）を聞き取り自分の声道で模倣獲得できるか？ | 6 音節・ランダム声道置換、3シード (`2,880ep`, 偶然 `2.78%`) | 想像併用 `94.8%` → **`beta=0` 純粋 Q `47.8% (p<1e-16)`**（`Deaf 2.8%`・`NoWM 2.8%` と二重解離） | [`level3_first_words_report.md`](docs/level3_first_words_report.md) |
 | **Level 3b** | 獲得した初語を凍結したまま、複数ニーズ時に 1 ターン目と 2 ターン目で 2 語を連続スイッチできるか？ | Level 3a 最終チェックポイント完全凍結、3シード (`540ep`) | テスト時 WM 想像で **`BOTH_WORDS 46.3%`（偶然 `0.154%`）, `bothCured 67.6%`**（`PureQ 4.6%`, 他 `0.0%`） | [`level3b_spoken_multineed_report.md`](docs/level3b_spoken_multineed_report.md) |
+| **Level 3c** | `H=2` Beam MPC＋遅延弱 CQL＋ターン不変表現で OOD 崩壊と親台帳依存（`P0→P1→P2`）をどこまで除けるか？ | `L3a/L3b` 拡張、3シード (`5,400ep` 本実験, `PF 0/10,190`) | `P0` PureQ **`100.0%`**、L3b **`MPC_H2 65.7%` / `PureQ T2W 47.2%`**；**無構造生窓 `P2 100.0%`** | [`level3c_mb_planning_ledger_reduction_report.md`](docs/level3c_mb_planning_ledger_reduction_report.md) |
 
 ---
 
-## 4. 主要実験結果ハイライト（Level 1 → Level 3b）
+## 4. 主要実験結果ハイライト（Level 1 → Level 3c）
 
 ### 4.1 Level 1 (`v3 → v5`)：交絡除去と Clean Recency-DQN による 3/3 全シード完全分化
 
@@ -134,6 +135,33 @@ Level 3a 最終チェックポイント（**重み・台帳完全凍結**）を�
 
 ---
 
+### 4.5 Level 3c：モデルベース計画強化（`H=2` Beam MPC＋遅延弱 CQL）と親台帳 3 段階削減（`P0/P1/P2`）
+
+Level 3a/3b で残った「想像を切った純粋 `Q` の低下（`47.8%`）・Turn 2 OOD 崩壊（`6.7%`）」および「親 LLM の構造化台帳（`DynamicVocalLedger`）への依存」を同時に検証するため、ターン不変時刻 `turn_step`（部分回復でリセット）、`prefix_dropout (p=0.35)`、潜在ダイナミクス世界モデル (`H=2` Beam MPC)、および**遅延弱 CQL**（`scaffold_2drop=0.0` → 以降 `0.12`）を導入し、3 シード本実験（`Exp 1 + Exp 2`, 親呼び出し総数 `10,190` 回中 `ParseFail 0/10,190 = 0.000%`）を実施しました。
+
+> **パイロット検証での設計教訓（`seed=42`）**：初期の `dyna_weight=0.15`（ランダム行動 2-step バックアップ）では全 10 行動の Q 値が平坦化し `L3a=16.7%` へ崩壊（Pilot #1）。さらに `ep=1` からの強 CQL (`0.25`) では初期の 1 音節目一致妥協方言が早期ロックインされ `P0=58.3% / L3b MPC_H2=22.2%` に留まりました（Pilot v2）。CQL を `prob_fade` 以降へ遅延（`0.12`）・後期限定 PureQ プローブ・`beta_img=1.4` へ調整した Pilot v3 で全 5 ハードゲートを通過しました。
+
+#### Exp 1：モデルベース計画強化・凍結 Zero-Shot OOD 評価（`P0` 固定, 3 シード）
+
+| 実験フェーズ / 条件 | `overall` 語彙一致 | `eval_1drop` 語彙一致 (vs 旧 L3a `47.8%`) | L3b `bothCured` | L3b `T2Word` | L3b `BOTH_WORDS` (vs 旧 / 対照) |
+|---|---:|---:|---:|---:|---:|
+| **`Cond1_MPC_CQL` / `MPC_H2`** (`beta=1.4`) | **88.8%** (`639/720`, `p=7.369e-14`) | **100.0%** (`180/180`, 全シード100%, `p=5.337e-36`) | **73.1%** (`79/108`) | **65.7%** | **65.7%** (`71/108`, vs 旧 `46.3% p=0.0060`) |
+| **`Cond1_PureQ`** (`beta=0.0` 同一重み) | 同上 | 同上 | 58.3% (`63/108`) | **47.2%** (`p=8.156e-12`) | **47.2%** (`51/108`, vs 旧 `4.6% p=1.658e-13`) |
+| `Cond3_WM_Deaf` / `Cond4_NoWM` | 10.4% / 7.2% | 15.6% / 10.6% (`p<1e-72`) | 44.4% / 35.2% | 2.1% / 2.3% | **0.0%** (`0/108`) / **0.9%** (`1/108`) |
+| `Cond2_Random` | 2.2% (`16/720`) | 1.1% (`2/180`, `p=3.338e-103`) | 29.6% (`32/108`) | 1.4% | **0.0%** (`0/108`) |
+
+#### Exp 2：親台帳 3 段階削減アブレーション（`P0 → P1 → P2`, 3 シード `n=180`）
+
+| 親プロンプト段階 | 親への提供情報 | `Cond1_MPC_CQL` (`eval_1drop`) | シード別 (`42/1024/2027`) | `Deaf` (`eval_word` / `hit`) | `NoWM` (`eval_word` / `hit`) |
+|---|---|---:|---|---:|---:|
+| **`P0_FullLedger`** (Exp 1) | 構造化台帳＋比率ヒント・照合通知 | **100.0%** (`180/180`, `cured 98.9%`) | `100.0 / 100.0 / 100.0` | 15.6% / 70.6% | 10.6% / 65.0% |
+| **`P1_NoHints_RawCounts`** | ヒント全廃・生カウント集計のみ | **95.6%** (`172/180`, `cured 95.0%`) | `96.7 / 90.0 / 100.0` | 4.4% / 73.3% (`p=1.107e-80`) | 2.2% / 83.9% (`p=2.189e-86`) |
+| **`P2_Unstructured_RawWindow`** | 構造化台帳全廃・直近 12 話生文のみ | **100.0%** (`180/180`, `cured 99.4%`) | `100.0 / 100.0 / 100.0` | 7.8% / 74.4% (`p=1.538e-86`) | 7.8% / 71.1% (`p=1.538e-86`) |
+
+- **発見と正直な限界**：同一モデル内でも L3b `Cond1_MPC_H2` (`65.7%`) は `Cond1_PureQ` (`47.2%`) を有意に上回りました（`p=0.0090`）が、シード間分散（`41.7〜91.7%`）があり `seed=1024` では音韻予測誤差が選択を乱して `PureQ (72.2%)` に劣りました（`63.9%`）。また `P1/P2` の `Deaf`・`NoWM` でも独自方言や沈黙により生存的中（`Hit 71〜84%`）自体は成立するため、聴覚と世界モデルは「生き延びる」だけでなく**「親と同じ社会語彙を共有獲得する」ための決定要因**として分離されました。
+
+---
+
 ## 5. 前史と厳密自己監査（Stage 1–5g）
 
 Level 1–3 着手前に実施した固定ルール 3D 環境（`5×5×3`）の監査結果の要約です（詳細：[`docs/rigorous_audit_report.md`](docs/rigorous_audit_report.md)）。
@@ -183,11 +211,11 @@ Level 1–3 着手前に実施した固定ルール 3D 環境（`5×5×3`）の�
 
 ## 6. 率直な限界と今後の課題
 
-1. **親台帳の構造化補助と母語 3 語の非対称性**：4B LLM（`Gemma-4-E4B-it`）の短期文脈制約から、親側は指数減衰集計台帳（`MutualExclusivityLedger` / `DynamicVocalLedger`）と母語 3 語認識を補助に持っています。完全無構造の自由テキスト記憶のみでの発達はまだ実現できていません。
-2. **純粋 `Q` 単独での定着低下・OOD 崩壊**：Level 3a で想像オフ時（`beta=0`）に `94.8% → 47.8%` へ低下し、Level 3b の `PureQ` は Turn 2 で `6.7%` へ崩壊しました。テスト時想像（`WMImg`）を含めても 2 語連続成功は `46.3%` が上限であり、約半数は履歴干渉等で誤ります。
-3. **離散・固定枠の音韻と限定語彙**：音声は 6 音節 one-hot・2 スロット固定長・3 語の名詞的ラベルのみであり、連続音声波形・調音運動・動詞や修飾語の組み合わせ・文法はありません。
-4. **トイ環境と単一動機の制約**：空間は `5×5` / `5×5×3` の離散グリッドで、動機も生存ゲージ回復のみです（Stage 1.5 の Object Permanence や段差登り MSE にも課題あり）。遊び・共同注意・道具操作による自発的語彙拡張は未実装です。
-5. **Stage 1.5 単一シード warm-start 依存**：初期 Stage 3.6 / 5g は単一シード `42` の Stage 1.5 チェックポイントから warm-start しています（Level 1–3 は全シード独立ゼロ初期化で検証済み）。
+1. **L3b 2語連続対話におけるシード分散と反復エラー**：Level 3c で平均 `BOTH_WORDS` は `65.7%`（`PureQ` の Turn 2 も `6.7% → 47.2%`）まで改善しましたが、`seed=42` で Turn 1 と同じ語を繰り返す `switched=False` 例や、`seed=1024` で `MPC_H2 (63.9%) < PureQ (72.2%)` とモデル予測誤差が足を引っ張るケースが残っています。
+2. **無構造親メモリ（`P2` 12 エピソード窓）と親母語保持の限界**：3 語彙（2 音節固定枠）の範囲では `P2` でも `100.0%`・`ParseFail 0/10,190` で成立しましたが、12 話窓外へ稀少語彙が流出する多語彙・長期非定常タスクでは記憶限界に達します。また親側の母語 3 語保持自体は依然として残っています。
+3. **離散・固定枠の音韻と「対象物 × 行為」構成タスクへの未到達**：音声は 6 音節 one-hot・2 スロット固定長・3 語の名詞的ラベルのみであり、対象物×行為の組み合わせ・動詞や修飾語・連続音声波形はまだ扱っていません（次期 Track 2 で設計予定）。
+4. **トイ環境と単一動機の制約**：空間は `5×5` / `5×5×3` の離散グリッドで、動機も生存ゲージ回復のみです（Stage 1.5 の Object Permanence や段差登り MSE にも課題あり）。遊び・道具操作による自発的語彙拡張は未実装です。
+5. **Stage 1.5 単一シード warm-start 依存**：初期 Stage 3.6 / 5g は単一シード `42` の Stage 1.5 チェックポイントから warm-start しています（Level 1–3c は全シード独立ゼロ初期化で検証済み）。
 
 ---
 
@@ -199,6 +227,7 @@ Level 1–3 着手前に実施した固定ルール 3D 環境（`5×5×3`）の�
 | 2 | [`docs/level2_multineed_report.md`](docs/level2_multineed_report.md) | 複数ニーズ同時欠乏 Zero-Shot 2 ターン対話と世界モデル優位性（`p=0.00383`） |
 | 3 | [`docs/level3_first_words_report.md`](docs/level3_first_words_report.md) | 聴覚音素受容＋世界モデル発声想像による 2 音節初語創発と二重解離 |
 | 4 | [`docs/level3b_spoken_multineed_report.md`](docs/level3b_spoken_multineed_report.md) | 完全凍結 Zero-Shot 複数ニーズ 2 語連続対話とテスト時 WM 想像の効果 |
+| 5 | [`docs/level3c_mb_planning_ledger_reduction_report.md`](docs/level3c_mb_planning_ledger_reduction_report.md) | 遅延弱 CQL・`H=2` Beam MPC による OOD 改善（L3a `100%` / L3b `65.7%`）および親台帳削減 `P0→P2` |
 | 参考 | [`docs/rigorous_audit_report.md`](docs/rigorous_audit_report.md) | Stage 1–5g 初期版実験の厳密監査・リーク除去・主張訂正レポート |
 | 参考 | [`docs/level1_v3_multiseed_report.md`](docs/level1_v3_multiseed_report.md) / [`docs/level1_v4_report.md`](docs/level1_v4_report.md) / [`docs/level1_v4b_report.md`](docs/level1_v4b_report.md) | v3 交絡発見から v4 / v4b 漸減改良までの検証経緯 |
 
@@ -223,6 +252,8 @@ python scripts/test_level1_v5_clean_dqn.py
 python scripts/test_level2_multineed_dialog.py
 python scripts/test_level3_phoneme_first_words.py
 python scripts/test_level3b_spoken_multineed_eval.py
+python scripts/test_level3c_world_and_parents.py
+python scripts/test_level3c_latent_planner.py
 ```
 
 ### Step 2：実機実験の再現（要ローカル `llama-server`）
@@ -240,6 +271,11 @@ python scripts/level3_phoneme_first_words.py --episodes 240 --seeds 42,1024,2027
 # Level 3b（Level 3a 最終チェックポイント完全凍結での Zero-Shot 2語対話評価）
 python scripts/level3b_spoken_multineed_eval.py --episodes 36 --seeds 42,1024,2027
 
+# Level 3c（Pilot v3 / Exp 1 OOD評価 / Exp 2 親台帳削減 P1・P2）
+python scripts/level3c_experiment.py --mode pilot --seeds 42 --out results/level3c_pilot_v3_results.json
+python scripts/level3c_experiment.py --mode exp1 --seeds 42,1024,2027 --out results/level3c_exp1_results.json
+python scripts/level3c_experiment.py --mode exp2 --seeds 42,1024,2027 --out results/level3c_exp2_results.json
+
 # 前史：Stage 1–5g 厳密監査パイプライン
 python scripts/rigorous_audit.py --phase stage36_multiseed
 python scripts/rigorous_audit.py --phase stage4e_clean
@@ -252,9 +288,9 @@ python scripts/rigorous_audit.py --phase stage5g_echo_ablation
 
 ```text
 .
-├── scripts/        # Stage 1-5g / 厳密監査 / Level 1(v1-v5) / Level 2 / Level 3a・3b ＋ 各ユニットテスト
+├── scripts/        # Stage 1-5g / 厳密監査 / Level 1(v1-v5) / Level 2 / Level 3a・3b・3c ＋ 各ユニットテスト
 ├── results/        # 各実験の生 JSON 集計結果と実行ログ（*.pt チェックポイントは .gitignore 除外）
-├── docs/           # 監査レポートおよび Level 1–3b の詳細分析レポート（日本語）
+├── docs/           # 監査レポートおよび Level 1–3c の詳細分析レポート（日本語）
 ├── requirements.txt
 └── LICENSE         # MIT License
 ```

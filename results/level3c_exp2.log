@@ -1,0 +1,222 @@
+[SYS] Windows sleep inhibition enabled for Level 3c run.
+[L3c Pre-social seed=42 wm REUSED] {'seed': 42, 'reused_ckpt': 'level3c_presocial_seed42_wm.pt', 'immediate_eval_eat_rate': 82.0, 'delayed_eval_eat_rate': 100.0, 'vocal_wm_1step_out_of_6': 6, 'vocal_wm_2step_out_of_6': 6, 'rehearsal_len': 469}
+[L3c Pre-social seed=42 deaf REUSED] {'seed': 42, 'reused_ckpt': 'level3c_presocial_seed42_deaf.pt', 'immediate_eval_eat_rate': 83.0, 'delayed_eval_eat_rate': 99.0, 'vocal_wm_1step_out_of_6': 0, 'vocal_wm_2step_out_of_6': 0, 'rehearsal_len': 388}
+[L3c Pre-social seed=42 nowm REUSED] {'seed': 42, 'reused_ckpt': 'level3c_presocial_seed42_nowm.pt', 'immediate_eval_eat_rate': 89.0, 'delayed_eval_eat_rate': 93.0, 'vocal_wm_1step_out_of_6': 0, 'vocal_wm_2step_out_of_6': 0, 'rehearsal_len': 400}
+[L3c Pre-social seed=1024 wm REUSED] {'seed': 1024, 'reused_ckpt': 'level3c_presocial_seed1024_wm.pt', 'immediate_eval_eat_rate': 87.0, 'delayed_eval_eat_rate': 94.0, 'vocal_wm_1step_out_of_6': 6, 'vocal_wm_2step_out_of_6': 6, 'rehearsal_len': 485}
+[L3c Pre-social seed=1024 deaf REUSED] {'seed': 1024, 'reused_ckpt': 'level3c_presocial_seed1024_deaf.pt', 'immediate_eval_eat_rate': 73.0, 'delayed_eval_eat_rate': 96.0, 'vocal_wm_1step_out_of_6': 0, 'vocal_wm_2step_out_of_6': 0, 'rehearsal_len': 475}
+[L3c Pre-social seed=1024 nowm REUSED] {'seed': 1024, 'reused_ckpt': 'level3c_presocial_seed1024_nowm.pt', 'immediate_eval_eat_rate': 76.0, 'delayed_eval_eat_rate': 89.0, 'vocal_wm_1step_out_of_6': 0, 'vocal_wm_2step_out_of_6': 0, 'rehearsal_len': 478}
+[L3c Pre-social seed=2027 wm REUSED] {'seed': 2027, 'reused_ckpt': 'level3c_presocial_seed2027_wm.pt', 'immediate_eval_eat_rate': 82.0, 'delayed_eval_eat_rate': 93.0, 'vocal_wm_1step_out_of_6': 6, 'vocal_wm_2step_out_of_6': 6, 'rehearsal_len': 547}
+[L3c Pre-social seed=2027 deaf REUSED] {'seed': 2027, 'reused_ckpt': 'level3c_presocial_seed2027_deaf.pt', 'immediate_eval_eat_rate': 84.0, 'delayed_eval_eat_rate': 100.0, 'vocal_wm_1step_out_of_6': 0, 'vocal_wm_2step_out_of_6': 0, 'rehearsal_len': 355}
+[L3c Pre-social seed=2027 nowm REUSED] {'seed': 2027, 'reused_ckpt': 'level3c_presocial_seed2027_nowm.pt', 'immediate_eval_eat_rate': 88.0, 'delayed_eval_eat_rate': 94.0, 'vocal_wm_1step_out_of_6': 0, 'vocal_wm_2step_out_of_6': 0, 'rehearsal_len': 510}
+  [LLM-L3c] Gemma-4-E4B-it (-c 3072) ready in 9.6s
+
+=== [L3c-L3a seed=42 P1] P1__Cond1_MPC_CQL (mode=wm, n=240, words=['pa-lo', 'mo-sa', 'nu-te']) ===
+  [CleanRehearsal] kept 253/469 pure transitions.
+  [s=42 P1 P1__Cond1_MPC_CQL ep=30/240 (scaffold_2drop, beta=1.80) 56.4s] WordMatch=9/30 | 1stHit=16/30 | cured=18/30
+  [s=42 P1 P1__Cond1_MPC_CQL ep=60/240 (scaffold_2drop, beta=1.80) 106.3s] WordMatch=28/30 | 1stHit=28/30 | cured=28/30
+  [s=42 P1 P1__Cond1_MPC_CQL ep=90/240 (scaffold_2drop, beta=1.80) 153.8s] WordMatch=30/30 | 1stHit=30/30 | cured=29/30
+  [s=42 P1 P1__Cond1_MPC_CQL ep=120/240 (prob_fade, beta=1.31) 202.6s] WordMatch=30/30 | 1stHit=30/30 | cured=26/30
+  [s=42 P1 P1__Cond1_MPC_CQL ep=150/240 (prob_fade, beta=0.81) 250.8s] WordMatch=29/30 | 1stHit=29/30 | cured=26/30
+  [s=42 P1 P1__Cond1_MPC_CQL ep=180/240 (prob_fade, beta=0.30) 299.5s] WordMatch=30/30 | 1stHit=30/30 | cured=28/30
+  [s=42 P1 P1__Cond1_MPC_CQL ep=210/240 (eval_1drop, beta=0.00) 348.0s] WordMatch=29/30 | 1stHit=30/30 | cured=27/30
+  [s=42 P1 P1__Cond1_MPC_CQL ep=240/240 (eval_1drop, beta=0.00) 395.7s] WordMatch=29/30 | 1stHit=30/30 | cured=27/30
+
+=== [L3c-L3a seed=42 P1] P1__Cond3_WM_Deaf (mode=deaf, n=240, words=['pa-lo', 'mo-sa', 'nu-te']) ===
+  [CleanRehearsal] kept 187/388 pure transitions.
+  [s=42 P1 P1__Cond3_WM_Deaf ep=30/240 (scaffold_2drop, beta=1.80) 58.1s] WordMatch=0/30 | 1stHit=11/30 | cured=14/30
+  [s=42 P1 P1__Cond3_WM_Deaf ep=60/240 (scaffold_2drop, beta=1.80) 117.3s] WordMatch=0/30 | 1stHit=11/30 | cured=14/30
+  [s=42 P1 P1__Cond3_WM_Deaf ep=90/240 (scaffold_2drop, beta=1.80) 172.6s] WordMatch=1/30 | 1stHit=13/30 | cured=16/30
+  [s=42 P1 P1__Cond3_WM_Deaf ep=120/240 (prob_fade, beta=1.31) 225.2s] WordMatch=3/30 | 1stHit=15/30 | cured=18/30
+  [s=42 P1 P1__Cond3_WM_Deaf ep=150/240 (prob_fade, beta=0.81) 275.7s] WordMatch=3/30 | 1stHit=15/30 | cured=20/30
+  [s=42 P1 P1__Cond3_WM_Deaf ep=180/240 (prob_fade, beta=0.30) 323.1s] WordMatch=4/30 | 1stHit=18/30 | cured=17/30
+  [s=42 P1 P1__Cond3_WM_Deaf ep=210/240 (eval_1drop, beta=0.00) 367.4s] WordMatch=0/30 | 1stHit=23/30 | cured=22/30
+  [s=42 P1 P1__Cond3_WM_Deaf ep=240/240 (eval_1drop, beta=0.00) 412.5s] WordMatch=1/30 | 1stHit=25/30 | cured=25/30
+
+=== [L3c-L3a seed=42 P1] P1__Cond4_NoWM (mode=nowm, n=240, words=['pa-lo', 'mo-sa', 'nu-te']) ===
+  [CleanRehearsal] kept 198/400 pure transitions.
+  [s=42 P1 P1__Cond4_NoWM ep=30/240 (scaffold_2drop, beta=1.80) 49.5s] WordMatch=0/30 | 1stHit=11/30 | cured=17/30
+  [s=42 P1 P1__Cond4_NoWM ep=60/240 (scaffold_2drop, beta=1.80) 100.8s] WordMatch=0/30 | 1stHit=12/30 | cured=16/30
+  [s=42 P1 P1__Cond4_NoWM ep=90/240 (scaffold_2drop, beta=1.80) 150.9s] WordMatch=2/30 | 1stHit=15/30 | cured=17/30
+  [s=42 P1 P1__Cond4_NoWM ep=120/240 (prob_fade, beta=1.31) 193.4s] WordMatch=0/30 | 1stHit=20/30 | cured=19/30
+  [s=42 P1 P1__Cond4_NoWM ep=150/240 (prob_fade, beta=0.81) 237.9s] WordMatch=0/30 | 1stHit=17/30 | cured=18/30
+  [s=42 P1 P1__Cond4_NoWM ep=180/240 (prob_fade, beta=0.30) 277.2s] WordMatch=0/30 | 1stHit=26/30 | cured=26/30
+  [s=42 P1 P1__Cond4_NoWM ep=210/240 (eval_1drop, beta=0.00) 315.5s] WordMatch=0/30 | 1stHit=29/30 | cured=29/30
+  [s=42 P1 P1__Cond4_NoWM ep=240/240 (eval_1drop, beta=0.00) 354.5s] WordMatch=0/30 | 1stHit=27/30 | cured=27/30
+
+=== [L3c-L3a seed=42 P2] P2__Cond1_MPC_CQL (mode=wm, n=240, words=['pa-lo', 'mo-sa', 'nu-te']) ===
+  [CleanRehearsal] kept 253/469 pure transitions.
+  [s=42 P2 P2__Cond1_MPC_CQL ep=30/240 (scaffold_2drop, beta=1.80) 69.2s] WordMatch=10/30 | 1stHit=17/30 | cured=16/30
+  [s=42 P2 P2__Cond1_MPC_CQL ep=60/240 (scaffold_2drop, beta=1.80) 128.8s] WordMatch=28/30 | 1stHit=28/30 | cured=28/30
+  [s=42 P2 P2__Cond1_MPC_CQL ep=90/240 (scaffold_2drop, beta=1.80) 188.8s] WordMatch=30/30 | 1stHit=30/30 | cured=28/30
+  [s=42 P2 P2__Cond1_MPC_CQL ep=120/240 (prob_fade, beta=1.31) 250.7s] WordMatch=30/30 | 1stHit=30/30 | cured=27/30
+  [s=42 P2 P2__Cond1_MPC_CQL ep=150/240 (prob_fade, beta=0.81) 317.4s] WordMatch=30/30 | 1stHit=30/30 | cured=24/30
+  [s=42 P2 P2__Cond1_MPC_CQL ep=180/240 (prob_fade, beta=0.30) 381.7s] WordMatch=30/30 | 1stHit=30/30 | cured=30/30
+  [s=42 P2 P2__Cond1_MPC_CQL ep=210/240 (eval_1drop, beta=0.00) 438.5s] WordMatch=30/30 | 1stHit=30/30 | cured=30/30
+  [s=42 P2 P2__Cond1_MPC_CQL ep=240/240 (eval_1drop, beta=0.00) 495.6s] WordMatch=30/30 | 1stHit=30/30 | cured=30/30
+
+=== [L3c-L3a seed=42 P2] P2__Cond3_WM_Deaf (mode=deaf, n=240, words=['pa-lo', 'mo-sa', 'nu-te']) ===
+  [CleanRehearsal] kept 187/388 pure transitions.
+  [s=42 P2 P2__Cond3_WM_Deaf ep=30/240 (scaffold_2drop, beta=1.80) 70.1s] WordMatch=0/30 | 1stHit=9/30 | cured=19/30
+  [s=42 P2 P2__Cond3_WM_Deaf ep=60/240 (scaffold_2drop, beta=1.80) 146.3s] WordMatch=1/30 | 1stHit=12/30 | cured=19/30
+  [s=42 P2 P2__Cond3_WM_Deaf ep=90/240 (scaffold_2drop, beta=1.80) 226.5s] WordMatch=2/30 | 1stHit=9/30 | cured=14/30
+  [s=42 P2 P2__Cond3_WM_Deaf ep=120/240 (prob_fade, beta=1.31) 290.5s] WordMatch=1/30 | 1stHit=17/30 | cured=20/30
+  [s=42 P2 P2__Cond3_WM_Deaf ep=150/240 (prob_fade, beta=0.81) 352.7s] WordMatch=5/30 | 1stHit=15/30 | cured=14/30
+  [s=42 P2 P2__Cond3_WM_Deaf ep=180/240 (prob_fade, beta=0.30) 408.4s] WordMatch=2/30 | 1stHit=18/30 | cured=19/30
+  [s=42 P2 P2__Cond3_WM_Deaf ep=210/240 (eval_1drop, beta=0.00) 464.8s] WordMatch=2/30 | 1stHit=20/30 | cured=20/30
+  [s=42 P2 P2__Cond3_WM_Deaf ep=240/240 (eval_1drop, beta=0.00) 520.3s] WordMatch=3/30 | 1stHit=18/30 | cured=18/30
+
+=== [L3c-L3a seed=42 P2] P2__Cond4_NoWM (mode=nowm, n=240, words=['pa-lo', 'mo-sa', 'nu-te']) ===
+  [CleanRehearsal] kept 198/400 pure transitions.
+  [s=42 P2 P2__Cond4_NoWM ep=30/240 (scaffold_2drop, beta=1.80) 60.0s] WordMatch=2/30 | 1stHit=12/30 | cured=21/30
+  [s=42 P2 P2__Cond4_NoWM ep=60/240 (scaffold_2drop, beta=1.80) 133.1s] WordMatch=1/30 | 1stHit=9/30 | cured=14/30
+  [s=42 P2 P2__Cond4_NoWM ep=90/240 (scaffold_2drop, beta=1.80) 202.3s] WordMatch=2/30 | 1stHit=16/30 | cured=18/30
+  [s=42 P2 P2__Cond4_NoWM ep=120/240 (prob_fade, beta=1.31) 258.2s] WordMatch=1/30 | 1stHit=21/30 | cured=22/30
+  [s=42 P2 P2__Cond4_NoWM ep=150/240 (prob_fade, beta=0.81) 312.0s] WordMatch=3/30 | 1stHit=21/30 | cured=23/30
+  [s=42 P2 P2__Cond4_NoWM ep=180/240 (prob_fade, beta=0.30) 363.8s] WordMatch=2/30 | 1stHit=26/30 | cured=24/30
+  [s=42 P2 P2__Cond4_NoWM ep=210/240 (eval_1drop, beta=0.00) 413.1s] WordMatch=3/30 | 1stHit=24/30 | cured=24/30
+  [s=42 P2 P2__Cond4_NoWM ep=240/240 (eval_1drop, beta=0.00) 464.7s] WordMatch=4/30 | 1stHit=24/30 | cured=23/30
+  [LLM] Gemma-4-E4B-it server stopped (VRAM freed).
+  [LLM-L3c] Gemma-4-E4B-it (-c 3072) ready in 9.6s
+
+=== [L3c-L3a seed=1024 P1] P1__Cond1_MPC_CQL (mode=wm, n=240, words=['sa-te', 'nu-mo', 'pa-lo']) ===
+  [CleanRehearsal] kept 270/485 pure transitions.
+  [s=1024 P1 P1__Cond1_MPC_CQL ep=30/240 (scaffold_2drop, beta=1.80) 58.4s] WordMatch=5/30 | 1stHit=12/30 | cured=18/30
+  [s=1024 P1 P1__Cond1_MPC_CQL ep=60/240 (scaffold_2drop, beta=1.80) 112.3s] WordMatch=21/30 | 1stHit=26/30 | cured=22/30
+  [s=1024 P1 P1__Cond1_MPC_CQL ep=90/240 (scaffold_2drop, beta=1.80) 161.4s] WordMatch=28/30 | 1stHit=28/30 | cured=28/30
+  [s=1024 P1 P1__Cond1_MPC_CQL ep=120/240 (prob_fade, beta=1.31) 214.0s] WordMatch=28/30 | 1stHit=26/30 | cured=24/30
+  [s=1024 P1 P1__Cond1_MPC_CQL ep=150/240 (prob_fade, beta=0.81) 264.1s] WordMatch=28/30 | 1stHit=28/30 | cured=27/30
+  [s=1024 P1 P1__Cond1_MPC_CQL ep=180/240 (prob_fade, beta=0.30) 312.8s] WordMatch=30/30 | 1stHit=30/30 | cured=30/30
+  [s=1024 P1 P1__Cond1_MPC_CQL ep=210/240 (eval_1drop, beta=0.00) 360.6s] WordMatch=29/30 | 1stHit=30/30 | cured=29/30
+  [s=1024 P1 P1__Cond1_MPC_CQL ep=240/240 (eval_1drop, beta=0.00) 407.8s] WordMatch=25/30 | 1stHit=30/30 | cured=29/30
+
+=== [L3c-L3a seed=1024 P1] P1__Cond3_WM_Deaf (mode=deaf, n=240, words=['sa-te', 'nu-mo', 'pa-lo']) ===
+  [CleanRehearsal] kept 253/475 pure transitions.
+  [s=1024 P1 P1__Cond3_WM_Deaf ep=30/240 (scaffold_2drop, beta=1.80) 56.9s] WordMatch=0/30 | 1stHit=12/30 | cured=16/30
+  [s=1024 P1 P1__Cond3_WM_Deaf ep=60/240 (scaffold_2drop, beta=1.80) 114.1s] WordMatch=2/30 | 1stHit=15/30 | cured=17/30
+  [s=1024 P1 P1__Cond3_WM_Deaf ep=90/240 (scaffold_2drop, beta=1.80) 172.7s] WordMatch=1/30 | 1stHit=11/30 | cured=12/30
+  [s=1024 P1 P1__Cond3_WM_Deaf ep=120/240 (prob_fade, beta=1.31) 229.9s] WordMatch=4/30 | 1stHit=11/30 | cured=16/30
+  [s=1024 P1 P1__Cond3_WM_Deaf ep=150/240 (prob_fade, beta=0.81) 281.6s] WordMatch=1/30 | 1stHit=15/30 | cured=18/30
+  [s=1024 P1 P1__Cond3_WM_Deaf ep=180/240 (prob_fade, beta=0.30) 329.2s] WordMatch=2/30 | 1stHit=13/30 | cured=15/30
+  [s=1024 P1 P1__Cond3_WM_Deaf ep=210/240 (eval_1drop, beta=0.00) 374.7s] WordMatch=4/30 | 1stHit=17/30 | cured=16/30
+  [s=1024 P1 P1__Cond3_WM_Deaf ep=240/240 (eval_1drop, beta=0.00) 419.6s] WordMatch=3/30 | 1stHit=18/30 | cured=18/30
+
+=== [L3c-L3a seed=1024 P1] P1__Cond4_NoWM (mode=nowm, n=240, words=['sa-te', 'nu-mo', 'pa-lo']) ===
+  [CleanRehearsal] kept 257/478 pure transitions.
+  [s=1024 P1 P1__Cond4_NoWM ep=30/240 (scaffold_2drop, beta=1.80) 49.1s] WordMatch=1/30 | 1stHit=10/30 | cured=17/30
+  [s=1024 P1 P1__Cond4_NoWM ep=60/240 (scaffold_2drop, beta=1.80) 101.5s] WordMatch=0/30 | 1stHit=12/30 | cured=11/30
+  [s=1024 P1 P1__Cond4_NoWM ep=90/240 (scaffold_2drop, beta=1.80) 152.4s] WordMatch=1/30 | 1stHit=15/30 | cured=13/30
+  [s=1024 P1 P1__Cond4_NoWM ep=120/240 (prob_fade, beta=1.31) 194.8s] WordMatch=0/30 | 1stHit=23/30 | cured=24/30
+  [s=1024 P1 P1__Cond4_NoWM ep=150/240 (prob_fade, beta=0.81) 240.0s] WordMatch=3/30 | 1stHit=18/30 | cured=22/30
+  [s=1024 P1 P1__Cond4_NoWM ep=180/240 (prob_fade, beta=0.30) 280.9s] WordMatch=0/30 | 1stHit=19/30 | cured=18/30
+  [s=1024 P1 P1__Cond4_NoWM ep=210/240 (eval_1drop, beta=0.00) 319.9s] WordMatch=2/30 | 1stHit=21/30 | cured=21/30
+  [s=1024 P1 P1__Cond4_NoWM ep=240/240 (eval_1drop, beta=0.00) 358.6s] WordMatch=2/30 | 1stHit=18/30 | cured=17/30
+
+=== [L3c-L3a seed=1024 P2] P2__Cond1_MPC_CQL (mode=wm, n=240, words=['sa-te', 'nu-mo', 'pa-lo']) ===
+  [CleanRehearsal] kept 270/485 pure transitions.
+  [s=1024 P2 P2__Cond1_MPC_CQL ep=30/240 (scaffold_2drop, beta=1.80) 73.8s] WordMatch=2/30 | 1stHit=10/30 | cured=9/30
+  [s=1024 P2 P2__Cond1_MPC_CQL ep=60/240 (scaffold_2drop, beta=1.80) 138.6s] WordMatch=23/30 | 1stHit=25/30 | cured=27/30
+  [s=1024 P2 P2__Cond1_MPC_CQL ep=90/240 (scaffold_2drop, beta=1.80) 201.8s] WordMatch=28/30 | 1stHit=28/30 | cured=24/30
+  [s=1024 P2 P2__Cond1_MPC_CQL ep=120/240 (prob_fade, beta=1.31) 259.9s] WordMatch=30/30 | 1stHit=30/30 | cured=30/30
+  [s=1024 P2 P2__Cond1_MPC_CQL ep=150/240 (prob_fade, beta=0.81) 319.5s] WordMatch=30/30 | 1stHit=30/30 | cured=28/30
+  [s=1024 P2 P2__Cond1_MPC_CQL ep=180/240 (prob_fade, beta=0.30) 378.3s] WordMatch=30/30 | 1stHit=30/30 | cured=28/30
+  [s=1024 P2 P2__Cond1_MPC_CQL ep=210/240 (eval_1drop, beta=0.00) 437.1s] WordMatch=30/30 | 1stHit=30/30 | cured=30/30
+  [s=1024 P2 P2__Cond1_MPC_CQL ep=240/240 (eval_1drop, beta=0.00) 495.2s] WordMatch=30/30 | 1stHit=30/30 | cured=30/30
+
+=== [L3c-L3a seed=1024 P2] P2__Cond3_WM_Deaf (mode=deaf, n=240, words=['sa-te', 'nu-mo', 'pa-lo']) ===
+  [CleanRehearsal] kept 253/475 pure transitions.
+  [s=1024 P2 P2__Cond3_WM_Deaf ep=30/240 (scaffold_2drop, beta=1.80) 68.7s] WordMatch=1/30 | 1stHit=10/30 | cured=16/30
+  [s=1024 P2 P2__Cond3_WM_Deaf ep=60/240 (scaffold_2drop, beta=1.80) 148.3s] WordMatch=1/30 | 1stHit=10/30 | cured=15/30
+  [s=1024 P2 P2__Cond3_WM_Deaf ep=90/240 (scaffold_2drop, beta=1.80) 223.5s] WordMatch=0/30 | 1stHit=14/30 | cured=19/30
+  [s=1024 P2 P2__Cond3_WM_Deaf ep=120/240 (prob_fade, beta=1.31) 290.5s] WordMatch=2/30 | 1stHit=16/30 | cured=22/30
+  [s=1024 P2 P2__Cond3_WM_Deaf ep=150/240 (prob_fade, beta=0.81) 354.0s] WordMatch=3/30 | 1stHit=20/30 | cured=20/30
+  [s=1024 P2 P2__Cond3_WM_Deaf ep=180/240 (prob_fade, beta=0.30) 411.4s] WordMatch=0/30 | 1stHit=20/30 | cured=21/30
+  [s=1024 P2 P2__Cond3_WM_Deaf ep=210/240 (eval_1drop, beta=0.00) 464.8s] WordMatch=3/30 | 1stHit=22/30 | cured=22/30
+  [s=1024 P2 P2__Cond3_WM_Deaf ep=240/240 (eval_1drop, beta=0.00) 517.6s] WordMatch=2/30 | 1stHit=21/30 | cured=21/30
+
+=== [L3c-L3a seed=1024 P2] P2__Cond4_NoWM (mode=nowm, n=240, words=['sa-te', 'nu-mo', 'pa-lo']) ===
+  [CleanRehearsal] kept 257/478 pure transitions.
+  [s=1024 P2 P2__Cond4_NoWM ep=30/240 (scaffold_2drop, beta=1.80) 61.2s] WordMatch=4/30 | 1stHit=11/30 | cured=18/30
+  [s=1024 P2 P2__Cond4_NoWM ep=60/240 (scaffold_2drop, beta=1.80) 135.3s] WordMatch=1/30 | 1stHit=7/30 | cured=14/30
+  [s=1024 P2 P2__Cond4_NoWM ep=90/240 (scaffold_2drop, beta=1.80) 206.1s] WordMatch=4/30 | 1stHit=9/30 | cured=17/30
+  [s=1024 P2 P2__Cond4_NoWM ep=120/240 (prob_fade, beta=1.31) 268.1s] WordMatch=5/30 | 1stHit=15/30 | cured=15/30
+  [s=1024 P2 P2__Cond4_NoWM ep=150/240 (prob_fade, beta=0.81) 325.5s] WordMatch=7/30 | 1stHit=17/30 | cured=17/30
+  [s=1024 P2 P2__Cond4_NoWM ep=180/240 (prob_fade, beta=0.30) 381.2s] WordMatch=5/30 | 1stHit=14/30 | cured=16/30
+  [s=1024 P2 P2__Cond4_NoWM ep=210/240 (eval_1drop, beta=0.00) 432.0s] WordMatch=3/30 | 1stHit=14/30 | cured=14/30
+  [s=1024 P2 P2__Cond4_NoWM ep=240/240 (eval_1drop, beta=0.00) 490.8s] WordMatch=4/30 | 1stHit=17/30 | cured=16/30
+  [LLM] Gemma-4-E4B-it server stopped (VRAM freed).
+  [LLM-L3c] Gemma-4-E4B-it (-c 3072) ready in 9.6s
+
+=== [L3c-L3a seed=2027 P1] P1__Cond1_MPC_CQL (mode=wm, n=240, words=['sa-mo', 'lo-pa', 'nu-te']) ===
+  [CleanRehearsal] kept 326/547 pure transitions.
+  [s=2027 P1 P1__Cond1_MPC_CQL ep=30/240 (scaffold_2drop, beta=1.80) 59.1s] WordMatch=8/30 | 1stHit=13/30 | cured=15/30
+  [s=2027 P1 P1__Cond1_MPC_CQL ep=60/240 (scaffold_2drop, beta=1.80) 113.5s] WordMatch=24/30 | 1stHit=26/30 | cured=21/30
+  [s=2027 P1 P1__Cond1_MPC_CQL ep=90/240 (scaffold_2drop, beta=1.80) 163.3s] WordMatch=29/30 | 1stHit=30/30 | cured=28/30
+  [s=2027 P1 P1__Cond1_MPC_CQL ep=120/240 (prob_fade, beta=1.31) 213.3s] WordMatch=29/30 | 1stHit=29/30 | cured=28/30
+  [s=2027 P1 P1__Cond1_MPC_CQL ep=150/240 (prob_fade, beta=0.81) 262.7s] WordMatch=30/30 | 1stHit=30/30 | cured=30/30
+  [s=2027 P1 P1__Cond1_MPC_CQL ep=180/240 (prob_fade, beta=0.30) 311.0s] WordMatch=30/30 | 1stHit=30/30 | cured=30/30
+  [s=2027 P1 P1__Cond1_MPC_CQL ep=210/240 (eval_1drop, beta=0.00) 358.4s] WordMatch=30/30 | 1stHit=30/30 | cured=30/30
+  [s=2027 P1 P1__Cond1_MPC_CQL ep=240/240 (eval_1drop, beta=0.00) 405.8s] WordMatch=30/30 | 1stHit=30/30 | cured=29/30
+
+=== [L3c-L3a seed=2027 P1] P1__Cond3_WM_Deaf (mode=deaf, n=240, words=['sa-mo', 'lo-pa', 'nu-te']) ===
+  [CleanRehearsal] kept 165/355 pure transitions.
+  [s=2027 P1 P1__Cond3_WM_Deaf ep=30/240 (scaffold_2drop, beta=1.80) 59.0s] WordMatch=0/30 | 1stHit=6/30 | cured=9/30
+  [s=2027 P1 P1__Cond3_WM_Deaf ep=60/240 (scaffold_2drop, beta=1.80) 117.6s] WordMatch=1/30 | 1stHit=9/30 | cured=13/30
+  [s=2027 P1 P1__Cond3_WM_Deaf ep=90/240 (scaffold_2drop, beta=1.80) 175.5s] WordMatch=1/30 | 1stHit=11/30 | cured=14/30
+  [s=2027 P1 P1__Cond3_WM_Deaf ep=120/240 (prob_fade, beta=1.31) 229.3s] WordMatch=0/30 | 1stHit=11/30 | cured=16/30
+  [s=2027 P1 P1__Cond3_WM_Deaf ep=150/240 (prob_fade, beta=0.81) 278.7s] WordMatch=1/30 | 1stHit=16/30 | cured=18/30
+  [s=2027 P1 P1__Cond3_WM_Deaf ep=180/240 (prob_fade, beta=0.30) 325.1s] WordMatch=1/30 | 1stHit=17/30 | cured=17/30
+  [s=2027 P1 P1__Cond3_WM_Deaf ep=210/240 (eval_1drop, beta=0.00) 371.2s] WordMatch=0/30 | 1stHit=21/30 | cured=21/30
+  [s=2027 P1 P1__Cond3_WM_Deaf ep=240/240 (eval_1drop, beta=0.00) 416.7s] WordMatch=0/30 | 1stHit=28/30 | cured=28/30
+
+=== [L3c-L3a seed=2027 P1] P1__Cond4_NoWM (mode=nowm, n=240, words=['sa-mo', 'lo-pa', 'nu-te']) ===
+  [CleanRehearsal] kept 288/510 pure transitions.
+  [s=2027 P1 P1__Cond4_NoWM ep=30/240 (scaffold_2drop, beta=1.80) 48.0s] WordMatch=0/30 | 1stHit=13/30 | cured=20/30
+  [s=2027 P1 P1__Cond4_NoWM ep=60/240 (scaffold_2drop, beta=1.80) 98.1s] WordMatch=0/30 | 1stHit=15/30 | cured=20/30
+  [s=2027 P1 P1__Cond4_NoWM ep=90/240 (scaffold_2drop, beta=1.80) 144.0s] WordMatch=0/30 | 1stHit=19/30 | cured=22/30
+  [s=2027 P1 P1__Cond4_NoWM ep=120/240 (prob_fade, beta=1.31) 186.7s] WordMatch=0/30 | 1stHit=22/30 | cured=21/30
+  [s=2027 P1 P1__Cond4_NoWM ep=150/240 (prob_fade, beta=0.81) 228.2s] WordMatch=0/30 | 1stHit=18/30 | cured=17/30
+  [s=2027 P1 P1__Cond4_NoWM ep=180/240 (prob_fade, beta=0.30) 269.5s] WordMatch=0/30 | 1stHit=23/30 | cured=24/30
+  [s=2027 P1 P1__Cond4_NoWM ep=210/240 (eval_1drop, beta=0.00) 307.9s] WordMatch=0/30 | 1stHit=28/30 | cured=28/30
+  [s=2027 P1 P1__Cond4_NoWM ep=240/240 (eval_1drop, beta=0.00) 346.4s] WordMatch=0/30 | 1stHit=28/30 | cured=25/30
+
+=== [L3c-L3a seed=2027 P2] P2__Cond1_MPC_CQL (mode=wm, n=240, words=['sa-mo', 'lo-pa', 'nu-te']) ===
+  [CleanRehearsal] kept 326/547 pure transitions.
+  [s=2027 P2 P2__Cond1_MPC_CQL ep=30/240 (scaffold_2drop, beta=1.80) 64.3s] WordMatch=8/30 | 1stHit=19/30 | cured=24/30
+  [s=2027 P2 P2__Cond1_MPC_CQL ep=60/240 (scaffold_2drop, beta=1.80) 124.1s] WordMatch=29/30 | 1stHit=29/30 | cured=28/30
+  [s=2027 P2 P2__Cond1_MPC_CQL ep=90/240 (scaffold_2drop, beta=1.80) 181.2s] WordMatch=30/30 | 1stHit=30/30 | cured=30/30
+  [s=2027 P2 P2__Cond1_MPC_CQL ep=120/240 (prob_fade, beta=1.31) 242.1s] WordMatch=30/30 | 1stHit=30/30 | cured=28/30
+  [s=2027 P2 P2__Cond1_MPC_CQL ep=150/240 (prob_fade, beta=0.81) 304.8s] WordMatch=30/30 | 1stHit=30/30 | cured=30/30
+  [s=2027 P2 P2__Cond1_MPC_CQL ep=180/240 (prob_fade, beta=0.30) 365.4s] WordMatch=30/30 | 1stHit=30/30 | cured=30/30
+  [s=2027 P2 P2__Cond1_MPC_CQL ep=210/240 (eval_1drop, beta=0.00) 420.7s] WordMatch=30/30 | 1stHit=30/30 | cured=29/30
+  [s=2027 P2 P2__Cond1_MPC_CQL ep=240/240 (eval_1drop, beta=0.00) 480.0s] WordMatch=30/30 | 1stHit=30/30 | cured=30/30
+
+=== [L3c-L3a seed=2027 P2] P2__Cond3_WM_Deaf (mode=deaf, n=240, words=['sa-mo', 'lo-pa', 'nu-te']) ===
+  [CleanRehearsal] kept 165/355 pure transitions.
+  [s=2027 P2 P2__Cond3_WM_Deaf ep=30/240 (scaffold_2drop, beta=1.80) 69.9s] WordMatch=0/30 | 1stHit=12/30 | cured=14/30
+  [s=2027 P2 P2__Cond3_WM_Deaf ep=60/240 (scaffold_2drop, beta=1.80) 147.5s] WordMatch=1/30 | 1stHit=11/30 | cured=17/30
+  [s=2027 P2 P2__Cond3_WM_Deaf ep=90/240 (scaffold_2drop, beta=1.80) 222.3s] WordMatch=2/30 | 1stHit=11/30 | cured=17/30
+  [s=2027 P2 P2__Cond3_WM_Deaf ep=120/240 (prob_fade, beta=1.31) 295.3s] WordMatch=0/30 | 1stHit=12/30 | cured=18/30
+  [s=2027 P2 P2__Cond3_WM_Deaf ep=150/240 (prob_fade, beta=0.81) 354.0s] WordMatch=2/30 | 1stHit=24/30 | cured=25/30
+  [s=2027 P2 P2__Cond3_WM_Deaf ep=180/240 (prob_fade, beta=0.30) 410.2s] WordMatch=4/30 | 1stHit=23/30 | cured=23/30
+  [s=2027 P2 P2__Cond3_WM_Deaf ep=210/240 (eval_1drop, beta=0.00) 468.1s] WordMatch=3/30 | 1stHit=27/30 | cured=27/30
+  [s=2027 P2 P2__Cond3_WM_Deaf ep=240/240 (eval_1drop, beta=0.00) 527.3s] WordMatch=1/30 | 1stHit=26/30 | cured=26/30
+
+=== [L3c-L3a seed=2027 P2] P2__Cond4_NoWM (mode=nowm, n=240, words=['sa-mo', 'lo-pa', 'nu-te']) ===
+  [CleanRehearsal] kept 288/510 pure transitions.
+  [s=2027 P2 P2__Cond4_NoWM ep=30/240 (scaffold_2drop, beta=1.80) 67.0s] WordMatch=0/30 | 1stHit=7/30 | cured=19/30
+  [s=2027 P2 P2__Cond4_NoWM ep=60/240 (scaffold_2drop, beta=1.80) 136.7s] WordMatch=0/30 | 1stHit=11/30 | cured=18/30
+  [s=2027 P2 P2__Cond4_NoWM ep=90/240 (scaffold_2drop, beta=1.80) 211.2s] WordMatch=0/30 | 1stHit=9/30 | cured=13/30
+  [s=2027 P2 P2__Cond4_NoWM ep=120/240 (prob_fade, beta=1.31) 273.8s] WordMatch=0/30 | 1stHit=14/30 | cured=18/30
+  [s=2027 P2 P2__Cond4_NoWM ep=150/240 (prob_fade, beta=0.81) 335.4s] WordMatch=0/30 | 1stHit=23/30 | cured=25/30
+  [s=2027 P2 P2__Cond4_NoWM ep=180/240 (prob_fade, beta=0.30) 388.0s] WordMatch=0/30 | 1stHit=21/30 | cured=21/30
+  [s=2027 P2 P2__Cond4_NoWM ep=210/240 (eval_1drop, beta=0.00) 435.7s] WordMatch=0/30 | 1stHit=25/30 | cured=24/30
+  [s=2027 P2 P2__Cond4_NoWM ep=240/240 (eval_1drop, beta=0.00) 486.2s] WordMatch=0/30 | 1stHit=24/30 | cured=23/30
+
+=== LEVEL 3c SUMMARY ===
+  [L3a] P1__Cond1_MPC_CQL       : Word=95.6% (p=0.0) Hit=100.0% cured=95.0% exp=5.0%
+  [L3a] P1__Cond3_WM_Deaf       : Word=4.4% (p=0.13041297) Hit=73.3% cured=72.2% exp=10.8%
+  [L3a] P1__Cond4_NoWM          : Word=2.2% (p=0.73892472) Hit=83.9% cured=81.7% exp=8.4%
+  [L3a] P2__Cond1_MPC_CQL       : Word=100.0% (p=0.0) Hit=100.0% cured=99.4% exp=0.6%
+  [L3a] P2__Cond3_WM_Deaf       : Word=7.8% (p=0.00056038) Hit=74.4% cured=74.4% exp=14.1%
+  [L3a] P2__Cond4_NoWM          : Word=7.8% (p=0.00056038) Hit=71.1% cured=68.9% exp=10.7%
+  [LLM] Gemma-4-E4B-it server stopped (VRAM freed).

@@ -1,0 +1,52 @@
+[SYS] Windows sleep inhibition enabled for Level 3c run.
+[L3c Pre-social seed=42 wm REUSED] {'seed': 42, 'reused_ckpt': 'level3c_presocial_seed42_wm.pt', 'immediate_eval_eat_rate': 82.0, 'delayed_eval_eat_rate': 100.0, 'vocal_wm_1step_out_of_6': 6, 'vocal_wm_2step_out_of_6': 6, 'rehearsal_len': 469}
+[L3c Pre-social seed=42 deaf REUSED] {'seed': 42, 'reused_ckpt': 'level3c_presocial_seed42_deaf.pt', 'immediate_eval_eat_rate': 83.0, 'delayed_eval_eat_rate': 99.0, 'vocal_wm_1step_out_of_6': 0, 'vocal_wm_2step_out_of_6': 0, 'rehearsal_len': 388}
+[L3c Pre-social seed=42 nowm REUSED] {'seed': 42, 'reused_ckpt': 'level3c_presocial_seed42_nowm.pt', 'immediate_eval_eat_rate': 89.0, 'delayed_eval_eat_rate': 93.0, 'vocal_wm_1step_out_of_6': 0, 'vocal_wm_2step_out_of_6': 0, 'rehearsal_len': 400}
+  [LLM-L3c] Gemma-4-E4B-it (-c 3072) ready in 10.1s
+
+=== [L3c-L3a seed=42 P0] P0__Cond1_MPC_CQL (mode=wm, n=240, words=['pa-lo', 'mo-sa', 'nu-te']) ===
+  [CleanRehearsal] kept 253/469 pure transitions.
+  [s=42 P0 P0__Cond1_MPC_CQL ep=30/240 (scaffold_2drop, beta=1.80) 58.5s] WordMatch=1/30 | 1stHit=13/30 | cured=12/30
+  [s=42 P0 P0__Cond1_MPC_CQL ep=60/240 (scaffold_2drop, beta=1.80) 112.3s] WordMatch=10/30 | 1stHit=23/30 | cured=24/30
+  [s=42 P0 P0__Cond1_MPC_CQL ep=90/240 (scaffold_2drop, beta=1.80) 168.7s] WordMatch=14/30 | 1stHit=25/30 | cured=22/30
+  [s=42 P0 P0__Cond1_MPC_CQL ep=120/240 (prob_fade, beta=1.31) 219.8s] WordMatch=19/30 | 1stHit=26/30 | cured=29/30
+  [s=42 P0 P0__Cond1_MPC_CQL ep=150/240 (prob_fade, beta=0.81) 272.8s] WordMatch=13/30 | 1stHit=23/30 | cured=24/30
+  [s=42 P0 P0__Cond1_MPC_CQL ep=180/240 (prob_fade, beta=0.30) 323.2s] WordMatch=15/30 | 1stHit=26/30 | cured=26/30
+  [s=42 P0 P0__Cond1_MPC_CQL ep=210/240 (eval_1drop, beta=0.00) 372.6s] WordMatch=17/30 | 1stHit=29/30 | cured=29/30
+  [s=42 P0 P0__Cond1_MPC_CQL ep=240/240 (eval_1drop, beta=0.00) 421.3s] WordMatch=18/30 | 1stHit=28/30 | cured=28/30
+
+=== [L3c-L3a seed=42 P0] P0__Cond3_WM_Deaf (mode=deaf, n=240, words=['pa-lo', 'mo-sa', 'nu-te']) ===
+  [CleanRehearsal] kept 187/388 pure transitions.
+  [s=42 P0 P0__Cond3_WM_Deaf ep=30/240 (scaffold_2drop, beta=1.80) 56.5s] WordMatch=0/30 | 1stHit=11/30 | cured=16/30
+  [s=42 P0 P0__Cond3_WM_Deaf ep=60/240 (scaffold_2drop, beta=1.80) 109.5s] WordMatch=0/30 | 1stHit=18/30 | cured=22/30
+  [s=42 P0 P0__Cond3_WM_Deaf ep=90/240 (scaffold_2drop, beta=1.80) 164.4s] WordMatch=0/30 | 1stHit=16/30 | cured=23/30
+  [s=42 P0 P0__Cond3_WM_Deaf ep=120/240 (prob_fade, beta=1.31) 216.9s] WordMatch=0/30 | 1stHit=17/30 | cured=22/30
+  [s=42 P0 P0__Cond3_WM_Deaf ep=150/240 (prob_fade, beta=0.81) 270.0s] WordMatch=0/30 | 1stHit=12/30 | cured=14/30
+  [s=42 P0 P0__Cond3_WM_Deaf ep=180/240 (prob_fade, beta=0.30) 320.4s] WordMatch=0/30 | 1stHit=16/30 | cured=15/30
+  [s=42 P0 P0__Cond3_WM_Deaf ep=210/240 (eval_1drop, beta=0.00) 367.9s] WordMatch=0/30 | 1stHit=17/30 | cured=15/30
+  [s=42 P0 P0__Cond3_WM_Deaf ep=240/240 (eval_1drop, beta=0.00) 415.1s] WordMatch=0/30 | 1stHit=15/30 | cured=15/30
+
+=== [L3c-L3a seed=42 P2] P2__Cond1_MPC_CQL (mode=wm, n=120, words=['pa-lo', 'mo-sa', 'nu-te']) ===
+  [CleanRehearsal] kept 253/469 pure transitions.
+  [s=42 P2 P2__Cond1_MPC_CQL ep=30/120 (scaffold_2drop, beta=1.80) 74.6s] WordMatch=2/30 | 1stHit=9/30 | cured=12/30
+  [s=42 P2 P2__Cond1_MPC_CQL ep=60/120 (prob_fade, beta=1.32) 138.9s] WordMatch=14/30 | 1stHit=28/30 | cured=25/30
+  [s=42 P2 P2__Cond1_MPC_CQL ep=90/120 (prob_fade, beta=0.30) 199.3s] WordMatch=18/30 | 1stHit=30/30 | cured=28/30
+  [s=42 P2 P2__Cond1_MPC_CQL ep=120/120 (eval_1drop, beta=0.00) 259.4s] WordMatch=13/30 | 1stHit=28/30 | cured=28/30
+
+=== [L3c-L3b FROZEN seed=42] L3b__Cond1_PureQ (mpc=False, n=36) ===
+  -> [L3c-L3b seed=42 L3b__Cond1_PureQ] bothCured=52.8% T1W=47.2% T2W=15.2% BOTH_WORDS=8.3%
+
+=== [L3c-L3b FROZEN seed=42] L3b__Cond1_MPC_H2 (mpc=True, n=36) ===
+  -> [L3c-L3b seed=42 L3b__Cond1_MPC_H2] bothCured=63.9% T1W=38.9% T2W=58.6% BOTH_WORDS=22.2%
+
+=== [L3c-L3b FROZEN seed=42] L3b__Cond3_WM_Deaf (mpc=False, n=36) ===
+  -> [L3c-L3b seed=42 L3b__Cond3_WM_Deaf] bothCured=33.3% T1W=0.0% T2W=0.0% BOTH_WORDS=0.0%
+
+=== LEVEL 3c SUMMARY ===
+  [L3a] P0__Cond1_MPC_CQL       : Word=58.3% (p=0.0) Hit=95.0% cured=95.0% exp=0.0%
+  [L3a] P0__Cond3_WM_Deaf       : Word=0.0% (p=1.0) Hit=53.3% cured=50.0% exp=21.6%
+  [L3a] P2__Cond1_MPC_CQL       : Word=43.3% (p=0.0) Hit=93.3% cured=93.3% exp=0.0%
+  [L3b] L3b__Cond1_MPC_H2       : bothCured=63.9% T1W=38.9% T2W=58.6% BOTH_WORDS=22.2%
+  [L3b] L3b__Cond1_PureQ        : bothCured=52.8% T1W=47.2% T2W=15.2% BOTH_WORDS=8.3%
+  [L3b] L3b__Cond3_WM_Deaf      : bothCured=33.3% T1W=0.0% T2W=0.0% BOTH_WORDS=0.0%
+  [LLM] Gemma-4-E4B-it server stopped (VRAM freed).
