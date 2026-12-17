@@ -1,0 +1,150 @@
+[SYS] Windows sleep inhibition enabled for Level 4 run.
+[RESUME] Loaded existing Level 4 progress from D:\voxel_baby_exp\level4_exp1_results.json
+[L4 Pre-social seed=42 wm REUSED] {'seed': 42, 'reused_ckpt': 'level4_v2_presocial_seed42_wm.pt', 'immediate_eval_eat_rate': 77.8, 'delayed_eval_eat_rate': 100.0, 'vocal_8syl_acc': 100.0, 'eos_1step_acc': 100.0, 'vocal_1step_acc': 100.0, 'rehearsal_len': 1204}
+[L4 Pre-social seed=42 deaf REUSED] {'seed': 42, 'reused_ckpt': 'level4_v2_presocial_seed42_deaf.pt', 'immediate_eval_eat_rate': 83.3, 'delayed_eval_eat_rate': 98.1, 'vocal_8syl_acc': 0.0, 'eos_1step_acc': 0.0, 'vocal_1step_acc': 0.0, 'rehearsal_len': 1369}
+[L4 Pre-social seed=42 nowm REUSED] {'seed': 42, 'reused_ckpt': 'level4_v2_presocial_seed42_nowm.pt', 'immediate_eval_eat_rate': 90.7, 'delayed_eval_eat_rate': 100.0, 'vocal_8syl_acc': 0.0, 'eos_1step_acc': 0.0, 'vocal_1step_acc': 0.0, 'rehearsal_len': 1102}
+[L4 Pre-social seed=1024 wm TRAINING on GPU]...
+[L4 Pre-social seed=1024 wm DONE] {'n_episodes': 900, 'immediate_eval_eat_rate': 85.2, 'delayed_eval_eat_rate': 96.3, 'vocal_8syl_acc': 100.0, 'eos_1step_acc': 100.0, 'vocal_1step_acc': 100.0, 'seed': 1024, 'rehearsal_len': 11724}
+[L4 Pre-social seed=1024 deaf TRAINING on GPU]...
+[L4 Pre-social seed=1024 deaf DONE] {'n_episodes': 900, 'immediate_eval_eat_rate': 77.8, 'delayed_eval_eat_rate': 98.1, 'vocal_8syl_acc': 0.0, 'eos_1step_acc': 0.0, 'vocal_1step_acc': 0.0, 'seed': 1024, 'rehearsal_len': 12073}
+[L4 Pre-social seed=1024 nowm TRAINING on GPU]...
+[L4 Pre-social seed=1024 nowm DONE] {'n_episodes': 900, 'immediate_eval_eat_rate': 79.6, 'delayed_eval_eat_rate': 98.1, 'vocal_8syl_acc': 0.0, 'eos_1step_acc': 0.0, 'vocal_1step_acc': 0.0, 'seed': 1024, 'rehearsal_len': 12129}
+[L4 Pre-social seed=2027 wm TRAINING on GPU]...
+[L4 Pre-social seed=2027 wm DONE] {'n_episodes': 900, 'immediate_eval_eat_rate': 83.3, 'delayed_eval_eat_rate': 98.1, 'vocal_8syl_acc': 100.0, 'eos_1step_acc': 100.0, 'vocal_1step_acc': 100.0, 'seed': 2027, 'rehearsal_len': 12018}
+[L4 Pre-social seed=2027 deaf TRAINING on GPU]...
+[L4 Pre-social seed=2027 deaf DONE] {'n_episodes': 900, 'immediate_eval_eat_rate': 79.6, 'delayed_eval_eat_rate': 100.0, 'vocal_8syl_acc': 0.0, 'eos_1step_acc': 0.0, 'vocal_1step_acc': 0.0, 'seed': 2027, 'rehearsal_len': 12219}
+[L4 Pre-social seed=2027 nowm TRAINING on GPU]...
+[L4 Pre-social seed=2027 nowm DONE] {'n_episodes': 900, 'immediate_eval_eat_rate': 74.1, 'delayed_eval_eat_rate': 98.1, 'vocal_8syl_acc': 0.0, 'eos_1step_acc': 0.0, 'vocal_1step_acc': 0.0, 'seed': 2027, 'rehearsal_len': 11976}
+  [LLM-L4] Gemma-4-E4B-it (-c 4096) ready in 8.6s
+
+=== [L4-Train seed=1024 P2_win24] Cond1_CompMPC (mode=wm, n=280) ===
+  [CleanRehearsal-L4] eat=1537 vocal_wm=1750 (of 3600).
+  [s=1024 P2_w24 Cond1_CompMPC ep=35/280 (scaffold_4drop, beta=1.80) 106.6s] ExactPhr=0/35 | 1stHit=2/35 | cured=3/35 | ar_b=2
+  [s=1024 P2_w24 Cond1_CompMPC ep=70/280 (scaffold_4drop, beta=1.80) 235.5s] ExactPhr=17/35 | 1stHit=19/35 | cured=20/35 | ar_b=5 ar_ce=0.006
+  [s=1024 P2_w24 Cond1_CompMPC ep=105/280 (scaffold_4drop, beta=1.80) 345.6s] ExactPhr=16/35 | 1stHit=24/35 | cured=23/35 | ar_b=5 ar_ce=0.002
+  [s=1024 P2_w24 Cond1_CompMPC ep=140/280 (prob_fade, beta=1.38) 462.2s] ExactPhr=13/35 | 1stHit=26/35 | cured=24/35 | ar_b=6 ar_ce=0.019
+  [s=1024 P2_w24 Cond1_CompMPC ep=175/280 (prob_fade, beta=0.94) 555.9s] ExactPhr=18/35 | 1stHit=32/35 | cured=33/35 | ar_b=7 ar_ce=0.005
+  [s=1024 P2_w24 Cond1_CompMPC ep=210/280 (prob_fade, beta=0.50) 640.1s] ExactPhr=18/35 | 1stHit=34/35 | cured=33/35 | ar_b=7 ar_ce=0.003
+  [s=1024 P2_w24 Cond1_CompMPC ep=245/280 (eval_1drop, beta=0.00) 714.9s] ExactPhr=19/35 | 1stHit=35/35 | cured=34/35 | ar_b=7 ar_ce=0.002
+  [s=1024 P2_w24 Cond1_CompMPC ep=280/280 (eval_1drop, beta=0.00) 787.7s] ExactPhr=20/35 | 1stHit=35/35 | cured=34/35 | ar_b=7 ar_ce=0.001
+  [PostTrain-L4 Cond1_CompMPC] vocal_wm_9_acc=100.0% (8syl=100.0%, eos=100.0%) rec_audio_len=204
+
+=== [L4-Train seed=1024 P2_win24] Cond3_Deaf (mode=deaf, n=280) ===
+  [CleanRehearsal-L4] eat=1531 vocal_wm=1731 (of 3600).
+  [s=1024 P2_w24 Cond3_Deaf ep=35/280 (scaffold_4drop, beta=1.80) 109.3s] ExactPhr=0/35 | 1stHit=3/35 | cured=3/35
+  [s=1024 P2_w24 Cond3_Deaf ep=70/280 (scaffold_4drop, beta=1.80) 233.0s] ExactPhr=0/35 | 1stHit=2/35 | cured=2/35
+  [s=1024 P2_w24 Cond3_Deaf ep=105/280 (scaffold_4drop, beta=1.80) 351.6s] ExactPhr=0/35 | 1stHit=4/35 | cured=6/35
+  [s=1024 P2_w24 Cond3_Deaf ep=140/280 (prob_fade, beta=1.38) 446.7s] ExactPhr=0/35 | 1stHit=8/35 | cured=9/35
+  [s=1024 P2_w24 Cond3_Deaf ep=175/280 (prob_fade, beta=0.94) 526.1s] ExactPhr=0/35 | 1stHit=14/35 | cured=16/35
+  [s=1024 P2_w24 Cond3_Deaf ep=210/280 (prob_fade, beta=0.50) 596.2s] ExactPhr=0/35 | 1stHit=27/35 | cured=25/35
+  [s=1024 P2_w24 Cond3_Deaf ep=245/280 (eval_1drop, beta=0.00) 666.1s] ExactPhr=0/35 | 1stHit=26/35 | cured=25/35
+  [s=1024 P2_w24 Cond3_Deaf ep=280/280 (eval_1drop, beta=0.00) 730.7s] ExactPhr=0/35 | 1stHit=28/35 | cured=28/35
+  [PostTrain-L4 Cond3_Deaf] vocal_wm_9_acc=0.0% (8syl=0.0%, eos=0.0%) rec_audio_len=0
+
+=== [L4-Train seed=1024 P2_win24] Cond4_NoWM (mode=nowm, n=280) ===
+  [CleanRehearsal-L4] eat=1471 vocal_wm=1778 (of 3600).
+  [s=1024 P2_w24 Cond4_NoWM ep=35/280 (scaffold_4drop, beta=1.80) 116.1s] ExactPhr=0/35 | 1stHit=3/35 | cured=4/35
+  [s=1024 P2_w24 Cond4_NoWM ep=70/280 (scaffold_4drop, beta=1.80) 246.7s] ExactPhr=0/35 | 1stHit=8/35 | cured=9/35
+  [s=1024 P2_w24 Cond4_NoWM ep=105/280 (scaffold_4drop, beta=1.80) 374.2s] ExactPhr=0/35 | 1stHit=2/35 | cured=2/35
+  [s=1024 P2_w24 Cond4_NoWM ep=140/280 (prob_fade, beta=1.38) 473.3s] ExactPhr=0/35 | 1stHit=6/35 | cured=7/35
+  [s=1024 P2_w24 Cond4_NoWM ep=175/280 (prob_fade, beta=0.94) 563.3s] ExactPhr=0/35 | 1stHit=12/35 | cured=11/35
+  [s=1024 P2_w24 Cond4_NoWM ep=210/280 (prob_fade, beta=0.50) 681.2s] ExactPhr=0/35 | 1stHit=11/35 | cured=10/35
+  [s=1024 P2_w24 Cond4_NoWM ep=245/280 (eval_1drop, beta=0.00) 761.4s] ExactPhr=0/35 | 1stHit=15/35 | cured=13/35
+  [s=1024 P2_w24 Cond4_NoWM ep=280/280 (eval_1drop, beta=0.00) 835.5s] ExactPhr=0/35 | 1stHit=18/35 | cured=17/35
+  [PostTrain-L4 Cond4_NoWM] vocal_wm_9_acc=0.0% (8syl=0.0%, eos=0.0%) rec_audio_len=73
+
+=== [L4-Train seed=1024 P2_win24] Cond2_Random (mode=random, n=280) ===
+  [s=1024 P2_w24 Cond2_Random ep=35/280 (scaffold_4drop, beta=1.80) 93.9s] ExactPhr=0/35 | 1stHit=3/35 | cured=11/35
+  [s=1024 P2_w24 Cond2_Random ep=70/280 (scaffold_4drop, beta=1.80) 217.4s] ExactPhr=0/35 | 1stHit=0/35 | cured=12/35
+  [s=1024 P2_w24 Cond2_Random ep=105/280 (scaffold_4drop, beta=1.80) 331.1s] ExactPhr=0/35 | 1stHit=3/35 | cured=12/35
+  [s=1024 P2_w24 Cond2_Random ep=140/280 (prob_fade, beta=1.38) 404.9s] ExactPhr=0/35 | 1stHit=3/35 | cured=6/35
+  [s=1024 P2_w24 Cond2_Random ep=175/280 (prob_fade, beta=0.94) 458.6s] ExactPhr=0/35 | 1stHit=3/35 | cured=4/35
+  [s=1024 P2_w24 Cond2_Random ep=210/280 (prob_fade, beta=0.50) 502.8s] ExactPhr=0/35 | 1stHit=5/35 | cured=5/35
+  [s=1024 P2_w24 Cond2_Random ep=245/280 (eval_1drop, beta=0.00) 536.2s] ExactPhr=0/35 | 1stHit=2/35 | cured=2/35
+  [s=1024 P2_w24 Cond2_Random ep=280/280 (eval_1drop, beta=0.00) 567.0s] ExactPhr=0/35 | 1stHit=3/35 | cured=3/35
+  -> [L4-Frozen Seen7 seed=1024 w24 Cond1_MPC] ExactPhr=57.1% (Obj=92.9%, Act=57.1%) | 1stHit=100.0% | cured=100.0% | PF=0/28 (33.0s)
+  -> [L4-Frozen Seen7 seed=1024 w24 Cond1_PureQ] ExactPhr=60.7% (Obj=96.4%, Act=64.3%) | 1stHit=100.0% | cured=100.0% | PF=0/28 (20.7s)
+  -> [L4-Frozen Seen7 seed=1024 w24 Cond3_Deaf] ExactPhr=0.0% (Obj=39.3%, Act=3.6%) | 1stHit=100.0% | cured=100.0% | PF=0/28 (23.0s)
+  -> [L4-Frozen Seen7 seed=1024 w24 Cond4_NoWM] ExactPhr=0.0% (Obj=42.9%, Act=0.0%) | 1stHit=64.3% | cured=64.3% | PF=0/28 (41.9s)
+  -> [L4-Frozen Seen7 seed=1024 w24 Cond2_Random] ExactPhr=0.0% (Obj=3.6%, Act=3.6%) | 1stHit=7.1% | cured=7.1% | PF=0/35 (20.9s)
+  -> [L4-Frozen Holdout2 seed=1024 w24 Cond1_MPC] ExactPhr=50.0% (Obj=100.0%, Act=52.8%) | 1stHit=100.0% | cured=100.0% | PF=0/36 (41.2s)
+  -> [L4-Frozen Holdout2 seed=1024 w24 Cond1_PureQ] ExactPhr=50.0% (Obj=94.4%, Act=55.6%) | 1stHit=55.6% | cured=55.6% | PF=0/36 (27.0s)
+  -> [L4-Frozen Holdout2 seed=1024 w24 Cond3_Deaf] ExactPhr=0.0% (Obj=0.0%, Act=2.8%) | 1stHit=0.0% | cured=0.0% | PF=0/36 (31.3s)
+  -> [L4-Frozen Holdout2 seed=1024 w24 Cond4_NoWM] ExactPhr=0.0% (Obj=0.0%, Act=0.0%) | 1stHit=2.8% | cured=2.8% | PF=0/36 (31.0s)
+  -> [L4-Frozen Holdout2 seed=1024 w24 Cond2_Random] ExactPhr=0.0% (Obj=0.0%, Act=5.6%) | 1stHit=33.3% | cured=33.3% | PF=0/39 (22.4s)
+  [LLM] Gemma-4-E4B-it server stopped (VRAM freed).
+  [LLM-L4] Gemma-4-E4B-it (-c 4096) ready in 10.1s
+
+=== [L4-Train seed=2027 P2_win24] Cond1_CompMPC (mode=wm, n=280) ===
+  [CleanRehearsal-L4] eat=1541 vocal_wm=1740 (of 3600).
+  [s=2027 P2_w24 Cond1_CompMPC ep=35/280 (scaffold_4drop, beta=1.80) 107.3s] ExactPhr=0/35 | 1stHit=1/35 | cured=2/35 | ar_b=2
+  [s=2027 P2_w24 Cond1_CompMPC ep=70/280 (scaffold_4drop, beta=1.80) 265.1s] ExactPhr=8/35 | 1stHit=13/35 | cured=16/35 | ar_b=6 ar_ce=0.423
+  [s=2027 P2_w24 Cond1_CompMPC ep=105/280 (scaffold_4drop, beta=1.80) 454.5s] ExactPhr=3/35 | 1stHit=10/35 | cured=13/35 | ar_b=6 ar_ce=0.387
+  [s=2027 P2_w24 Cond1_CompMPC ep=140/280 (prob_fade, beta=1.38) 573.3s] ExactPhr=5/35 | 1stHit=14/35 | cured=13/35 | ar_b=6 ar_ce=0.376
+  [s=2027 P2_w24 Cond1_CompMPC ep=175/280 (prob_fade, beta=0.94) 688.6s] ExactPhr=8/35 | 1stHit=23/35 | cured=21/35 | ar_b=6 ar_ce=0.370
+  [s=2027 P2_w24 Cond1_CompMPC ep=210/280 (prob_fade, beta=0.50) 790.3s] ExactPhr=9/35 | 1stHit=24/35 | cured=24/35 | ar_b=6 ar_ce=0.368
+  [s=2027 P2_w24 Cond1_CompMPC ep=245/280 (eval_1drop, beta=0.00) 870.0s] ExactPhr=7/35 | 1stHit=22/35 | cured=21/35 | ar_b=6 ar_ce=0.356
+  [s=2027 P2_w24 Cond1_CompMPC ep=280/280 (eval_1drop, beta=0.00) 956.0s] ExactPhr=10/35 | 1stHit=27/35 | cured=27/35 | ar_b=7 ar_ce=0.488
+  [PostTrain-L4 Cond1_CompMPC] vocal_wm_9_acc=100.0% (8syl=100.0%, eos=100.0%) rec_audio_len=137
+
+=== [L4-Train seed=2027 P2_win24] Cond3_Deaf (mode=deaf, n=280) ===
+  [CleanRehearsal-L4] eat=1494 vocal_wm=1772 (of 3600).
+  [s=2027 P2_w24 Cond3_Deaf ep=35/280 (scaffold_4drop, beta=1.80) 176.4s] ExactPhr=0/35 | 1stHit=3/35 | cured=5/35
+  [s=2027 P2_w24 Cond3_Deaf ep=70/280 (scaffold_4drop, beta=1.80) 292.9s] ExactPhr=0/35 | 1stHit=5/35 | cured=6/35
+  [s=2027 P2_w24 Cond3_Deaf ep=105/280 (scaffold_4drop, beta=1.80) 406.4s] ExactPhr=0/35 | 1stHit=5/35 | cured=7/35
+  [s=2027 P2_w24 Cond3_Deaf ep=140/280 (prob_fade, beta=1.38) 490.3s] ExactPhr=0/35 | 1stHit=15/35 | cured=11/35
+  [s=2027 P2_w24 Cond3_Deaf ep=175/280 (prob_fade, beta=0.94) 568.6s] ExactPhr=0/35 | 1stHit=15/35 | cured=16/35
+  [s=2027 P2_w24 Cond3_Deaf ep=210/280 (prob_fade, beta=0.50) 641.1s] ExactPhr=0/35 | 1stHit=23/35 | cured=19/35
+  [s=2027 P2_w24 Cond3_Deaf ep=245/280 (eval_1drop, beta=0.00) 709.8s] ExactPhr=0/35 | 1stHit=23/35 | cured=20/35
+  [s=2027 P2_w24 Cond3_Deaf ep=280/280 (eval_1drop, beta=0.00) 781.4s] ExactPhr=0/35 | 1stHit=21/35 | cured=19/35
+  [PostTrain-L4 Cond3_Deaf] vocal_wm_9_acc=0.0% (8syl=0.0%, eos=0.0%) rec_audio_len=0
+
+=== [L4-Train seed=2027 P2_win24] Cond4_NoWM (mode=nowm, n=280) ===
+  [CleanRehearsal-L4] eat=1560 vocal_wm=1711 (of 3600).
+  [s=2027 P2_w24 Cond4_NoWM ep=35/280 (scaffold_4drop, beta=1.80) 119.5s] ExactPhr=0/35 | 1stHit=4/35 | cured=7/35
+  [s=2027 P2_w24 Cond4_NoWM ep=70/280 (scaffold_4drop, beta=1.80) 233.2s] ExactPhr=0/35 | 1stHit=5/35 | cured=5/35
+  [s=2027 P2_w24 Cond4_NoWM ep=105/280 (scaffold_4drop, beta=1.80) 355.0s] ExactPhr=0/35 | 1stHit=5/35 | cured=6/35
+  [s=2027 P2_w24 Cond4_NoWM ep=140/280 (prob_fade, beta=1.38) 441.6s] ExactPhr=0/35 | 1stHit=7/35 | cured=6/35
+  [s=2027 P2_w24 Cond4_NoWM ep=175/280 (prob_fade, beta=0.94) 526.5s] ExactPhr=0/35 | 1stHit=8/35 | cured=7/35
+  [s=2027 P2_w24 Cond4_NoWM ep=210/280 (prob_fade, beta=0.50) 604.5s] ExactPhr=0/35 | 1stHit=7/35 | cured=7/35
+  [s=2027 P2_w24 Cond4_NoWM ep=245/280 (eval_1drop, beta=0.00) 693.2s] ExactPhr=0/35 | 1stHit=15/35 | cured=11/35
+  [s=2027 P2_w24 Cond4_NoWM ep=280/280 (eval_1drop, beta=0.00) 773.9s] ExactPhr=0/35 | 1stHit=13/35 | cured=12/35
+  [PostTrain-L4 Cond4_NoWM] vocal_wm_9_acc=0.0% (8syl=0.0%, eos=0.0%) rec_audio_len=61
+
+=== [L4-Train seed=2027 P2_win24] Cond2_Random (mode=random, n=280) ===
+  [s=2027 P2_w24 Cond2_Random ep=35/280 (scaffold_4drop, beta=1.80) 98.5s] ExactPhr=0/35 | 1stHit=4/35 | cured=12/35
+  [s=2027 P2_w24 Cond2_Random ep=70/280 (scaffold_4drop, beta=1.80) 221.9s] ExactPhr=0/35 | 1stHit=0/35 | cured=8/35
+  [s=2027 P2_w24 Cond2_Random ep=105/280 (scaffold_4drop, beta=1.80) 341.3s] ExactPhr=0/35 | 1stHit=2/35 | cured=9/35
+  [s=2027 P2_w24 Cond2_Random ep=140/280 (prob_fade, beta=1.38) 400.3s] ExactPhr=0/35 | 1stHit=2/35 | cured=5/35
+  [s=2027 P2_w24 Cond2_Random ep=175/280 (prob_fade, beta=0.94) 451.5s] ExactPhr=0/35 | 1stHit=3/35 | cured=4/35
+  [s=2027 P2_w24 Cond2_Random ep=210/280 (prob_fade, beta=0.50) 492.6s] ExactPhr=0/35 | 1stHit=7/35 | cured=8/35
+  [s=2027 P2_w24 Cond2_Random ep=245/280 (eval_1drop, beta=0.00) 526.7s] ExactPhr=0/35 | 1stHit=2/35 | cured=2/35
+  [s=2027 P2_w24 Cond2_Random ep=280/280 (eval_1drop, beta=0.00) 561.6s] ExactPhr=0/35 | 1stHit=7/35 | cured=7/35
+  -> [L4-Frozen Seen7 seed=2027 w24 Cond1_MPC] ExactPhr=28.6% (Obj=67.9%, Act=42.9%) | 1stHit=96.4% | cured=96.4% | PF=0/28 (32.1s)
+  -> [L4-Frozen Seen7 seed=2027 w24 Cond1_PureQ] ExactPhr=28.6% (Obj=64.3%, Act=42.9%) | 1stHit=78.6% | cured=78.6% | PF=0/28 (22.4s)
+  -> [L4-Frozen Seen7 seed=2027 w24 Cond3_Deaf] ExactPhr=0.0% (Obj=25.0%, Act=0.0%) | 1stHit=64.3% | cured=64.3% | PF=0/28 (37.0s)
+  -> [L4-Frozen Seen7 seed=2027 w24 Cond4_NoWM] ExactPhr=0.0% (Obj=35.7%, Act=0.0%) | 1stHit=39.3% | cured=39.3% | PF=0/28 (25.6s)
+  -> [L4-Frozen Seen7 seed=2027 w24 Cond2_Random] ExactPhr=0.0% (Obj=3.6%, Act=3.6%) | 1stHit=17.9% | cured=17.9% | PF=0/32 (18.2s)
+  -> [L4-Frozen Holdout2 seed=2027 w24 Cond1_MPC] ExactPhr=0.0% (Obj=0.0%, Act=52.8%) | 1stHit=0.0% | cured=0.0% | PF=0/36 (53.1s)
+  -> [L4-Frozen Holdout2 seed=2027 w24 Cond1_PureQ] ExactPhr=0.0% (Obj=41.7%, Act=50.0%) | 1stHit=25.0% | cured=25.0% | PF=0/36 (28.3s)
+  -> [L4-Frozen Holdout2 seed=2027 w24 Cond3_Deaf] ExactPhr=0.0% (Obj=0.0%, Act=0.0%) | 1stHit=0.0% | cured=0.0% | PF=0/36 (32.0s)
+  -> [L4-Frozen Holdout2 seed=2027 w24 Cond4_NoWM] ExactPhr=0.0% (Obj=0.0%, Act=0.0%) | 1stHit=0.0% | cured=0.0% | PF=0/36 (31.0s)
+  -> [L4-Frozen Holdout2 seed=2027 w24 Cond2_Random] ExactPhr=0.0% (Obj=2.8%, Act=2.8%) | 1stHit=8.3% | cured=8.3% | PF=0/38 (21.2s)
+
+=== LEVEL 4 SUMMARY (Total ParseFail: 0/6536) ===
+  [Train eval_1drop] Cond1_CompMPC       : ExactPhr=51.9% (p=0.0) 1stHit=90.0% cured=88.6%
+  [Train eval_1drop] Cond2_Random        : ExactPhr=0.0% (p=1.0) 1stHit=9.5% cured=9.5%
+  [Train eval_1drop] Cond3_Deaf          : ExactPhr=0.0% (p=1.0) 1stHit=65.7% cured=60.5%
+  [Train eval_1drop] Cond4_NoWM          : ExactPhr=0.0% (p=1.0) 1stHit=37.1% cured=31.4%
+  [Frozen Seen7]     Cond1_MPC           : ExactPhr=53.6% (Obj=86.9%, Act=59.5%) 1stHit=98.8% cured=98.8%
+  [Frozen Seen7]     Cond1_PureQ         : ExactPhr=54.8% (Obj=86.9%, Act=61.9%) 1stHit=92.9% cured=92.9%
+  [Frozen Seen7]     Cond2_Random        : ExactPhr=0.0% (Obj=4.8%, Act=2.4%) 1stHit=11.9% cured=11.9%
+  [Frozen Seen7]     Cond3_Deaf          : ExactPhr=0.0% (Obj=21.4%, Act=6.0%) 1stHit=76.2% cured=76.2%
+  [Frozen Seen7]     Cond4_NoWM          : ExactPhr=0.0% (Obj=33.3%, Act=0.0%) 1stHit=41.7% cured=39.3%
+  [Frozen Holdout2]  Cond1_MPC           : ExactPhr=45.4% (p=0.0) (Obj=66.7%, Act=65.7%) 1stHit=66.7% (p=0.0) cured=66.7%
+  [Frozen Holdout2]  Cond1_PureQ         : ExactPhr=44.4% (p=0.0) (Obj=78.7%, Act=63.9%) 1stHit=59.3% (p=0.0) cured=59.3%
+  [Frozen Holdout2]  Cond2_Random        : ExactPhr=0.0% (p=1.0) (Obj=0.9%, Act=3.7%) 1stHit=18.5% (p=0.01517548) cured=18.5%
+  [Frozen Holdout2]  Cond3_Deaf          : ExactPhr=0.0% (p=1.0) (Obj=0.0%, Act=2.8%) 1stHit=10.2% (p=0.66523963) cured=10.2%
+  [Frozen Holdout2]  Cond4_NoWM          : ExactPhr=0.0% (p=1.0) (Obj=0.9%, Act=0.9%) 1stHit=10.2% (p=0.66523963) cured=2.8%
+  [LLM] Gemma-4-E4B-it server stopped (VRAM freed).
+  [LLM-L4] Gemma-4-E4B-it server stopped (VRAM freed).
