@@ -34,26 +34,22 @@ import torch
 from scipy import stats
 
 sys.stdout.reconfigure(encoding="utf-8")
-sys.path.insert(0, "D:/voxel_baby_exp")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from stage4_llm_parent_grounding import LlamaServerManager, OUT_DIR
-from level1_embodied_baby import (
+from llm_server_utils import LlamaServerManager, OUT_DIR
+from voxel_baby_core import (
+    EmbodiedVoxelWorldBase,
+    EmptyTransformerBabyV2,
+    EmptyTransformerBabyV3,
     RandomSignalBaby,
-    compute_mi_and_chi2,
-    make_seq,
+    OBS_DIM_V2,
     N_ACTIONS,
     COLOR_NAMES_JA,
     COLOR_ACTION_TO_ID,
-)
-from level1_v2_embodied_baby import (
-    OBS_DIM_V2,
-    EmptyTransformerBabyV2,
+    make_seq,
+    compute_mi_and_chi2,
     build_balanced_need_seq,
     calc_color_entropy_bits,
-)
-from level1_v3_coevolution import (
-    EmbodiedVoxelWorldV3,
-    EmptyTransformerBabyV3,
 )
 
 BODY_FEAT_NAMES = ["jump", "crouch", "sound_low", "sound_high"]
@@ -67,7 +63,7 @@ DEFAULT_SEEDS = [42, 1024, 2027]
 RESULTS_PATH = os.path.join(OUT_DIR, "level1_v4_results.json")
 
 
-class EmbodiedVoxelWorldV4(EmbodiedVoxelWorldV3):
+class EmbodiedVoxelWorldV4(EmbodiedVoxelWorldBase):
     """
     Pure Zero-Prior 5x5 Voxel World:
       - NO colored decor objects anywhere on the walls/floor (decor channels strictly 0.0).

@@ -38,20 +38,18 @@ import torch.nn.functional as F
 from scipy import stats
 
 sys.stdout.reconfigure(encoding="utf-8")
-sys.path.insert(0, "D:/voxel_baby_exp")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from stage4_llm_parent_grounding import LlamaServerManager, OUT_DIR
-from level1_embodied_baby import (
+from llm_server_utils import LlamaServerManager, OUT_DIR
+from voxel_baby_core import (
     RandomSignalBaby,
     make_seq,
     N_ACTIONS,
     COLOR_ACTION_TO_ID,
-)
-from level1_v2_embodied_baby import (
     EmptyTransformerBabyV2,
     build_balanced_need_seq,
+    EmptyTransformerBabyV3,
 )
-from level1_v3_coevolution import EmptyTransformerBabyV3
 from level1_v4_zero_prior_fading import (
     BODY_FEAT_NAMES,
     DEFAULT_SEEDS,
@@ -88,8 +86,8 @@ class CleanRecencyDQNBabyV5(EmptyTransformerBabyV3):
     Recency-matched DQN (`soc_cap=750`, ~45-50 episodes) + Pure block-present pre-social
     eating rehearsal (70% social / 30% pure-eat) + Boltzmann pre-drop exploration.
     """
-    def __init__(self, wm_coef=1.0, seed=42, lr=6e-4, gamma=0.88, soc_cap=750):
-        super().__init__(wm_coef=wm_coef, seed=seed, lr=lr, gamma=gamma)
+    def __init__(self, wm_coef=1.0, seed=42, lr=6e-4, gamma=0.88, soc_cap=750, device=None):
+        super().__init__(wm_coef=wm_coef, seed=seed, lr=lr, gamma=gamma, device=device)
         self.social_replay = collections.deque(maxlen=int(soc_cap))
         self.social_lr = float(lr)
 

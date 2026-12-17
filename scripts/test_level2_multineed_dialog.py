@@ -1,16 +1,18 @@
 """Unit tests for Level 2 Multi-Need Simultaneous Deficit & 2-Turn Compositional Dialog."""
+import os
 import py_compile
 import sys
 import numpy as np
 
 sys.stdout.reconfigure(encoding="utf-8")
-sys.path.insert(0, "D:/voxel_baby_exp")
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, SCRIPT_DIR)
 
 import level2_multineed_dialog as l2
 
 
 def test_compile():
-    py_compile.compile("D:/voxel_baby_exp/level2_multineed_dialog.py", doraise=True)
+    py_compile.compile(os.path.join(SCRIPT_DIR, "level2_multineed_dialog.py"), doraise=True)
     print("[PASS] 1. level2_multineed_dialog.py compiles cleanly.")
 
 

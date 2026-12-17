@@ -25,9 +25,8 @@ from scipy import stats
 sys.stdout.reconfigure(encoding="utf-8")
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from stage4_llm_parent_grounding import LLAMA_SERVER, MODEL_PATH, PORT, BASE_URL, OUT_DIR, LlamaServerManager
-from level1_embodied_baby import COLOR_ACTION_TO_ID
-from level1_v2_embodied_baby import build_balanced_need_seq
+from llm_server_utils import LLAMA_SERVER, MODEL_PATH, PORT, BASE_URL, OUT_DIR, LlamaServerManager
+from voxel_baby_core import COLOR_ACTION_TO_ID, build_balanced_need_seq
 from level1_v4b_prob_fading import get_v4b_schedule
 from level2_multineed_dialog import build_balanced_pair_seq
 from level3_phoneme_first_words import (

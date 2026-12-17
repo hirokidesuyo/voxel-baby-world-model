@@ -30,16 +30,16 @@ import torch
 from scipy import stats
 
 sys.stdout.reconfigure(encoding="utf-8")
-sys.path.insert(0, "D:/voxel_baby_exp")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from stage4_llm_parent_grounding import LlamaServerManager, OUT_DIR
-from level1_embodied_baby import (
+from llm_server_utils import LlamaServerManager, OUT_DIR
+from voxel_baby_core import (
     RandomSignalBaby,
     make_seq,
     COLOR_ACTION_TO_ID,
+    build_balanced_need_seq,
+    EmptyTransformerBabyV3,
 )
-from level1_v2_embodied_baby import build_balanced_need_seq
-from level1_v3_coevolution import EmptyTransformerBabyV3
 from level1_v4_zero_prior_fading import (
     BODY_FEAT_NAMES,
     BODY_FEAT_JA,

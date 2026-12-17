@@ -1,9 +1,11 @@
 """Unit tests for Level 3a Auditory Phoneme Reception & Grounded First Words."""
+import os
 import sys
 import numpy as np
 import torch
 
-sys.path.insert(0, "D:/voxel_baby_exp")
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, SCRIPT_DIR)
 
 from level3_phoneme_first_words import (
     AUD_CUR_END,

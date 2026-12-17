@@ -1,15 +1,21 @@
 """Unit tests for Level 3b Frozen Zero-Shot Multi-Need Spoken-Word Dialog."""
 import copy
+import os
 import sys
+import tempfile
 import numpy as np
 import torch
 
-sys.path.insert(0, "D:/voxel_baby_exp")
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, SCRIPT_DIR)
 
+from llm_server_utils import OUT_DIR
 from level3_phoneme_first_words import (
     AUD_CUR_START,
     AUD_PREV_END,
     VOCAL_SLOT_START,
+    DynamicVocalLedger,
+    EmptyTransformerNetL3,
     get_seed_phonetic_config,
     make_seq_l3,
 )
@@ -51,10 +57,39 @@ def test_partial_recovery_byte_identical_signs_and_utterance_reset():
     print("[PASS] test_partial_recovery_byte_identical_signs_and_utterance_reset")
 
 
-def test_frozen_checkpoint_loading_and_wm_imagination():
-    baby, ledger, m2s, pwords = load_frozen_l3_agent(
-        "D:/voxel_baby_exp/level3_final_seed42_Cond1_WM_Auditory.pt", "wm", False, 42
+def _resolve_or_make_l3_ckpt(tmpdir, filename, seed):
+    cand = os.path.join(OUT_DIR, filename)
+    if os.path.exists(cand):
+        return cand
+    torch.manual_seed(seed)
+    net = EmptyTransformerNetL3()
+    m2s, pwords = get_seed_phonetic_config(seed)
+    ledger = DynamicVocalLedger(decay=0.985)
+    ledger.record_from_world_observation("pa-mo", [{"color": 0, "outcome": "correct"}])
+    ckpt_path = os.path.join(tmpdir, filename)
+    torch.save(
+        {
+            "online": {k: v.detach().cpu().clone() for k, v in net.state_dict().items()},
+            "motor_to_syl": m2s,
+            "parent_words": pwords,
+            "ledger": ledger.to_dict(),
+            "ledger_cured_w": ledger.cured_w,
+            "ledger_wrong_w": ledger.wrong_w,
+            "ledger_raw_cured": ledger.raw_cured,
+            "ledger_raw_wrong": ledger.raw_wrong,
+            "ledger_total_cured": ledger.total_cured_observed,
+        },
+        ckpt_path,
     )
+    return ckpt_path
+
+
+def test_frozen_checkpoint_loading_and_wm_imagination():
+    with tempfile.TemporaryDirectory() as tmpdir:
+        ckpt_path = _resolve_or_make_l3_ckpt(
+            tmpdir, "level3_final_seed42_Cond1_WM_Auditory.pt", 42
+        )
+        baby, ledger, m2s, pwords = load_frozen_l3_agent(ckpt_path, "wm", False, 42)
     snap = copy.deepcopy(baby.online.state_dict())
     env = MultiNeedPhonemeWorldL3b(np.random.default_rng(5), motor_to_syl=m2s, parent_words=pwords, deaf=False)
     obs = env.reset(target_needs=[0, 1], max_drops=2)
@@ -73,9 +108,11 @@ def test_frozen_checkpoint_loading_and_wm_imagination():
 
 
 def test_summary_and_deaf_frozen_isolation():
-    baby_d, _, m2s, pwords = load_frozen_l3_agent(
-        "D:/voxel_baby_exp/level3_final_seed42_Cond3_WM_Deaf.pt", "deaf", True, 42
-    )
+    with tempfile.TemporaryDirectory() as tmpdir:
+        ckpt_path = _resolve_or_make_l3_ckpt(
+            tmpdir, "level3_final_seed42_Cond3_WM_Deaf.pt", 42
+        )
+        baby_d, _, m2s, pwords = load_frozen_l3_agent(ckpt_path, "deaf", True, 42)
     assert baby_d.deaf is True
     env = MultiNeedPhonemeWorldL3b(np.random.default_rng(11), motor_to_syl=m2s, parent_words=pwords, deaf=True)
     obs = env.reset(target_needs=[1, 2], max_drops=2)

@@ -38,11 +38,16 @@ import torch.nn.functional as F
 from scipy import stats
 
 sys.stdout.reconfigure(encoding="utf-8")
-sys.path.insert(0, "D:/voxel_baby_exp")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from stage4_llm_parent_grounding import LlamaServerManager, OUT_DIR
-from level1_embodied_baby import COLOR_NAMES_JA, COLOR_ACTION_TO_ID, compute_mi_and_chi2
-from level1_v2_embodied_baby import build_balanced_need_seq, calc_color_entropy_bits
+from llm_server_utils import LlamaServerManager, OUT_DIR
+from voxel_baby_core import (
+    COLOR_NAMES_JA,
+    COLOR_ACTION_TO_ID,
+    compute_mi_and_chi2,
+    build_balanced_need_seq,
+    calc_color_entropy_bits,
+)
 from level1_v4_zero_prior_fading import DEFAULT_SEEDS, EmbodiedVoxelWorldV4
 from level1_v4b_prob_fading import get_v4b_schedule
 from level1_v5_clean_dqn import filter_block_present_transitions

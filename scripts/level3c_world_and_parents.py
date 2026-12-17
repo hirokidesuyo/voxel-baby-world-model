@@ -17,7 +17,7 @@ import re
 import time
 import numpy as np
 
-from level1_embodied_baby import COLOR_NAMES_JA
+from voxel_baby_core import COLOR_NAMES_JA
 from level3_phoneme_first_words import DynamicVocalLedger, word_tuple_to_str
 from level3b_spoken_multineed_eval import MultiNeedPhonemeWorldL3b
 

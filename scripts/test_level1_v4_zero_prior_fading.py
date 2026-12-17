@@ -1,17 +1,19 @@
 """Unit tests for Level 1 v4 (Zero-Prior Pure-Body + Scaffolding Fading)."""
 import inspect
+import os
 import py_compile
 import sys
 import numpy as np
 
 sys.stdout.reconfigure(encoding="utf-8")
-sys.path.insert(0, "D:/voxel_baby_exp")
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, SCRIPT_DIR)
 
 import level1_v4_zero_prior_fading as v4
 
 
 def test_compile():
-    py_compile.compile("D:/voxel_baby_exp/level1_v4_zero_prior_fading.py", doraise=True)
+    py_compile.compile(os.path.join(SCRIPT_DIR, "level1_v4_zero_prior_fading.py"), doraise=True)
     print("[PASS] 1. level1_v4_zero_prior_fading.py compiles cleanly.")
 
 
